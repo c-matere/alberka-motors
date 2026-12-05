@@ -10,7 +10,7 @@ import {
   CheckCheck,
   Sparkles,
 } from 'lucide-react';
-import { Vehicle } from '../data/vehicles';
+import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 
 export interface ChatMessageItem {
   id: string | number;
@@ -88,13 +88,13 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({
     const price = selectedVehicle.priceKes
       ? ` • KES ${selectedVehicle.priceKes.toLocaleString()}`
       : '';
-    return `${selectedVehicle.year} ${selectedVehicle.name}${price}`;
+    return `${vehicleDisplayName(selectedVehicle.year, selectedVehicle.name)}${price}`;
   }, [selectedVehicle]);
 
   const quickPrompts = useMemo(() => {
     if (selectedVehicle) {
       return [
-        `Is the ${selectedVehicle.year} ${selectedVehicle.name} still available?`,
+        `Is the ${vehicleDisplayName(selectedVehicle.year, selectedVehicle.name)} still available?`,
         `Can you send the Japanese auction sheet for this car?`,
         `I'd like to book a viewing at your Mombasa showroom`,
       ];

@@ -64,7 +64,6 @@ export interface Vehicle {
   id: string;
   stockNo: string;
   sbtStockId: string; // SBT Japan Exporter Stock ID (e.g. AX2877)
-  chassisNo: string; // Frame / Chassis No
   modelCode: string; // Japanese Model Code
   engineCode: string; // Engine Series Code
   name: string;
@@ -153,346 +152,9 @@ export interface Vehicle {
 
 export const VEHICLES: Vehicle[] = [
   {
-    id: 'suzuki-every-2019',
-    stockNo: 'ALB-EV19',
-    sbtStockId: 'EV2019',
-    chassisNo: 'DA17V-157665',
-    modelCode: 'HBD-DA17V',
-    engineCode: 'R06A (660cc)',
-    name: 'Suzuki Every Van 660cc Automatic',
-    moniker: 'Compact Ultra-Efficient Fuel-Saver Van',
-    essenceQuote: `🚐✨ SUZUKI EVERY – 2019 MODEL ✨🚐\n🔥 COMPACT • ULTRA-EFFICIENT • MAXIMUM UTILITY! 🔥\n🔹 Model: 2019 | Mileage: 157,000 KM | 660cc Highly Economical Engine\n🔹 Pure White Color 🤍 | Automatic Transmission | Unmatched Fuel Efficiency\n🔹 Sliding Rear Doors for Easy Loading & Unloading | Super Low Maintenance & Running Costs\n💯 The Ultimate Fuel-Saver Van – Compact, Reliable & Ready to Work! 💯\n📍 Available at Alberka Enterprises Ltd, Mombasa`,
-    kicker: '2019 Model · 660cc Petrol · Dual Sliding Doors · Mombasa Stock',
-    tagline: 'Suzuki Every 2019 · 660cc Highly Economical Engine · Automatic · Pure White · Dual Sliding Doors',
-    priceKes: 1050000,
-    originalPriceKes: 1150000,
-    discountPercent: 9,
-    hubId: 'suzuki-every',
-    priceUsd: 5400,
-    freightUsd: 1300,
-    vanningUsd: 0,
-    inspectionUsd: 250,
-    insuranceUsd: 150,
-    totalCifUsd: 7100,
-    inventoryLocation: 'Ganjoni Showroom, Mombasa (Next to Ganjoni Primary School)',
-    sbtGrade: 'PA UTILITY SPECIAL',
-    year: 2019,
-    registrationMonth: '06',
-    manufactureYearMonth: '2019 / 06',
-    mileageKm: 157000,
-    steering: 'RHD',
-    category: 'van',
-    bodyType: 'VAN',
-    fuelType: 'PETROL',
-    transmission: 'AT',
-    drivetrain: '2WD',
-    doors: 5,
-    seats: 4,
-    engine: '660cc R06A 3-Cylinder DOHC 12V',
-    power: '49 HP @ 5,700 RPM',
-    torque: '62 Nm @ 3,500 RPM',
-    fuelEconomy: '20.2 km/L (Ultra-Efficient)',
-    exteriorColor: 'Pure White',
-    colorCode: '26U',
-    interiorColor: 'Durable Grey / Brown Fabric',
-    locationYard: 'Alberka Enterprises Limited Showroom (Ganjoni, Mombasa)',
-    dimensions: '3.39m × 1.47m × 1.89m',
-    m3: '9.45 m³',
-    wheelbase: '2,430 mm',
-    groundClearance: '150 mm',
-    curbWeight: '880 kg',
-    grossWeight: '1,230 kg',
-    maxLoadingCapacity: '350 kg',
-    fuelTankCapacity: '37 Liters',
-    auctionGrade: '4.0',
-    auctionHall: 'CAA Tokyo / Direct Japanese Import',
-    interiorGrade: 'B',
-    inspectionStatus: 'QISJ / JEVIC Export Inspected & Cleared',
-    heroImage: '/vehicles/suzuki-every-2019/hero-front-34.jpg',
-    heroVideo: 'https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-city-streets-at-night-42417-large.mp4',
-    options: {
-      pushStart: false,
-      smartKey: false,
-      powerWindows: false,
-      airConditioner: true,
-      powerSeats: false,
-      leatherSeats: false,
-      sunroof: false,
-      alloyWheels: false,
-      abs: true,
-      airbags: true,
-      backCamera: false,
-      camera360: false,
-      radarCruise: false,
-      laneAssist: false,
-      ledLights: false,
-      navigation: false,
-      audioPlayer: true,
-      fogLights: false,
-    },
-    status: 'In Stock',
-    colors: [
-      { name: 'Pure White', hex: '#FFFFFF', imageUrl: '/vehicles/suzuki-every-2019/hero-front-34.jpg' }
-    ],
-    closerLookPoints: [
-      {
-        id: 'sliding-doors',
-        title: 'Sliding Rear Doors',
-        metric: 'Dual Side',
-        metricLabel: 'Loading Access',
-        subtitle: 'Easy Loading & Unloading',
-        description: 'Dual sliding side doors allow rapid, effortless curb-side loading even in congested Mombasa alleys and narrow loading bays.',
-        imageUrl: '/vehicles/suzuki-every-2019/sliding-doors-seats.jpg'
-      },
-      {
-        id: 'engine-economy',
-        title: '660cc Highly Economical Engine',
-        metric: '20.2 km/L',
-        metricLabel: 'Fuel Economy',
-        subtitle: 'Unmatched Fuel Efficiency',
-        description: 'Compact 660cc Japanese R06A engine engineered for unbeatable fuel economy, low emissions, and super low maintenance costs.',
-        imageUrl: '/vehicles/suzuki-every-2019/engine-bay-660cc.jpg'
-      },
-      {
-        id: 'cargo-space',
-        title: 'Maximum Utility Cargo Bay',
-        metric: '350 KG',
-        metricLabel: 'Max Loading Capacity',
-        subtitle: 'Fold-Flat Rear Seating',
-        description: 'Rear passenger seat folds completely flat into the floor, providing a flat 350kg capacity cargo bed ready for immediate commercial delivery or luggage.',
-        imageUrl: '/vehicles/suzuki-every-2019/cargo-boot-open.jpg'
-      },
-      {
-        id: 'automatic-trans',
-        title: 'Automatic Transmission',
-        metric: 'AT',
-        metricLabel: 'Gearbox Type',
-        subtitle: 'Effortless City Drive',
-        description: 'Smooth dash-mounted automatic transmission with verified 157,000 KM Japanese odometer, ice-cold air conditioning, and power steering.',
-        imageUrl: '/vehicles/suzuki-every-2019/cockpit-dashboard.jpg'
-      }
-    ],
-    editorialFeatures: [
-      {
-        id: 'utility',
-        title: 'Commercial & Urban Utility',
-        badge: 'UTILITY FIRST',
-        lead: 'Maximum internal cubic volume packed into a nimble, park-anywhere chassis.',
-        narrative: [
-          'The 2019 Suzuki Every delivers unmatched business practicality with a massive flat cargo floor and dual sliding doors.',
-          'With a 350kg payload rating and fold-flat passenger bench, it transitions instantly between cargo hauling and crew transport.'
-        ],
-        specs: [
-          { label: 'Payload Capacity', value: '350 kg' },
-          { label: 'Side Access', value: 'Dual Sliding Doors' },
-          { label: 'Rear Access', value: 'Full-Height Tailgate' }
-        ],
-        slides: [
-          {
-            id: 'cargo-bay-slide',
-            title: 'Cavernous Loading Bay',
-            subtitle: 'Flat Floor Architecture',
-            imageUrl: '/vehicles/suzuki-every-2019/cargo-boot-open.jpg',
-            description: 'Wide rear tailgate opening and flat floor make packing effortless.'
-          },
-          {
-            id: 'sliding-doors-slide',
-            title: 'Dual Sliding Side Doors',
-            subtitle: 'Tight Space Loading',
-            imageUrl: '/vehicles/suzuki-every-2019/sliding-doors-seats.jpg',
-            description: 'Park close to walls or other cars and still slide the doors open fully.'
-          }
-        ]
-      },
-      {
-        id: 'cockpit',
-        title: 'Ergonomic Driver Workspace',
-        badge: 'CABIN COMFORT',
-        lead: 'High commanding driving posture with easy controls and walk-through floor.',
-        narrative: [
-          'The driver cockpit features an elevated dash-mounted gear lever that frees up lower floor room.',
-          'Equipped with verified 157,000 KM Japanese odometer, ice-cold factory AC, and crystal-clear instrument dials.'
-        ],
-        specs: [
-          { label: 'Transmission', value: 'Automatic (AT)' },
-          { label: 'Odometer', value: '157,000 KM Verified' },
-          { label: 'Air Conditioning', value: 'Factory High-Output AC' }
-        ],
-        slides: [
-          {
-            id: 'dash-shifter-slide',
-            title: 'Dash-Mounted AT Shifter',
-            subtitle: 'Walk-Through Floor',
-            imageUrl: '/vehicles/suzuki-every-2019/cockpit-dashboard.jpg',
-            description: 'High visibility commanding seating position with responsive power steering.'
-          },
-          {
-            id: 'odometer-cluster-slide',
-            title: 'Verified 157,000 KM Cluster',
-            subtitle: 'Genuine Provenance',
-            imageUrl: '/vehicles/suzuki-every-2019/odometer-cluster.jpg',
-            description: 'Crystal-clear Japanese instrument cluster with gear indicator and trip computer.'
-          }
-        ]
-      }
-    ],
-    chapters: [
-      {
-        id: 'utility-overview',
-        tabLabel: 'Utility & Economics',
-        eyebrow: 'BUILT FOR BUSINESS',
-        title: 'The Ultimate Kenyan Business Van',
-        narrative: [
-          'The 2019 Suzuki Every is celebrated worldwide as the gold standard in micro-commercial transport.',
-          'Its compact exterior footprint weaves through city traffic with ease, while the square-box body design maximizes internal volume.',
-          'Equipped with a punchy 660cc engine and automatic gearbox, it delivers unbeatable 20+ km/L fuel savings with minimal servicing overhead.'
-        ],
-        imageUrl: '/vehicles/suzuki-every-2019/hero-front-34.jpg',
-        highlights: [
-          { label: 'Payload', value: '350 kg' },
-          { label: 'Engine Size', value: '660 cc' },
-          { label: 'Fuel Economy', value: '20.2 km/L' },
-          { label: 'Transmission', value: 'Automatic (AT)' }
-        ]
-      }
-    ],
-    gallery: [
-      { title: 'Suzuki Every 2019 — Front Three Quarter', description: 'Available in our Mombasa showroom next to Ganjoni Primary School.', url: '/vehicles/suzuki-every-2019/hero-front-34.jpg' },
-      { title: 'Suzuki Every 2019 — Front Stance', description: 'Pure White exterior with chrome Suzuki badging and crystal headlights.', url: '/vehicles/suzuki-every-2019/front-stance.jpg' },
-      { title: 'Suzuki Every 2019 — Front Angle', description: 'Compact stance designed for tight city streets and easy parking.', url: '/vehicles/suzuki-every-2019/front-angle.jpg' },
-      { title: 'Suzuki Every 2019 — Front Direct', description: 'Clean body panels, Japanese auction Grade 4.0 inspection.', url: '/vehicles/suzuki-every-2019/front-direct.jpg' },
-      { title: 'Suzuki Every 2019 — Rear Tailgate', description: 'Rear wiper, high-mount brake light, and wide tailgate opening.', url: '/vehicles/suzuki-every-2019/rear-tailgate.jpg' },
-      { title: 'Suzuki Every 2019 — Rear Three Quarter', description: 'Crisp factory paint with tinted privacy glass.', url: '/vehicles/suzuki-every-2019/rear-three-quarter.jpg' },
-      { title: 'Suzuki Every 2019 — Rear Profile', description: 'Sliding door tracks and high vertical roof for tall cargo.', url: '/vehicles/suzuki-every-2019/rear-profile.jpg' },
-      { title: 'Suzuki Every 2019 — Cockpit Dashboard', description: 'Automatic transmission, audio system, dual air vents, and 12V socket.', url: '/vehicles/suzuki-every-2019/cockpit-dashboard.jpg' },
-      { title: 'Suzuki Every 2019 — Odometer Cluster', description: 'Genuine 157,665 km verified Japanese odometer reading.', url: '/vehicles/suzuki-every-2019/odometer-cluster.jpg' },
-      { title: 'Suzuki Every 2019 — Driver Seat', description: 'Durable cloth bucket seat with high lumbar support and cup holders.', url: '/vehicles/suzuki-every-2019/driver-seat.jpg' },
-      { title: 'Suzuki Every 2019 — Passenger Seat', description: 'Clean non-smoker interior preserved in pristine factory condition.', url: '/vehicles/suzuki-every-2019/passenger-seat.jpg' },
-      { title: 'Suzuki Every 2019 — Cabin Walk-Through', description: 'Spacious headspace and clear visibility all around.', url: '/vehicles/suzuki-every-2019/cabin-through-view.jpg' },
-      { title: 'Suzuki Every 2019 — Sliding Door & Rear Bench', description: 'Wide-opening sliding door with folding 2nd-row passenger bench.', url: '/vehicles/suzuki-every-2019/sliding-doors-seats.jpg' },
-      { title: 'Suzuki Every 2019 — Open Cargo Boot', description: 'Huge cargo bay with low loading lip, perfect for 350kg payloads.', url: '/vehicles/suzuki-every-2019/cargo-boot-open.jpg' },
-      { title: 'Suzuki Every 2019 — 660cc Engine Bay', description: 'Clean front compartment with battery, coolant, and brake fluid reservoirs.', url: '/vehicles/suzuki-every-2019/engine-bay-660cc.jpg' }
-    ],
-    specifications: [
-      {
-        category: 'Powertrain & Performance',
-        items: [
-          { label: 'Engine Type', value: '660cc R06A 3-Cylinder DOHC 12V' },
-          { label: 'Horsepower', value: '49 HP @ 5,700 RPM' },
-          { label: 'Torque', value: '62 Nm @ 3,500 RPM' },
-          { label: 'Fuel Delivery', value: 'Multi-Point Fuel Injection (Ultra-Efficient)' },
-          { label: 'Transmission', value: 'Automatic (AT) with Overdrive' },
-          { label: 'Fuel Tank Capacity', value: '37 Liters' }
-        ]
-      },
-      {
-        category: 'Dimensions & Capacities',
-        items: [
-          { label: 'Dimensions (L × W × H)', value: '3,395 × 1,475 × 1,895 mm' },
-          { label: 'Wheelbase', value: '2,430 mm' },
-          { label: 'Ground Clearance', value: '150 mm' },
-          { label: 'Payload Capacity', value: '350 kg' },
-          { label: 'Curb Weight', value: '880 kg' },
-          { label: 'Doors / Seats', value: '5 Doors / 4 Seats' }
-        ]
-      }
-    ],
-    workshopProtocol: [
-      'Comprehensive 100-point pre-delivery mechanical overhaul at Mombasa workshop',
-      'Fresh synthetic engine oil and OEM filter replacement',
-      'Automatic transmission fluid inspection and diagnostic electronic scan',
-      'Front and rear brake pads and suspension bushing inspection',
-      'Dual sliding door tracks lubricated and aligned for effortless glide',
-      'NTSA TIMS logbook transfer and QISJ/JEVIC verification documented'
-    ],
-    equipmentChecklist: [
-      {
-        category: 'COMFORT & CONVENIENCE',
-        items: [
-          { name: 'ACC (Adaptive Cruise)', active: false },
-          { name: 'Air Conditioner', active: true },
-          { name: 'Audio Player', active: true },
-          { name: 'Both Power Slide Door', active: false },
-          { name: 'Cooler', active: true },
-          { name: 'Cruise Control', active: false },
-          { name: 'Double Air Conditioner', active: false },
-          { name: 'Left Side Power Slide Door', active: false },
-          { name: 'Navigation System', active: false },
-          { name: 'Paddle Shift', active: false },
-          { name: 'Power Back Door', active: false },
-          { name: 'Power Seat', active: false },
-          { name: 'Power Steering', active: true },
-          { name: 'Power Window All', active: false },
-          { name: 'Power Window Driver', active: false },
-          { name: 'Power Window Front', active: false },
-          { name: 'Push Start', active: false },
-          { name: 'Steering Switch', active: false },
-        ],
-      },
-      {
-        category: 'DRESS UP',
-        items: [
-          { name: 'Aero Front', active: false },
-          { name: 'Aero Rear', active: false },
-          { name: 'Aero Side', active: false },
-          { name: 'Alloy Wheels', active: false },
-          { name: 'Grill Guard', active: false },
-          { name: 'Rear Spoiler', active: false },
-          { name: 'Wood Combination Steering', active: false },
-        ],
-      },
-      {
-        category: 'EXTERIOR',
-        items: [
-          { name: 'Carrier Base', active: false },
-          { name: 'Roof Box', active: false },
-          { name: 'Roof Carrier', active: false },
-          { name: 'Roof Rails', active: false },
-          { name: 'Sun Roof', active: false },
-          { name: 'Double Sun Roof', active: false },
-          { name: 'Glass Roof', active: false },
-          { name: 'Fog Light', active: false },
-          { name: 'HID Light', active: false },
-          { name: 'LED Light', active: false },
-          { name: 'High Roof', active: true },
-          { name: 'New Shape', active: true },
-          { name: 'Slide Glass', active: true },
-        ],
-      },
-      {
-        category: 'SAFETY',
-        items: [
-          { name: 'ABS', active: true },
-          { name: 'Air Bag', active: true },
-          { name: 'Around View Monitor', active: false },
-          { name: 'Back Camera', active: false },
-          { name: 'Front Camera', active: false },
-          { name: 'Side Camera', active: false },
-          { name: 'Corner Sensor', active: false },
-          { name: 'ESC', active: true },
-        ],
-      },
-      {
-        category: 'OTHER & REMARKS',
-        items: [
-          { name: 'Auto Door', active: false },
-          { name: 'Back Tire', active: true },
-          { name: 'Just Low', active: true },
-          { name: 'Half Leather Seat', active: false },
-          { name: 'Leather Seat', active: false },
-          { name: 'Same Tire', active: true },
-          { name: 'Side Lift Up Seat', active: false },
-          { name: 'Sloper', active: false },
-        ],
-      },
-    ],
-    equipmentRemarks: '4SEATS, 350KG PAYLOAD',
-  },
-  {
     id: "toyota-harrier-gr-sport-2019",
     stockNo: "ALB-HR19",
     sbtStockId: "HR2019",
-    chassisNo: "ASU60-0019284",
     modelCode: "DBA-ASU60W",
     engineCode: "8AR-FTS / 3ZR-FAE (2.0L Petrol)",
     name: "Toyota Harrier GR Sport 2019",
@@ -568,20 +230,20 @@ export const VEHICLES: Vehicle[] = [
     doubleAc: true,
     powerBackDoor: true
     },
-    heroImage: "/vehicles/toyota-harrier-gr-sport-2019/cover.jpg",
+    heroImage: "/vehicles/toyota-harrier-gr-sport-2019/hero-front-34.jpg?v=2",
     heroVideo: "https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-city-streets-at-night-42417-large.mp4",
     colors: [
         {
     name: "Sonic Titanium Metallic",
     hex: "#A8A9AD",
-    imageUrl: "/vehicles/toyota-harrier-gr-sport-2019/hero-front-34.jpg"
+    imageUrl: "/vehicles/toyota-harrier-gr-sport-2019/hero-front-34.jpg?v=2"
         }
     ],
     gallery: [
         {
     title: "Toyota Harrier GR Sport — Front Three Quarter",
     description: "Sporty GR aerodynamic front bumper, signature dark honeycomb mesh, and triple LED optics.",
-    url: "/vehicles/toyota-harrier-gr-sport-2019/hero-front-34.jpg"
+    url: "/vehicles/toyota-harrier-gr-sport-2019/hero-front-34.jpg?v=2"
         },
         {
     title: "Toyota Harrier GR Sport — Front Stance",
@@ -662,7 +324,7 @@ export const VEHICLES: Vehicle[] = [
     metricLabel: "Aero Package",
     subtitle: "Gazoo Racing Front Splitter & Diffuser",
     description: "Factory-tuned aerodynamic package with honeycomb grilles, piano-black accents, and rear sports diffuser.",
-    imageUrl: "/vehicles/toyota-harrier-gr-sport-2019/hero-front-34.jpg"
+    imageUrl: "/vehicles/toyota-harrier-gr-sport-2019/hero-front-34.jpg?v=2"
         },
         {
     id: "gr-wheels",
@@ -1130,12 +792,11 @@ export const VEHICLES: Vehicle[] = [
     id: "toyota-harrier-2020-grey",
     stockNo: "ALB-HR20",
     sbtStockId: "HR2020G",
-    chassisNo: "MXUA80-0020118",
     modelCode: "6BA-MXUA80",
     engineCode: "M20A-FKS (2.0L Dynamic Force Petrol)",
     name: "Toyota Harrier 2020 Grey",
     moniker: "80-Series Dynamic Force Luxury Crossover",
-    essenceQuote: "🚘 TOYOTA HARRIER 2020 – FOR SALE! 🔥\n✨ Premium Style • Comfort • Performance ✨\n📅 Year: 2020 Model | 🎨 Colour: Grey | 🛣️ Mileage: 74,000 KM\n⛽ Engine: 2.0L Dynamic Force Petrol (M20A-FKS)\n✅ Elegant & Stylish SUV | Spacious & Comfortable Interior\n✅ Premium Exterior Design | Ideal for Family & Business Use | Excellent Road Presence\n🏢 ALBERKA ENTERPRISES LTD — Your Trusted Car Partner, 26 Years in Kenya\n📍 Mombasa, Kenya 🇰🇪 | 📞 Call/WhatsApp: 0786000040",
+    essenceQuote: "🚘 TOYOTA HARRIER 2020 – FOR SALE! 🔥\n✨ Premium Style • Comfort • Performance ✨\n📅 Year: 2020 Model | 🎨 Colour: Grey | 🛣️ Mileage: 74,000 KM\n⛽ Engine: 2.0L Dynamic Force Petrol (M20A-FKS)\n✅ Elegant & Stylish SUV | Spacious & Comfortable Interior\n✅ Premium Exterior Design | Ideal for Family & Business Use | Excellent Road Presence\n🏢 ALBERKA ENTERPRISES LTD — Your Trusted Car Partner, 15 Years in Kenya\n📍 Mombasa, Kenya 🇰🇪 | 📞 Call/WhatsApp: 0786000040",
     kicker: "2020 Model · 80-Series New Shape · 74,000 KM · Mombasa Stock",
     tagline: "Toyota Harrier 2020 · 2.0L Dynamic Force Petrol · Slate Grey Metallic · High Spec G Package",
     priceKes: 4500000,
@@ -1206,20 +867,20 @@ export const VEHICLES: Vehicle[] = [
     doubleAc: true,
     powerBackDoor: true
     },
-    heroImage: "/vehicles/toyota-harrier-2020-grey/poster.jpg",
+    heroImage: "/vehicles/toyota-harrier-2020-grey/front-grille-fascia.jpg",
     heroVideo: "https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-city-streets-at-night-42417-large.mp4",
     colors: [
         {
     name: "Slate Grey Metallic",
     hex: "#4A525A",
-    imageUrl: "/vehicles/toyota-harrier-2020-grey/hero-front-34.jpg"
+    imageUrl: "/vehicles/toyota-harrier-2020-grey/front-grille-fascia.jpg"
         }
     ],
     gallery: [
         {
     title: "Toyota Harrier 2020 — Front Three Quarter",
     description: "80-Series front profile with sleek signature LED light guides, radar cruise sensor, and Slate Grey finish.",
-    url: "/vehicles/toyota-harrier-2020-grey/hero-front-34.jpg"
+    url: "/vehicles/toyota-harrier-2020-grey/hero-front-34.jpg?v=2"
         },
         {
     title: "Toyota Harrier 2020 — Front Grille & Fascia",
@@ -1237,39 +898,174 @@ export const VEHICLES: Vehicle[] = [
     url: "/vehicles/toyota-harrier-2020-grey/rear-tailgate-led.jpg"
         },
         {
-    title: "Toyota Harrier 2020 — Executive Driver Cockpit",
-    description: "Floating widescreen infotainment display, saddle-style center console, woodgrain trim, and dual climate.",
-    url: "/vehicles/toyota-harrier-2020-grey/driver-cockpit-console.jpg"
-        },
-        {
-    title: "Toyota Harrier 2020 — Digital Instrument Cluster",
-    description: "Multi-information LCD display with verified 76,045 km Japanese odometer and safety system readouts.",
-    url: "/vehicles/toyota-harrier-2020-grey/digital-odometer-cluster.jpg"
-        },
-        {
-    title: "Toyota Harrier 2020 — Front Luxury Bucket Seats",
-    description: "Ergonomic two-tone ash grey leather and ribbed fabric upholstery with power adjustment.",
-    url: "/vehicles/toyota-harrier-2020-grey/front-leather-seats.jpg"
-        },
-        {
-    title: "Toyota Harrier 2020 — Rear Passenger Lounge",
-    description: "Spacious rear bench with center armrest, cup holders, ISOFIX child seat anchors, and tinted rear glass.",
-    url: "/vehicles/toyota-harrier-2020-grey/rear-leather-seats.jpg"
-        },
-        {
-    title: "Toyota Harrier 2020 — Driver Door Switch Console",
-    description: "Light ash wood trim bezel with one-touch power window switches and power folding mirror adjusters.",
-    url: "/vehicles/toyota-harrier-2020-grey/driver-door-controls.jpg"
-        },
-        {
-    title: "Toyota Harrier 2020 — Wide Cargo Boot",
-    description: "Cavernous boot with retractable luggage roller blind, low loading sill, and 60:40 folding rear seats.",
-    url: "/vehicles/toyota-harrier-2020-grey/open-cargo-trunk.jpg"
-        },
-        {
     title: "Toyota Harrier 2020 — Dynamic Force 2.0L Engine Bay",
     description: "M20A-FKS 2.0L Dual VVT-i petrol engine with Direct Shift-CVT. Unblemished chassis bolts and factory labels.",
     url: "/vehicles/toyota-harrier-2020-grey/engine-bay-m20a.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Rear LED Taillight Detail",
+    description: "Razor-sharp rear LED light blade and sculpted Slate Grey Metallic quarter panel.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-01.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Power Folding Wing Mirror",
+    description: "Aerodynamic side mirror housing with integrated LED turn signal and 360-degree camera.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-02.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Dunlop Tire & Alloy Wheel",
+    description: "Clean Dunlop tread with factory multi-spoke alloy rim.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-03.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Two-Tone Alloy Rim Close-Up",
+    description: "Machined two-tone Toyota alloy wheel and ventilated disc brake assembly.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-04.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Direct Front View",
+    description: "Commanding front fascia with LED headlamps and Slate Grey Metallic paintwork.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-05.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Rear Left Quarter Profile",
+    description: "Sleek coupe-SUV rear roofline, privacy glass, and wraparound LED tail lamp.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-06.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Driver Cabin Entry",
+    description: "Wide-opening driver door revealing the two-tone cockpit and bolstered seating.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-07.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Front Cabin Overview",
+    description: "Spacious driver and front passenger seating with clean Harrier floor mats.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-08.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Driver Footwell & Controls",
+    description: "Clean Harrier-branded floor mat, pedals, and lower dashboard switch bank.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-09.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Steering Wheel & Cluster",
+    description: "Leather-wrapped multi-function steering wheel with adaptive cruise and audio controls.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-10.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Front Two-Tone Seats",
+    description: "Ergonomic ash grey leatherette and ribbed fabric bucket seats in pristine condition.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-11.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Saddle Console & Infotainment",
+    description: "Floating touchscreen display, dual-zone climate panel, and light woodgrain center console.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-12.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Overhead Console & Mirror",
+    description: "Auto-dimming rearview mirror with overhead map lights and SOS call module.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-13.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Harrier Scuff Plate & Power Seat",
+    description: "Brushed metallic Harrier door sill plate and multi-way electric seat adjusters.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-14.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Driver Door Switch Panel",
+    description: "Light ash wood trim armrest with one-touch power windows and mirror folding switches.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-15.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Driver Dashboard Profile",
+    description: "Soft-touch stitched dashboard bolster and ergonomic cockpit layout.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-16.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Passenger Dashboard & Trim",
+    description: "Sculpted soft-touch passenger dash with metallic accent strip and glovebox.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-17.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Front Passenger Door & Seat",
+    description: "Clean two-tone passenger door card and supportive bolstered front seat.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-18.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Sun Visors & Cabin Roof",
+    description: "Dual illuminated vanity mirrors and spotless light grey headliner.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-19.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Leather Gear Shifter",
+    description: "Saddle-mounted leather shift knob flanked by light ash woodgrain trim.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-20.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Center Console & Drive Modes",
+    description: "Electronic parking brake, Auto Hold, and Drive Mode selector beside the shifter.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-21.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Rear Cabin Entry",
+    description: "Generous rear legroom and clean seatbacks with storage pockets.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-22.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Rear Passenger Bench",
+    description: "Three-across rear seating in immaculate two-tone ash grey upholstery.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-23.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Rear Door Woodgrain Trim",
+    description: "Satin chrome door handle and matching light woodgrain window switch bezel.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-24.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Rear A/C Vents & Dual USB",
+    description: "Dedicated rear passenger air conditioning vents and twin USB charging ports.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-25.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Panoramic Cabin View",
+    description: "Full-width view of the 80-Series cockpit, center stack, and front seating.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-26.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Center Stack & Push Start",
+    description: "Engine push-start button, floating infotainment screen, and climate touch panel.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-27.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Left Wing Mirror & Body Line",
+    description: "Gloss black mirror stem and crisp Slate Grey Metallic shoulder crease.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-28.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — M20A-FKS Engine Close-Up",
+    description: "Clean 2.0L Dynamic Force engine bay with intact factory markings and hoses.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-29.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Open Hood Inspection",
+    description: "Straight front radiator support and unblemished engine compartment.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-30.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Showroom Front Left 3/4",
+    description: "Full front-left three-quarter stance under our showroom canopy.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-31.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Showroom Front Right 3/4",
+    description: "Front-right three-quarter angle highlighting LED DRLs and grille.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-32.jpg"
+        },
+        {
+    title: "Toyota Harrier 2020 — Showroom Wide Stance",
+    description: "Wide front three-quarter view ready for immediate viewing and delivery.",
+    url: "/vehicles/toyota-harrier-2020-grey/harrier-2020-33.jpg"
         }
     ],
     closerLookPoints: [
@@ -1296,7 +1092,7 @@ export const VEHICLES: Vehicle[] = [
     title: "JEVIC Verified 74,000 KM Odometer",
     subtitle: "Complete Tokyo Maintenance History",
     description: "Digital instrument panel verifying authentic 76,045 km Japanese export mileage with zero odometer tampering.",
-    imageUrl: "/vehicles/toyota-harrier-2020-grey/digital-odometer-cluster.jpg",
+    imageUrl: "/vehicles/toyota-harrier-2020-grey/harrier-2020-10.jpg",
     metric: "74K KM",
     metricLabel: "Low Certified Mileage"
         },
@@ -1305,7 +1101,7 @@ export const VEHICLES: Vehicle[] = [
     title: "Ash Grey Luxury Leather & Wood Cabin",
     subtitle: "Saddle Console & Floating Display",
     description: "Crafted with soft-touch leatherette, authentic light wood trim console, and ambient quiet cabin insulation.",
-    imageUrl: "/vehicles/toyota-harrier-2020-grey/driver-cockpit-console.jpg",
+    imageUrl: "/vehicles/toyota-harrier-2020-grey/harrier-2020-12.jpg",
     metric: "EXECUTIVE",
     metricLabel: "G Package Luxury Finish"
         }
@@ -1373,7 +1169,7 @@ export const VEHICLES: Vehicle[] = [
     title: "Driver's Command Center",
     subtitle: "Floating Display & Saddle Console",
     description: "High-resolution display with digital climate controls and multi-function leather steering.",
-    imageUrl: "/vehicles/toyota-harrier-2020-grey/driver-cockpit-console.jpg"
+    imageUrl: "/vehicles/toyota-harrier-2020-grey/harrier-2020-27.jpg"
                 }
             ]
         }
@@ -1388,7 +1184,7 @@ export const VEHICLES: Vehicle[] = [
                 "The 2020 Toyota Harrier represents the pinnacle of Japanese crossover refinement.",
                 "Available directly at Alberka Enterprises showroom next to Ganjoni Primary School, Mombasa."
             ],
-    imageUrl: "/vehicles/toyota-harrier-2020-grey/hero-front-34.jpg",
+    imageUrl: "/vehicles/toyota-harrier-2020-grey/front-grille-fascia.jpg",
     highlights: [
                 {
     label: "Year",
@@ -1718,7 +1514,6 @@ export const VEHICLES: Vehicle[] = [
     id: "subaru-xv-2019-black",
     stockNo: "ALB-XV19",
     sbtStockId: "XV2019",
-    chassisNo: "GT7-202338",
     modelCode: "DBA-GT7",
     engineCode: "FB20 (2.0L Boxer Petrol)",
     name: "Subaru XV 2019 AWD",
@@ -1794,20 +1589,20 @@ export const VEHICLES: Vehicle[] = [
     doubleAc: false,
     powerBackDoor: false
     },
-    heroImage: "/vehicles/subaru-xv-2019-black/cover.jpg",
+    heroImage: "https://res.cloudinary.com/ak8nf7d7/image/upload/w_1200,c_limit,q_auto:good,f_jpg/v1796290240/social-posts/subaru-xv-2019-black-622395ada0.jpg",
     heroVideo: "https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-city-streets-at-night-42417-large.mp4",
     colors: [
         {
     name: "Crystal Black Silica",
     hex: "#111215",
-    imageUrl: "/vehicles/subaru-xv-2019-black/hero-front-34.jpg"
+    imageUrl: "https://res.cloudinary.com/ak8nf7d7/image/upload/w_1200,c_limit,q_auto:good,f_jpg/v1796290240/social-posts/subaru-xv-2019-black-622395ada0.jpg"
         }
     ],
     gallery: [
         {
     title: "Subaru XV 2019 — Front Three Quarter",
     description: "Hawk-eye LED headlights, rugged lower cladding, and Crystal Black Silica finish under Mombasa sunshine.",
-    url: "/vehicles/subaru-xv-2019-black/hero-front-34.jpg"
+    url: "/vehicles/subaru-xv-2019-black/hero-front-34.jpg?v=2"
         },
         {
     title: "Subaru XV 2019 — Front Direct Grille Stance",
@@ -1948,7 +1743,7 @@ export const VEHICLES: Vehicle[] = [
                 "The Subaru XV combines agile urban hatchback dimensions with genuine crossover SUV all-wheel-drive capability.",
                 "Available directly at Alberka Enterprises showroom next to Ganjoni Primary School, Mombasa."
             ],
-    imageUrl: "/vehicles/subaru-xv-2019-black/hero-front-34.jpg",
+    imageUrl: "https://res.cloudinary.com/ak8nf7d7/image/upload/w_1200,c_limit,q_auto:good,f_jpg/v1796290240/social-posts/subaru-xv-2019-black-622395ada0.jpg",
     highlights: [
                 {
     label: "Year",
@@ -2278,7 +2073,6 @@ export const VEHICLES: Vehicle[] = [
     id: "volvo-xc40-r-design-2019",
     stockNo: "ALB-XC40",
     sbtStockId: "XC4019",
-    chassisNo: "YV1XZACMCK214613",
     modelCode: "DBA-XB420XC",
     engineCode: "B4204T47 (2.0L Turbo Petrol)",
     name: "Volvo XC40 R-Design 2019",
@@ -2354,20 +2148,20 @@ export const VEHICLES: Vehicle[] = [
     doubleAc: true,
     powerBackDoor: true
     },
-    heroImage: "/vehicles/volvo-xc40-r-design-2019/cover.jpg",
+    heroImage: "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg?v=2",
     heroVideo: "https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-city-streets-at-night-42417-large.mp4",
     colors: [
         {
     name: "Onyx Black Metallic",
     hex: "#0D0E11",
-    imageUrl: "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg"
+    imageUrl: "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg?v=2"
         }
     ],
     gallery: [
         {
     title: "Volvo XC40 R-Design — Front Three Quarter",
     description: "Signature Thor's Hammer LED headlights, high-gloss black R-Design mesh grille, and diamond-cut alloys.",
-    url: "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg"
+    url: "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg?v=2"
         },
         {
     title: "Volvo XC40 R-Design — Aggressive Front Stance",
@@ -2508,7 +2302,7 @@ export const VEHICLES: Vehicle[] = [
                 "The Volvo XC40 R-Design combines sporty aesthetics with Scandinavian functionality.",
                 "Available directly at Alberka Enterprises showroom next to Ganjoni Primary School, Mombasa."
             ],
-    imageUrl: "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg",
+    imageUrl: "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg?v=2",
     highlights: [
                 {
     label: "Year",
@@ -2833,5 +2627,528 @@ export const VEHICLES: Vehicle[] = [
         }
     ],
     equipmentRemarks: "5SEATS, R-DESIGN T4 AWD, HARMAN KARDON, 360 CAMERA, POWER TAILGATE, 40K KM ONLY"
+},
+{
+    id: "toyota-probox-2019",
+    stockNo: "ALB-PB19",
+    sbtStockId: "PB2019S",
+    modelCode: "DBE-NCP160V",
+    engineCode: "1NZ-FE / 1NR-FE Petrol",
+    name: "2019 Toyota Probox",
+    moniker: "THE UNBREAKABLE WORKHORSE",
+    essenceQuote: "Built for relentless daily utility with legendary Toyota reliability and low running costs.",
+    kicker: "2019 Direct Import • Mombasa Showroom",
+    tagline: "120,041 km verified mileage, spacious flat-floor cargo bay, and fuel-sipping automatic powertrain.",
+    priceKes: 1750000,
+    year: 2019,
+    registrationMonth: "01",
+    manufactureYearMonth: "2019 / 01",
+    mileageKm: 120041,
+    steering: "RHD",
+    category: "van",
+    bodyType: "Station Wagon / Commercial Van",
+    fuelType: "Petrol",
+    transmission: "Automatic (CVT)",
+    drivetrain: "2WD (FF)",
+    engine: "1.5L Inline-4 DOHC Petrol",
+    power: "109 HP",
+    torque: "138 Nm",
+    fuelEconomy: "18.2 KM/L",
+    exteriorColor: "Silver Metallic",
+    colorCode: "1E7",
+    interiorColor: "Charcoal Grey",
+    doors: 5,
+    seats: 5,
+    locationYard: "Mombasa Showroom (Next to Ganjoni Primary School)",
+    dimensions: "4,245 × 1,690 × 1,525 mm",
+    m3: "10.94 m³",
+    wheelbase: "2,550 mm",
+    groundClearance: "140 mm",
+    curbWeight: "1,090 kg",
+    grossWeight: "1,490 kg",
+    maxLoadingCapacity: "400 kg",
+    fuelTankCapacity: "50 L",
+    auctionGrade: "4",
+    interiorGrade: "B",
+    auctionHall: "Documentation pending verification",
+    inspectionStatus: "Available for physical inspection at Mombasa Showroom",
+    options: {
+        pushStart: false,
+        smartKey: false,
+        powerWindows: true,
+        airConditioner: true,
+        powerSeats: false,
+        leatherSeats: false,
+        sunroof: false,
+        alloyWheels: false,
+        abs: true,
+        airbags: true,
+        backCamera: false,
+        camera360: false,
+        radarCruise: false,
+        laneAssist: true,
+        ledLights: false,
+        navigation: false,
+        audioPlayer: true
+    },
+    status: "In Stock",
+    heroVideo: "https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-city-streets-at-night-42417-large.mp4",
+    heroImage: "/vehicles/toyota-probox-2019/probox-02.jpg",
+    colors: [
+        {
+            name: "Silver Metallic",
+            hex: "#C0C5CE",
+            imageUrl: "/vehicles/toyota-probox-2019/probox-02.jpg"
+        }
+    ],
+    gallery: [
+        {
+            title: "Toyota Probox — Front Right Three Quarter",
+            description: "Silver Metallic XP160 Probox parked at our Mombasa showroom.",
+            url: "/vehicles/toyota-probox-2019/probox-02.jpg"
+        },
+        {
+            title: "Toyota Probox — Front Left Three Quarter",
+            description: "Clean front bumper, headlamps, and straight side panels.",
+            url: "/vehicles/toyota-probox-2019/probox-01.jpg"
+        },
+        {
+            title: "Toyota Probox — Direct Front View",
+            description: "Upright hood, clear headlights, and rugged front grille.",
+            url: "/vehicles/toyota-probox-2019/probox-04.jpg"
+        },
+        {
+            title: "Toyota Probox — Rear Direct View",
+            description: "Wide-opening tailgate with tinted rear glass and clean bumper.",
+            url: "/vehicles/toyota-probox-2019/probox-03.jpg"
+        },
+        {
+            title: "Toyota Probox — Rear Right Three Quarter",
+            description: "Clean right-side body line and vertical rear tail lamps.",
+            url: "/vehicles/toyota-probox-2019/probox-05.jpg"
+        },
+        {
+            title: "Toyota Probox — Rear Left Three Quarter",
+            description: "Clean left-side profile and rear quarter panel.",
+            url: "/vehicles/toyota-probox-2019/probox-06.jpg"
+        },
+        {
+            title: "Toyota Probox — Open Rear Cargo Bay",
+            description: "Cavernous flat-floor luggage compartment with folding rear bench.",
+            url: "/vehicles/toyota-probox-2019/probox-07.jpg"
+        },
+        {
+            title: "Toyota Probox — Rear Passenger Bench",
+            description: "Clean charcoal fabric rear seating with three-point seatbelts.",
+            url: "/vehicles/toyota-probox-2019/probox-08.jpg"
+        },
+        {
+            title: "Toyota Probox — Driver Cockpit",
+            description: "Ergonomic dashboard, automatic shifter, and 120,041 km odometer.",
+            url: "/vehicles/toyota-probox-2019/probox-09.jpg"
+        },
+        {
+            title: "Toyota Probox — Engine Bay",
+            description: "Clean Toyota DOHC petrol engine bay under open hood.",
+            url: "/vehicles/toyota-probox-2019/probox-10.jpg"
+        }
+    ],
+    closerLookPoints: [
+        {
+            id: "probox-exterior",
+            title: "Showroom-Ready Silver Metallic Body",
+            subtitle: "XP160 Generation",
+            description: "Straight panels, durable unpainted corner bumpers, and compact turning radius built for Kenyan roads.",
+            imageUrl: "/vehicles/toyota-probox-2019/probox-01.jpg",
+            metric: "120K KM",
+            metricLabel: "120,041 KM Mileage"
+        },
+        {
+            id: "probox-cargo",
+            title: "Flat-Floor Commercial & Family Cargo Bay",
+            subtitle: "400 KG Max Payload",
+            description: "Low loading lip and fold-flat rear bench swallow bulky cargo, tools, or luggage effortlessly.",
+            imageUrl: "/vehicles/toyota-probox-2019/probox-07.jpg",
+            metric: "400 KG",
+            metricLabel: "Cargo Capacity"
+        },
+        {
+            id: "probox-cockpit",
+            title: "Practical Driver Workspace",
+            subtitle: "CVT Automatic & A/C",
+            description: "Clean, hard-wearing cabin with cold air conditioning, automatic transmission, and clear sightlines.",
+            imageUrl: "/vehicles/toyota-probox-2019/probox-09.jpg",
+            metric: "18.2 KM/L",
+            metricLabel: "Fuel Economy"
+        },
+        {
+            id: "probox-engine",
+            title: "Proven Toyota DOHC Petrol Engine",
+            subtitle: "Easy Maintenance Nationwide",
+            description: "Clean, dry engine bay with widely available parts and legendary long-distance durability.",
+            imageUrl: "/vehicles/toyota-probox-2019/probox-10.jpg",
+            metric: "KES 1.75M",
+            metricLabel: "Showroom Price"
+        }
+    ],
+    editorialFeatures: [
+        {
+            id: "powertrain",
+            badge: "PROVEN UTILITY",
+            title: "Built to Earn Every Kilometer",
+            lead: "Low fuel consumption, bulletproof mechanicals, and effortless automatic driving.",
+            narrative: [
+                "The XP160 Toyota Probox pairs a responsive DOHC petrol engine with a smooth CVT automatic transmission.",
+                "With 120,041 km on the clock, it is inspected and ready for immediate delivery from our Mombasa showroom."
+            ],
+            specs: [
+                { label: "Mileage", value: "120,041 KM" },
+                { label: "Transmission", value: "Automatic (CVT)" },
+                { label: "Price", value: "KES 1,750,000" }
+            ],
+            slides: [
+                {
+                    id: "probox-engine-slide",
+                    title: "Clean Engine Compartment",
+                    subtitle: "Ready for Inspection",
+                    description: "Clean radiator support and tidy engine bay ready for your mechanic's inspection.",
+                    imageUrl: "/vehicles/toyota-probox-2019/probox-10.jpg"
+                }
+            ]
+        },
+        {
+            id: "interior",
+            badge: "CARGO & CABIN",
+            title: "Maximum Space, Zero Wasted Inches",
+            lead: "Wide rear hatch and durable 5-seat cabin.",
+            narrative: [
+                "Whether hauling supplies or commuting across town, the flat-floor cargo area and upright seating make every trip practical.",
+                "All 10 showroom photos show the exact vehicle on our yard in Mombasa."
+            ],
+            specs: [
+                { label: "Seating", value: "5 Seats" },
+                { label: "Exterior Color", value: "Silver Metallic" },
+                { label: "Location", value: "Mombasa Showroom" }
+            ],
+            slides: [
+                {
+                    id: "probox-cargo-slide",
+                    title: "Wide-Open Rear Cargo Bay",
+                    subtitle: "Low Loading Sill",
+                    description: "Clean cargo floor and tall tailgate opening for effortless loading.",
+                    imageUrl: "/vehicles/toyota-probox-2019/probox-07.jpg"
+                }
+            ]
+        }
+    ],
+    chapters: [
+        {
+            id: "overview",
+            tabLabel: "Overview",
+            eyebrow: "2019 Toyota Probox",
+            title: "Kenya's Most Trusted Utility Wagon",
+            narrative: [
+                "Finished in Silver Metallic with 120,041 km, priced at KES 1,750,000.",
+                "Available for immediate viewing at Alberka Enterprises showroom next to Ganjoni Primary School, Mombasa."
+            ],
+            imageUrl: "/vehicles/toyota-probox-2019/probox-02.jpg",
+            highlights: [
+                { label: "Price", value: "KES 1.75M" },
+                { label: "Mileage", value: "120,041 KM" },
+                { label: "Color", value: "Silver Metallic" }
+            ]
+        }
+    ],
+    specifications: [
+        {
+            category: "Key Details",
+            items: [
+                { label: "Model", value: "Toyota Probox (XP160)" },
+                { label: "Mileage", value: "120,041 KM" },
+                { label: "Price", value: "KES 1,750,000" },
+                { label: "Transmission", value: "Automatic (CVT)" },
+                { label: "Fuel", value: "Petrol" },
+                { label: "Color", value: "Silver Metallic" }
+            ]
+        }
+    ],
+    workshopProtocol: [
+        "Physical yard inspection completed at Alberka Enterprises Mombasa",
+        "Engine bay, fluids, and transmission checked",
+        "Ready for viewing next to Ganjoni Primary School"
+    ]
+},
+{
+    id: "toyota-vitz-2019",
+    stockNo: "ALB-VT19",
+    sbtStockId: "VT2019W",
+    modelCode: "DBA-NSP130",
+    engineCode: "1NR-FKE (1.3L VVT-iE Petrol)",
+    name: "2019 Toyota Vitz",
+    moniker: "THE AGILE CITY HATCH",
+    essenceQuote: "Effortless urban agility with 1NR-FKE VVT-iE fuel economy and facelift styling.",
+    kicker: "2019 Direct Import • Mombasa Showroom",
+    tagline: "99,250 km mileage, Pearl White finish, two-tone alloy wheels, and reverse camera.",
+    priceKes: 1650000,
+    year: 2019,
+    registrationMonth: "01",
+    manufactureYearMonth: "2019 / 01",
+    mileageKm: 99250,
+    steering: "RHD",
+    category: "compact",
+    bodyType: "5-Door Hatchback",
+    fuelType: "Petrol",
+    transmission: "Automatic (CVT)",
+    drivetrain: "2WD (FF)",
+    engine: "1.3L 1NR-FKE VVT-iE 4-Cylinder Petrol",
+    power: "99 HP",
+    torque: "121 Nm",
+    fuelEconomy: "25.0 KM/L",
+    exteriorColor: "Pearl White",
+    colorCode: "070",
+    interiorColor: "Charcoal Black",
+    doors: 5,
+    seats: 5,
+    locationYard: "Mombasa Showroom (Next to Ganjoni Primary School)",
+    dimensions: "3,945 × 1,695 × 1,500 mm",
+    m3: "10.03 m³",
+    wheelbase: "2,510 mm",
+    groundClearance: "145 mm",
+    curbWeight: "1,020 kg",
+    grossWeight: "1,295 kg",
+    fuelTankCapacity: "42 L",
+    auctionGrade: "4",
+    interiorGrade: "B",
+    auctionHall: "Documentation pending verification",
+    inspectionStatus: "Available for physical inspection at Mombasa Showroom",
+    options: {
+        pushStart: false,
+        smartKey: false,
+        powerWindows: true,
+        airConditioner: true,
+        powerSeats: false,
+        leatherSeats: false,
+        sunroof: false,
+        alloyWheels: true,
+        abs: true,
+        airbags: true,
+        backCamera: true,
+        camera360: false,
+        radarCruise: false,
+        laneAssist: true,
+        ledLights: false,
+        navigation: true,
+        audioPlayer: true,
+        fogLights: true
+    },
+    status: "In Stock",
+    heroVideo: "https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-city-streets-at-night-42417-large.mp4",
+    heroImage: "/vehicles/toyota-vitz-2019/vitz-01-front-right-34.jpg",
+    colors: [
+        {
+            name: "Pearl White",
+            hex: "#F8F9FA",
+            imageUrl: "/vehicles/toyota-vitz-2019/vitz-01-front-right-34.jpg"
+        }
+    ],
+    gallery: [
+        {
+            title: "Toyota Vitz — Front Right Three Quarter",
+            description: "Pearl White facelift Toyota Vitz parked at Alberka Enterprises Mombasa.",
+            url: "/vehicles/toyota-vitz-2019/vitz-01-front-right-34.jpg"
+        },
+        {
+            title: "Toyota Vitz — Front Left Three Quarter",
+            description: "Sharp lower grille, front fog lamps, and machined two-tone alloy wheels.",
+            url: "/vehicles/toyota-vitz-2019/vitz-02-front-left-34.jpg"
+        },
+        {
+            title: "Toyota Vitz — Direct Front View",
+            description: "Clean Pearl White hood, clear headlamps, and bold facelift bumper.",
+            url: "/vehicles/toyota-vitz-2019/vitz-03-front-direct.jpg"
+        },
+        {
+            title: "Toyota Vitz — Rear Left Three Quarter",
+            description: "Sculpted rear LED-style tail lamps, Vitz badging, and privacy glass.",
+            url: "/vehicles/toyota-vitz-2019/vitz-04-rear-left-34.jpg"
+        },
+        {
+            title: "Toyota Vitz — Rear Right Three Quarter",
+            description: "Clean right-side profile, rain visors, and two-tone alloy rims.",
+            url: "/vehicles/toyota-vitz-2019/vitz-05-rear-right-34.jpg"
+        },
+        {
+            title: "Toyota Vitz — Rear Direct View",
+            description: "Wide rear hatch with factory reverse camera and rear wiper.",
+            url: "/vehicles/toyota-vitz-2019/vitz-06-rear-direct.jpg"
+        },
+        {
+            title: "Toyota Vitz — Two-Tone Alloy Wheel",
+            description: "Machined Toyota two-tone alloy wheel with Bridgestone tires.",
+            url: "/vehicles/toyota-vitz-2019/vitz-07-alloy-wheel.jpg"
+        },
+        {
+            title: "Toyota Vitz — Driver Cockpit & Dashboard",
+            description: "Touchscreen infotainment, dashcam, climate dials, and clean steering wheel.",
+            url: "/vehicles/toyota-vitz-2019/vitz-08-cockpit-dash.jpg"
+        },
+        {
+            title: "Toyota Vitz — Front Cockpit & Seating",
+            description: "Supportive charcoal patterned seats and spotless dashboard.",
+            url: "/vehicles/toyota-vitz-2019/vitz-09-front-seats.jpg"
+        },
+        {
+            title: "Toyota Vitz — Rear Passenger Bench",
+            description: "Clean charcoal fabric rear seats with generous legroom.",
+            url: "/vehicles/toyota-vitz-2019/vitz-10-rear-seats.jpg"
+        },
+        {
+            title: "Toyota Vitz — Open Rear Cargo Boot",
+            description: "Deep hatchback luggage bay with split-folding rear seats.",
+            url: "/vehicles/toyota-vitz-2019/vitz-11-open-boot.jpg"
+        },
+        {
+            title: "Toyota Vitz — 1NR-FKE VVT-iE Engine Bay",
+            description: "Clean 1.3L VVT-iE engine bay with Panasonic battery and intact factory decals.",
+            url: "/vehicles/toyota-vitz-2019/vitz-12-engine-bay.jpg"
+        }
+    ],
+    closerLookPoints: [
+        {
+            id: "vitz-facelift",
+            title: "Pearl White Facelift Styling",
+            subtitle: "Fog Lights & Two-Tone Alloys",
+            description: "Modern aggressive front grille, chrome accent trim, front fog lamps, and machined two-tone alloy wheels.",
+            imageUrl: "/vehicles/toyota-vitz-2019/vitz-01-front-right-34.jpg",
+            metric: "99K KM",
+            metricLabel: "99,250 KM Mileage"
+        },
+        {
+            id: "vitz-engine",
+            title: "1NR-FKE VVT-iE 1.3L Powertrain",
+            subtitle: "25.0 KM/L Efficiency",
+            description: "Ultra-clean VVT-iE engine bay delivering smooth CVT acceleration and exceptional daily fuel savings.",
+            imageUrl: "/vehicles/toyota-vitz-2019/vitz-12-engine-bay.jpg",
+            metric: "25.0 KM/L",
+            metricLabel: "Fuel Economy"
+        },
+        {
+            id: "vitz-cockpit",
+            title: "Touchscreen & Reverse Camera",
+            subtitle: "Ready for City Parking",
+            description: "Factory touchscreen head unit, reverse camera, dashcam, and clean charcoal fabric interior.",
+            imageUrl: "/vehicles/toyota-vitz-2019/vitz-08-cockpit-dash.jpg",
+            metric: "KES 1.65M",
+            metricLabel: "Showroom Price"
+        },
+        {
+            id: "vitz-boot",
+            title: "Practical 5-Door Hatchback Boot",
+            subtitle: "60:40 Folding Rear Bench",
+            description: "Deep rear luggage compartment with fold-flat rear seats for shopping, travel, or daily errands.",
+            imageUrl: "/vehicles/toyota-vitz-2019/vitz-11-open-boot.jpg",
+            metric: "5-DOOR",
+            metricLabel: "Versatile Hatch"
+        }
+    ],
+    editorialFeatures: [
+        {
+            id: "powertrain",
+            badge: "1NR-FKE VVT-iE",
+            title: "Built for Kenyan City & Highway Commutes",
+            lead: "Smooth CVT automatic, crisp throttle response, and class-leading fuel economy.",
+            narrative: [
+                "The 1.3L 1NR-FKE VVT-iE engine pairs high thermal efficiency with effortless CVT gearing.",
+                "With 99,250 km on the odometer, this Pearl White Vitz is inspected and ready at our Mombasa showroom."
+            ],
+            specs: [
+                { label: "Engine", value: "1.3L 1NR-FKE VVT-iE Petrol" },
+                { label: "Mileage", value: "99,250 KM" },
+                { label: "Price", value: "KES 1,650,000" }
+            ],
+            slides: [
+                {
+                    id: "vitz-engine-slide",
+                    title: "Clean 1NR-FKE Engine Bay",
+                    subtitle: "Factory Labels Intact",
+                    description: "Clean radiator support, VVT-iE cover, and Panasonic battery ready for inspection.",
+                    imageUrl: "/vehicles/toyota-vitz-2019/vitz-12-engine-bay.jpg"
+                }
+            ]
+        },
+        {
+            id: "interior",
+            badge: "CLEAN CABIN",
+            title: "Touchscreen, Dashcam & Charcoal Trim",
+            lead: "Spotless 5-seat interior with reverse camera and cold A/C.",
+            narrative: [
+                "Equipped with a touchscreen display, reverse camera, dashcam, and clean charcoal fabric seats.",
+                "All 12 photos show the exact car parked at our Mombasa showroom."
+            ],
+            specs: [
+                { label: "Seating", value: "5 Seats" },
+                { label: "Color", value: "Pearl White" },
+                { label: "Location", value: "Mombasa Showroom" }
+            ],
+            slides: [
+                {
+                    id: "vitz-cockpit-slide",
+                    title: "Driver Cockpit & Infotainment",
+                    subtitle: "Clean & Functional",
+                    description: "Touchscreen head unit, intuitive climate dials, and clean steering wheel.",
+                    imageUrl: "/vehicles/toyota-vitz-2019/vitz-08-cockpit-dash.jpg"
+                }
+            ]
+        }
+    ],
+    chapters: [
+        {
+            id: "overview",
+            tabLabel: "Overview",
+            eyebrow: "2019 Toyota Vitz",
+            title: "Pearl White Efficiency Meets Everyday Style",
+            narrative: [
+                "Finished in Pearl White with 99,250 km, priced at KES 1,650,000.",
+                "Available for immediate viewing at Alberka Enterprises showroom next to Ganjoni Primary School, Mombasa."
+            ],
+            imageUrl: "/vehicles/toyota-vitz-2019/vitz-01-front-right-34.jpg",
+            highlights: [
+                { label: "Price", value: "KES 1.65M" },
+                { label: "Mileage", value: "99,250 KM" },
+                { label: "Color", value: "Pearl White" }
+            ]
+        }
+    ],
+    specifications: [
+        {
+            category: "Key Details",
+            items: [
+                { label: "Model", value: "Toyota Vitz (NSP130)" },
+                { label: "Mileage", value: "99,250 KM" },
+                { label: "Price", value: "KES 1,650,000" },
+                { label: "Engine", value: "1.3L 1NR-FKE VVT-iE Petrol" },
+                { label: "Transmission", value: "Automatic (CVT)" },
+                { label: "Color", value: "Pearl White" }
+            ]
+        }
+    ],
+    workshopProtocol: [
+        "Physical yard inspection completed at Alberka Enterprises Mombasa",
+        "Engine bay, fluids, and transmission checked",
+        "Ready for viewing next to Ganjoni Primary School"
+    ]
 }
 ];
+
+
+/**
+ * Display title for a vehicle. Some CMS/bot records store the model year inside
+ * `name` while curated records keep it in `year`; never render it twice.
+ */
+export function vehicleDisplayName(year: number | string, name: string): string {
+  const y = String(year ?? '').trim();
+  const n = String(name ?? '').trim();
+  if (!y || !n) return n || y;
+  const hasYear = new RegExp(`(^|\\D)${y}(\\D|$)`).test(n);
+  return hasYear ? n : `${y} ${n}`;
+}

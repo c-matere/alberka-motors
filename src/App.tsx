@@ -69,9 +69,9 @@ export function App() {
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('alberka_favorites');
-      return saved ? JSON.parse(saved) : ['volvo-xc40-r-design-2019', 'toyota-harrier-2020-grey', 'subaru-xv-2019-black', 'toyota-harrier-gr-sport-2019', 'suzuki-every-2019'];
+      return saved ? JSON.parse(saved) : ['volvo-xc40-r-design-2019', 'toyota-harrier-2020-grey', 'subaru-xv-2019-black', 'toyota-harrier-gr-sport-2019'];
     } catch {
-      return ['volvo-xc40-r-design-2019', 'toyota-harrier-2020-grey', 'subaru-xv-2019-black', 'toyota-harrier-gr-sport-2019', 'suzuki-every-2019'];
+      return ['volvo-xc40-r-design-2019', 'toyota-harrier-2020-grey', 'subaru-xv-2019-black', 'toyota-harrier-gr-sport-2019'];
     }
   });
 
@@ -127,7 +127,7 @@ export function App() {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
       
-      // Car detail page: #car-suzuki-every-2019
+      // Car detail page: #car-toyota-harrier-gr-sport-2019
       if (hash.startsWith('car-')) {
         const carId = hash.replace('car-', '');
         const found = vehicles.find((v) => v.id === carId);

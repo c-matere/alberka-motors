@@ -1,7 +1,7 @@
 import { Vehicle } from './vehicles';
 
 export interface ModelHub {
-  id: string; // e.g. 'toyota-prado', 'suzuki-every'
+  id: string; // e.g. 'toyota-harrier', 'subaru-xv'
   name: string;
   make: string;
   title: string;
@@ -38,27 +38,6 @@ export const MODEL_HUBS: ModelHub[] = [
       { label: 'Platform & Styling', value: '80-Series & GR', desc: 'Continuous LED rear light bar, sculpted coupe aerodynamics, and commanding presence.' },
       { label: 'Dynamic Efficiency', value: '15.8 KM/L', desc: 'M20A-FKS Dynamic Force engine with physical launch gear Direct Shift-CVT.' },
       { label: 'Cabin Luxury', value: 'Leather & Tech', desc: 'Touchscreen display, dual-zone climate, power seating, and radar cruise control.' },
-    ],
-  },
-  {
-    id: 'suzuki-every',
-    name: 'Suzuki Every',
-    make: 'Suzuki',
-    title: 'Suzuki Every Van Fleet Hub',
-    subtitle: '660cc Highly Economical Engine · Dual Sliding Doors · Maximum Commercial & Urban Utility',
-    tagline: 'The ultimate fuel-saver van in Kenya. Compact, reliable, ultra-efficient, and engineered for maximum payload utility with rock-bottom running costs.',
-    startingPriceKes: 1050000,
-    heroImage: '/vehicles/suzuki-every-2019/hero-front-34.jpg',
-    badge: 'FUEL SAVER UTILITY · READY TO WORK',
-    avgFuelEconomy: '20.2 KM/L',
-    groundClearance: '150 mm',
-    seatingCapacity: '4 Seats (Fold-Flat Cargo)',
-    driveTypes: '2WD Automatic',
-    verdict: 'Super-low maintenance, massive payload cargo volume with dual sliding doors, and unrivaled 20+ KM/L economy for business or city deliveries.',
-    highlights: [
-      { label: 'Fuel Economy', value: '20.2 KM/L', desc: 'Highly economical 660cc engine saves thousands weekly on fuel.' },
-      { label: 'Loading Utility', value: 'Dual Sliding Doors', desc: 'Effortless loading/unloading in tight Mombasa alleys and loading bays.' },
-      { label: 'Delivered Cash', value: 'KES 1,050,000', desc: 'All duties paid, NTSA registration ready, turnkey delivery.' },
     ],
   },
   {
@@ -109,7 +88,6 @@ export const MODEL_HUBS: ModelHub[] = [
 export function getVehicleHubId(vehicle: Vehicle): string {
   if (vehicle.hubId) return vehicle.hubId;
   const lower = vehicle.name.toLowerCase();
-  if (lower.includes('every') || lower.includes('suzuki')) return 'suzuki-every';
   if (lower.includes('volvo') || lower.includes('xc40')) return 'volvo-xc40';
   if (lower.includes('xv') || lower.includes('subaru')) return 'subaru-xv';
   return 'toyota-harrier';

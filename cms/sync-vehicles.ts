@@ -18,7 +18,7 @@ function toPayloadData(vehicle: (typeof VEHICLES)[number]) {
     name: v.name,
     stockNo: v.stockNo,
     sbtStockId: v.sbtStockId,
-    chassisNo: v.chassisNo,
+    chassisNo: 'N/A',
     modelCode: v.modelCode,
     engineCode: v.engineCode,
     moniker: v.moniker,

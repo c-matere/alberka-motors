@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Bookmark, ArrowRight, Trash2, MessageCircle, Columns2, List, Sparkles } from 'lucide-react';
-import { Vehicle } from '../data/vehicles';
+import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { SkeletonImage } from './SkeletonImage';
 
 interface FavoritesModalProps {
@@ -271,7 +271,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
               {savedVehicles.length} vehicle{savedVehicles.length > 1 ? 's' : ''} saved for comparison
             </span>
             <a
-              href={`https://wa.me/254180423075?text=${encodeURIComponent(`Hello Alberka Enterprises, I have saved ${savedVehicles.length} vehicle(s) on your website: ${savedVehicles.map(v => `${v.year} ${v.name} (Stock ID: ${v.sbtStockId || v.stockNo})`).join(', ')}. Please confirm their viewing schedule at your showroom next to Ganjoni Primary School, Mombasa.`)}`}
+              href={`https://wa.me/254180423075?text=${encodeURIComponent(`Hello Alberka Enterprises, I have saved ${savedVehicles.length} vehicle(s) on your website: ${savedVehicles.map(v => `${vehicleDisplayName(v.year, v.name)} (Stock ID: ${v.sbtStockId || v.stockNo})`).join(', ')}. Please confirm their viewing schedule at your showroom next to Ganjoni Primary School, Mombasa.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#222222] hover:bg-black text-white font-medium w-full sm:w-auto text-xs py-2.5 px-5 rounded-full flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:scale-[1.01] active:scale-98 transition-all"

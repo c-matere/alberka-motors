@@ -270,7 +270,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             {/* Quick SBT Metrics Grid */}
             <div className="p-4 mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left bg-zinc-50 border border-zinc-200 rounded-xl">
               <div>
-                <span className="text-xs text-zinc-600 block mb-1">Chassis / Model Code</span>
+                <span className="text-xs text-zinc-600 block mb-1">Model Code</span>
                 <span className="font-mono font-bold text-xs sm:text-sm text-zinc-950 truncate block">
                   {vehicle.modelCode}
                 </span>
@@ -400,12 +400,6 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Model</span>
                   <span className="font-bold text-zinc-950">{vehicle.modelCode}</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-zinc-200">
-                  <span className="text-zinc-600">Chassis / Frame #</span>
-                  <span className="font-mono font-bold text-zinc-950 bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">
-                    {vehicle.chassisNo}
-                  </span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Grade / Edition</span>
@@ -701,7 +695,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   <h4 className="text-sm font-bold text-zinc-950">
                     100-Point Workshop Inspection Certificate
                   </h4>
-                  <p className="text-xs text-zinc-600">Inspected and certified for Stock #{vehicle.stockNo} • {vehicle.chassisNo}</p>
+                  <p className="text-xs text-zinc-600">Inspected and certified for Stock #{vehicle.stockNo}</p>
                 </div>
               </div>
               <button
@@ -741,7 +735,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </button>
 
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo},%20Chassis%20${vehicle.chassisNo})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
+                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full w-full sm:w-auto inline-flex items-center justify-center shadow-sm transition-all hover:scale-105 active:scale-95"
@@ -777,7 +771,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               {vehicle.auctionHall} Auction Sheet & SBT Inspection
             </h3>
             <p className="text-xs text-zinc-600 mb-5 font-mono">
-              Chassis: {vehicle.chassisNo} • Grade: {vehicle.auctionGrade} • Interior: {vehicle.interiorGrade}
+              Grade: {vehicle.auctionGrade} • Interior: {vehicle.interiorGrade}
             </p>
 
             <div className="bg-zinc-50 p-4 rounded-lg text-xs font-mono space-y-2 border border-zinc-200">
@@ -788,10 +782,6 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               <div className="flex justify-between border-b border-zinc-200 pb-1.5">
                 <span className="text-zinc-600">Stock No / SBT Ref:</span>
                 <span className="text-zinc-950 font-bold">{vehicle.stockNo} / {vehicle.sbtStockId || `SBT-${vehicle.stockNo}`}</span>
-              </div>
-              <div className="flex justify-between border-b border-zinc-200 pb-1.5">
-                <span className="text-zinc-600">Frame / Chassis #:</span>
-                <span className="text-zinc-950 font-bold">{vehicle.chassisNo}</span>
               </div>
               <div className="flex justify-between border-b border-zinc-200 pb-1.5">
                 <span className="text-zinc-600">Auction Score:</span>
@@ -813,7 +803,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
 
             <div className="mt-5 flex justify-end">
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Motors,%20please%20send%20the%20original%20scanned%20Japanese%20auction%20sheet%20PDF%20for%20${encodeURIComponent(vehicle.name)}%20(Chassis%20${vehicle.chassisNo}).`}
+                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Motors,%20please%20send%20the%20original%20scanned%20Japanese%20auction%20sheet%20PDF%20for%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo}).`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full transition-all inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 cursor-pointer"

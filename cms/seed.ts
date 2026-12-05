@@ -65,7 +65,7 @@ async function seed() {
         ctaText: 'Explore Available Fleet',
         ctaLink: '#inventory',
         stats: [
-          { label: 'YEARS IN KENYA', value: '26 Years', description: 'Established in 2000' },
+          { label: 'YEARS IN KENYA', value: '15 Years', description: 'Established in 2000' },
           { label: 'DELIVERED UNITS', value: '4,000+', description: 'Satisfied Kenyan drivers' },
           { label: 'AUCTION STANDARD', value: 'Grade 4.5+', description: 'USS Tokyo & TAA Auctions' },
           { label: 'WORKSHOP WARRANTY', value: '5,000 KM', description: 'In-house mechanical cover' },
@@ -94,12 +94,12 @@ async function seed() {
         title: 'About Alberka',
         slug: 'about',
         badge: 'HERITAGE & PROVENANCE · ESTABLISHED 2000',
-        heroTitle: '26 Years in Kenya. 4,000+ Verified Imports.',
+        heroTitle: '15 Years in Kenya. 4,000+ Verified Imports.',
         heroSubtitle: 'Founded in 2000, Alberka Enterprises was built on one strict standard: zero accident histories, zero mileage tampering, and transparent direct pricing.',
         ctaText: 'Browse Inspected Vehicles',
         ctaLink: '#inventory',
         stats: [
-          { label: 'FOUNDED', value: 'Year 2000', description: '26 years continuous operations' },
+          { label: 'FOUNDED', value: 'Year 2000', description: '15 years continuous operations' },
           { label: 'CARS DELIVERED', value: '4,000+ Vehicles', description: 'Kenya clients nationwide' },
           { label: 'AUCTION QUALITY', value: 'Grade 4.5+ Benchmark', description: 'USS Tokyo & CAA Chubu' },
           { label: 'WARRANTY', value: '5,000 KM Written', description: 'Supported by in-house workshop' },

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, MessageCircle, Calendar, FileText, Phone, Mail, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { Vehicle } from '../data/vehicles';
+import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 
 interface WhispersDrawerProps {
   isOpen: boolean;
@@ -45,7 +45,7 @@ export const WhispersDrawer: React.FC<WhispersDrawerProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const selectedCar = vehicles.find((v) => v.id === formData.vehicleId) || vehicles.find((v) => v.id === initialVehicleId) || vehicles[0];
-    const carName = selectedCar ? `${selectedCar.year} ${selectedCar.name}` : 'Selected Vehicle';
+    const carName = selectedCar ? `${vehicleDisplayName(selectedCar.year, selectedCar.name)}` : 'Selected Vehicle';
     const stockId = selectedCar?.sbtStockId || selectedCar?.stockNo || 'N/A';
 
     // 1. Persist lead directly into Payload CMS database
@@ -211,7 +211,7 @@ export const WhispersDrawer: React.FC<WhispersDrawerProps> = ({
                     >
                       {vehicles.map((v) => (
                         <option key={v.id} value={v.id}>
-                          {v.year} {v.name} ({v.sbtStockId || v.stockNo}) — KES {v.priceKes.toLocaleString()}
+                          {vehicleDisplayName(v.year, v.name)} ({v.sbtStockId || v.stockNo}) — KES {v.priceKes.toLocaleString()}
                         </option>
                       ))}
                     </select>

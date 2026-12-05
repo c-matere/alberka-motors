@@ -12,7 +12,7 @@ import {
   Calendar,
   ShieldCheck
 } from 'lucide-react';
-import { Vehicle } from '../data/vehicles';
+import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { LOCATION_IMAGES, LocationImage } from '../data/location';
 
 interface ShowroomMapHubProps {
@@ -302,7 +302,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
                     {vehicles.length > 0 ? (
                       vehicles.map((v) => (
                         <option key={v.id} value={v.name}>
-                          {v.year} {v.name} · KES {(v.priceKes / 1000000).toFixed(2)}M
+                          {vehicleDisplayName(v.year, v.name)} · KES {(v.priceKes / 1000000).toFixed(2)}M
                         </option>
                       ))
                     ) : (

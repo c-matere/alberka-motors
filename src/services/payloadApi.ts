@@ -9,7 +9,6 @@ function mapPayloadVehicle(doc: any): Vehicle {
     id: doc.slug || doc.id,
     stockNo: doc.stockNo,
     sbtStockId: doc.sbtStockId || `SBT-${doc.stockNo}`,
-    chassisNo: doc.chassisNo || 'N/A',
     modelCode: doc.modelCode || 'N/A',
     engineCode: doc.engineCode || 'N/A',
     name: doc.name,

@@ -40,7 +40,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-zinc-950 tracking-[-0.035em] leading-[1.05]">
             {pageData?.heroTitle || (
-              <>26 Years in Kenya.<br />4,000+ Verified Imports.</>
+              <>15 Years in Kenya.<br />4,000+ Verified Imports.</>
             )}
           </h1>
           <p className="text-base sm:text-lg text-zinc-600 leading-relaxed font-normal max-w-2xl mx-auto">
@@ -72,7 +72,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div>
               <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block mb-1">FOUNDED</span>
               <span className="text-base sm:text-lg font-bold text-zinc-950 block">Year 2000</span>
-              <span className="text-xs text-zinc-600">26 years continuous operations</span>
+              <span className="text-xs text-zinc-600">15 years continuous operations</span>
             </div>
             <div>
               <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block mb-1">CARS DELIVERED</span>

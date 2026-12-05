@@ -41,7 +41,7 @@ import {
   FileCheck2,
   Search
 } from 'lucide-react';
-import { Vehicle, EditorialFeature, FeatureSlide } from '../data/vehicles';
+import { Vehicle, EditorialFeature, FeatureSlide, vehicleDisplayName } from '../data/vehicles';
 import { SkeletonImage } from './SkeletonImage';
 import { SectionGradientFade } from './SectionGradientFade';
 import { VehicleCard } from './VehicleCard';
@@ -429,7 +429,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
 
   const handleShareVehicle = async () => {
     const shareUrl = window.location.href;
-    const shareTitle = `${vehicle.year} ${vehicle.name} · Alberka Enterprises Limited Mombasa`;
+    const shareTitle = `${vehicleDisplayName(vehicle.year, vehicle.name)} · Alberka Enterprises Limited Mombasa`;
 
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
@@ -815,7 +815,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
 
           {/* Listing Title */}
           <h1 className="text-2xl sm:text-3xl font-semibold text-[#222222] tracking-tight pt-1">
-            {vehicle.year} {vehicleDisplayTitle}
+            {vehicleDisplayName(vehicle.year, vehicleDisplayTitle)}
           </h1>
 
           {/* Subtitle / Metadata strip */}
@@ -1042,7 +1042,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                 About this vehicle
               </h2>
               <p className="text-sm text-[#222222] leading-relaxed font-normal">
-                {vehicle.tagline || vehicle.moniker}. This {vehicle.year} {vehicle.name} has been hand-selected from Japanese wholesale auctions for optimal mechanical durability and high resale retention on Kenyan roads.
+                {vehicle.tagline || vehicle.moniker}. This {vehicleDisplayName(vehicle.year, vehicle.name)} has been hand-selected from Japanese wholesale auctions for optimal mechanical durability and high resale retention on Kenyan roads.
               </p>
             </div>
 
@@ -1144,7 +1144,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                       <a href="tel:+254786000040" className="w-7 h-7 rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] border border-[#ebebeb] text-[#222222] flex items-center justify-center">
                         <Phone className="w-3 h-3" />
                       </a>
-                      <a href={`https://wa.me/254786000040?text=${encodeURIComponent(`Hi, I'm interested in ${vehicle.year} ${vehicle.name} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+                      <a href={`https://wa.me/254786000040?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
                         <MessageCircle className="w-3.5 h-3.5 fill-white text-white" />
                       </a>
                     </div>
@@ -1158,7 +1158,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                       <a href="tel:+254180423075" className="w-7 h-7 rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] border border-[#ebebeb] text-[#222222] flex items-center justify-center">
                         <Phone className="w-3 h-3" />
                       </a>
-                      <a href={`https://wa.me/254180423075?text=${encodeURIComponent(`Hi, I'm interested in ${vehicle.year} ${vehicle.name} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+                      <a href={`https://wa.me/254180423075?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
                         <MessageCircle className="w-3.5 h-3.5 fill-white text-white" />
                       </a>
                     </div>
@@ -1285,7 +1285,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               Where you'll view & test drive
             </h2>
             <p className="text-xs sm:text-sm text-[#6a6a6a] max-w-2xl">
-              This {vehicle.year} {vehicle.name} is stationed at our flagship showroom next to Ganjoni Primary School, Mombasa. Put it on our workshop hoist, inspect its Japanese export dossier, or take it on an extended test drive.
+              This {vehicleDisplayName(vehicle.year, vehicle.name)} is stationed at our flagship showroom next to Ganjoni Primary School, Mombasa. Put it on our workshop hoist, inspect its Japanese export dossier, or take it on an extended test drive.
             </p>
           </div>
 
@@ -1335,7 +1335,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   <span>Get Google Maps Directions</span>
                 </a>
                 <a
-                  href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicle.year + ' ' + vehicle.name)}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20at%20your%20showroom%20next%20to%20Ganjoni%20Primary%20School,%20Mombasa.`}
+                  href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20at%20your%20showroom%20next%20to%20Ganjoni%20Primary%20School,%20Mombasa.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-white hover:bg-[#f7f7f7] border border-[#ebebeb] text-[#222222] font-medium py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
@@ -1468,7 +1468,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   Auction Inspection Sheet
                 </h3>
                 <p className="font-mono text-[10.5px] sm:text-[11px] text-[#6B6459]">
-                  {vehicle.name} · Stock {vehicle.stockNo} · Chassis {vehicle.chassisNo}
+                  {vehicle.name} · Stock {vehicle.stockNo}
                 </p>
                 <p className="text-xs text-[#575047] leading-relaxed max-w-lg">
                   Direct from {vehicle.auctionHall || 'CAA Tokyo / Direct Japanese Import'}. Third-party verification recorded before shipment to Mombasa.
@@ -1591,7 +1591,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               </span>
 
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20please%20send%20me%20the%20original%20Japanese%20auction%20sheet%20PDF%20for%20the%20${encodeURIComponent(vehicle.year + ' ' + vehicle.name)}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20from%20${encodeURIComponent(vehicle.auctionHall || 'Direct Japanese Import')}.`}
+                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20please%20send%20me%20the%20original%20Japanese%20auction%20sheet%20PDF%20for%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20from%20${encodeURIComponent(vehicle.auctionHall || 'Direct Japanese Import')}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#DC2626] hover:bg-[#B91C1C] text-white w-full sm:w-auto text-center font-semibold px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01] active:scale-98 transition-all text-sm"
@@ -1707,7 +1707,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               </div>
 
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(vehicle.year + ' ' + vehicle.name)}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
+                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#222222] hover:bg-black text-white !py-2.5 !px-5 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 transition-all"

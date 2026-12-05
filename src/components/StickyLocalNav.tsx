@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
-import { Vehicle } from '../data/vehicles';
+import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 
 interface StickyLocalNavProps {
   currentView: string;
@@ -46,7 +46,7 @@ export const StickyLocalNav: React.FC<StickyLocalNavProps> = ({
             </div>
             <a
               href={`https://wa.me/254180423075?text=${encodeURIComponent(
-                `Hello Alberka Enterprises, I would like to view the ${selectedVehicle.year} ${selectedVehicle.name} (Stock ID: ${selectedVehicle.sbtStockId || selectedVehicle.stockNo}) priced at KES ${selectedVehicle.priceKes.toLocaleString()} at your showroom next to Ganjoni Primary School, Mombasa.`
+                `Hello Alberka Enterprises, I would like to view the ${vehicleDisplayName(selectedVehicle.year, selectedVehicle.name)} (Stock ID: ${selectedVehicle.sbtStockId || selectedVehicle.stockNo}) priced at KES ${selectedVehicle.priceKes.toLocaleString()} at your showroom next to Ganjoni Primary School, Mombasa.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -65,7 +65,7 @@ export const StickyLocalNav: React.FC<StickyLocalNavProps> = ({
     overview: { kicker: 'Overview', title: 'Quality Japanese Cars' },
     inventory: { kicker: 'Showroom', title: 'Cars Available Now' },
     workshop: { kicker: 'Technical Workshop', title: '100-Point Pre-Delivery Overhaul' },
-    about: { kicker: 'About Us', title: '26 Years of Trust in Kenya' },
+    about: { kicker: 'About Us', title: '15 Years of Trust in Kenya' },
     locations: { kicker: 'Showroom', title: 'Next to Ganjoni Primary School, Mombasa' },
     sitemap: { kicker: 'Directory', title: 'Quick Links' },
   };

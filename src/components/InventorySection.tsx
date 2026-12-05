@@ -278,8 +278,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
           (v.sbtStockId && v.sbtStockId.toLowerCase().includes(q)) ||
           v.tagline.toLowerCase().includes(q) ||
           v.bodyType.toLowerCase().includes(q) ||
-          v.engine.toLowerCase().includes(q) ||
-          v.chassisNo.toLowerCase().includes(q)
+          v.engine.toLowerCase().includes(q)
         );
       })
       .sort((a, b) => {

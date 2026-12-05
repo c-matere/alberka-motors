@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, MessageCircle, Heart } from 'lucide-react';
-import { Vehicle } from '../data/vehicles';
+import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { useScrollReveal } from '../hooks/useAnimations';
 import { getVehiclePricing } from '../data/modelHubs';
 
@@ -68,7 +68,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   const handleInquire = (e: React.MouseEvent) => {
     e.stopPropagation();
     const text = encodeURIComponent(
-      `Hello Alberka Enterprises, I am inquiring about the ${vehicle.year} ${vehicle.name} (Stock ID: ${vehicle.sbtStockId || vehicle.stockNo}), priced at KES ${vehicle.priceKes.toLocaleString()} at your showroom next to Ganjoni Primary School, Mombasa. Please share viewing details.`
+      `Hello Alberka Enterprises, I am inquiring about the ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock ID: ${vehicle.sbtStockId || vehicle.stockNo}), priced at KES ${vehicle.priceKes.toLocaleString()} at your showroom next to Ganjoni Primary School, Mombasa. Please share viewing details.`
     );
     window.open(`https://wa.me/254180423075?text=${text}`, '_blank');
   };
@@ -129,7 +129,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
         {/* 2. Content Block: Title + Metadata */}
         <div className="space-y-0.5 px-0.5">
           <h3 className="text-[14px] sm:text-[15px] font-medium text-[#222222] group-hover:text-black transition-colors truncate leading-snug">
-            {vehicle.year} {vehicle.name}
+            {vehicleDisplayName(vehicle.year, vehicle.name)}
           </h3>
           <p className="text-xs text-[#6a6a6a] font-normal truncate">
             {getDisplacement(vehicle.engine)} · {getTransmission(vehicle.transmission)} · {getDrivetrain(vehicle.drivetrain)} · {vehicle.mileageKm.toLocaleString()} KM

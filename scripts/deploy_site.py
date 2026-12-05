@@ -11,7 +11,7 @@ import tempfile
 import json
 import urllib.request
 
-ROOT_DIR = r"D:\alberka-motors"
+ROOT_DIR = r"C:\Users\ADMIN\alberka-motors"
 DIST_DIR = os.path.join(ROOT_DIR, "dist")
 VPS_HOST = "169.58.169.64"
 VPS_USER = "root"

@@ -17,7 +17,7 @@ import {
   Sparkles,
   MessageCircle
 } from 'lucide-react';
-import { Vehicle } from '../data/vehicles';
+import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { getVehiclePricing } from '../data/modelHubs';
 
 interface VehicleSbtListCardProps {
@@ -99,7 +99,7 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
       return;
     }
     const message = encodeURIComponent(
-      `Hello Alberka Enterprises, I am interested in the ${vehicle.year} ${vehicle.name} (Stock: ${vehicle.stockNo}, SBT Ref: ${vehicle.sbtStockId || vehicle.stockNo}) listed for KES ${vehicle.priceKes.toLocaleString()}. Please share more details and availability.`
+      `Hello Alberka Enterprises, I am interested in the ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.stockNo}, SBT Ref: ${vehicle.sbtStockId || vehicle.stockNo}) listed for KES ${vehicle.priceKes.toLocaleString()}. Please share more details and availability.`
     );
     window.open(`https://wa.me/254180423075?text=${message}`, '_blank');
   };
@@ -231,7 +231,7 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
               </div>
             )}
             <h2 className="text-lg sm:text-[20px] font-medium text-[#222222] group-hover:text-black transition-colors tracking-tight leading-snug">
-              {vehicle.year} {vehicle.name}
+              {vehicleDisplayName(vehicle.year, vehicle.name)}
             </h2>
           </div>
 
@@ -358,7 +358,7 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
           </div>
 
           <div className="flex items-baseline gap-2">
-            <div className="text-2xl sm:text-[26px] font-semibold text-[#222222] font-mono tracking-tight leading-none">
+            <div className="text-2xl sm:text-[26px] font-bold text-[#DC2626] font-mono tracking-tight leading-none">
               KES {vehicle.priceKes.toLocaleString()}
             </div>
           </div>

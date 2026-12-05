@@ -62,12 +62,6 @@ const IMAGES: TunnelVehicleItem[] = [
     priceKes: "KES 1.48M",
   },
   {
-    src: "/vehicles/suzuki-every-2019/hero-front-34.jpg",
-    title: "Suzuki Every 2019",
-    subtitle: "Ultra-Efficient Kei Van · 660cc Automatic",
-    priceKes: "KES 1.05M",
-  },
-  {
     src: "/vehicles/harrier-hybrid.jpg",
     title: "Toyota Harrier Hybrid",
     subtitle: "E-Four Symmetrical Electric AWD · Tokyo Grade",
