@@ -139,12 +139,6 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                   loading="eager"
                   fetchPriority="high"
                   className="h-full w-auto max-w-full object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
-                  style={{
-                    WebkitMaskImage:
-                      'linear-gradient(to bottom, black 94%, transparent 100%)',
-                    maskImage:
-                      'linear-gradient(to bottom, black 94%, transparent 100%)',
-                  }}
                 />
               </div>
             </div>
