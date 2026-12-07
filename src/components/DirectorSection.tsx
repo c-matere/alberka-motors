@@ -68,7 +68,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
         <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-6 sm:py-10">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
             {/* Hero Copy (Left) */}
-            <div className="col-span-1 sm:col-span-7 space-y-4 sm:space-y-5 text-left">
+            <div className="col-span-1 sm:col-span-5 space-y-4 sm:space-y-5 text-left">
               <div className="flex items-center gap-2.5">
                 <span className="w-5 h-[1.5px] bg-[#DC2626] shrink-0" aria-hidden="true" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
@@ -131,8 +131,8 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
             </div>
 
             {/* Hero Portrait Cutout (Right — Grounded on Canvas, Stretches to the Fold) */}
-            <div className="col-span-1 sm:col-span-5 flex justify-center sm:justify-end items-center h-full">
-              <div className="relative w-full max-w-[240px] sm:max-w-[780px] h-[190px] sm:h-[min(650px,calc(100svh-10rem))] sm:min-h-[420px] sm:max-h-[650px] flex justify-center sm:justify-end">
+            <div className="col-span-1 sm:col-span-7 flex justify-center sm:justify-end items-center h-full">
+              <div className="relative w-full max-w-[300px] sm:max-w-[760px] h-[250px] sm:h-[min(760px,calc(100svh-7rem))] sm:min-h-[420px] sm:max-h-[760px] flex justify-center sm:justify-end">
                 <img
                   src={DIRECTOR_IMAGE}
                   alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
