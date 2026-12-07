@@ -1,5 +1,5 @@
-import React from 'react';
-import { Home, Car, Globe, MapPin, Bookmark, MessageCircle, ArrowLeft } from 'lucide-react';
+import React, { useState } from 'react';
+import { Home, Car, Globe, Building2, ArrowLeft } from 'lucide-react';
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { BlogPost } from '../data/blogs';
 
@@ -10,8 +10,6 @@ interface MobileBottomDockProps {
   onNavigate: (view: string) => void;
   onBackToInventory: () => void;
   onBackToJournal?: () => void;
-  favoritesCount: number;
-  onOpenFavorites: () => void;
   onOpenWhispers?: () => void;
 }
 
@@ -22,10 +20,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
   onNavigate,
   onBackToInventory,
   onBackToJournal,
-  favoritesCount,
-  onOpenFavorites,
   onOpenWhispers,
 }) => {
+  const [aboutOpen, setAboutOpen] = useState(false);
+
   // If user is viewing a single vehicle story, show simple conversion dock
   if (selectedVehicle) {
     return (
@@ -49,7 +47,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
           </div>
 
           <a
-            href={`https://wa.me/254180423075?text=${encodeURIComponent(
+            href={`https://wa.me/254790890856?text=${encodeURIComponent(
               `Hello Alberka Enterprises, I am interested in the ${vehicleDisplayName(selectedVehicle.year, selectedVehicle.name)} (Stock ID: ${selectedVehicle.sbtStockId || selectedVehicle.stockNo}) priced at KES ${selectedVehicle.priceKes.toLocaleString()} at your showroom next to Ganjoni Primary School, Mombasa.`
             )}`}
             target="_blank"
@@ -86,7 +84,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
           </div>
 
           <a
-            href={`https://wa.me/254180423075?text=${encodeURIComponent(
+            href={`https://wa.me/254790890856?text=${encodeURIComponent(
               `Hello Alberka Enterprises, I am reading '${selectedBlogPost.title}' and would like to consult your team.`
             )}`}
             target="_blank"
@@ -104,10 +102,56 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     { id: 'overview', label: 'Explore', icon: Home },
     { id: 'inventory', label: 'Stock', icon: Car },
     { id: 'workshop', label: 'Import', icon: Globe },
-    { id: 'locations', label: 'Showroom', icon: MapPin },
+    { id: 'about', label: 'About us', icon: Building2 },
+  ];
+
+  const aboutPages = [
+    { id: 'about', label: 'Company Profile' },
+    { id: 'director', label: "Director's Page" },
+    { id: 'about#our-team', label: 'Our Team & Desks' },
+    { id: 'about#about-showroom-location', label: 'Mombasa Showroom' },
   ];
 
   return (
+    <>
+      {aboutOpen && (
+        <div className="fixed bottom-[4.75rem] inset-x-2.5 max-w-lg mx-auto z-40 md:hidden">
+          <div className="bg-white border border-[#ebebeb] rounded-[20px] shadow-xl p-2">
+            <div className="flex items-center justify-between px-3 py-2">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6a6a6a]">
+                About us
+              </span>
+              <button
+                type="button"
+                onClick={() => setAboutOpen(false)}
+                className="text-[12px] font-semibold text-[#DC2626] cursor-pointer px-2"
+              >
+                Close
+              </button>
+            </div>
+            {aboutPages.map((page) => (
+              <button
+                key={page.id}
+                type="button"
+                onClick={() => {
+                  setAboutOpen(false);
+                  onNavigate(page.id);
+                  if (!page.id.includes('#')) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className={`w-full text-left px-3 py-2.5 rounded-xl text-[13px] font-semibold cursor-pointer ${
+                  currentView === page.id
+                    ? 'bg-[#f7f7f7] text-[#DC2626]'
+                    : 'text-[#222222] hover:bg-[#f7f7f7]'
+                }`}
+              >
+                {page.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     <div className="fixed bottom-2 sm:bottom-3 inset-x-2.5 max-w-lg mx-auto z-40 md:hidden pb-[env(safe-area-inset-bottom,0px)]">
       <div className="bg-white/95 backdrop-blur-xl border border-[#ebebeb] shadow-lg rounded-full px-3 py-1.5 flex items-center justify-around">
         {navItems.map((item) => {
@@ -117,6 +161,11 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             <button
               key={item.id}
               onClick={() => {
+                if (item.id === 'about') {
+                  setAboutOpen((open) => !open);
+                  return;
+                }
+                setAboutOpen(false);
                 onNavigate(item.id);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
@@ -133,23 +182,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             </button>
           );
         })}
-
-        {/* Saved Cars with Badge */}
-        <button
-          onClick={onOpenFavorites}
-          className="flex flex-col items-center justify-center py-1 px-3 text-[#6a6a6a] hover:text-[#222222] transition-all cursor-pointer relative"
-        >
-          <div className="p-0.5 relative">
-            <Bookmark className="w-4 h-4 text-[#6a6a6a]" />
-            {favoritesCount > 0 && (
-              <span className="absolute -top-1 -right-1.5 bg-[#DC2626] text-white text-[9px] font-mono w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold">
-                {favoritesCount}
-              </span>
-            )}
-          </div>
-          <span className="text-[10px] font-medium mt-0.5 text-[#6a6a6a]">Saved</span>
-        </button>
       </div>
     </div>
+    </>
   );
 };
