@@ -23,12 +23,12 @@ const HIGHLIGHTS = [
   {
     icon: Globe2,
     title: 'International sourcing across 4 markets',
-    desc: 'Direct vehicle procurement from Japan, the United Kingdom, Germany and Thailand.',
+    desc: 'Quality vehicles sourced from Japan, the United Kingdom, Germany and Thailand.',
   },
   {
     icon: Banknote,
     title: 'Cash Purchase',
-    desc: 'Straightforward vehicle purchase with competitive, transparent pricing and smooth handover.',
+    desc: 'Enjoy a straightforward vehicle purchase with competitive pricing and a smooth buying experience.',
   },
   {
     icon: Landmark,
@@ -54,7 +54,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
   return (
     <section className="w-full bg-white text-[#222222]">
       {/* 1. Immersive Airbnb-Aligned Executive Hero */}
-      <div className="relative w-full bg-[#f7f7f7] border-b border-[#ebebeb] overflow-hidden flex items-center min-h-[calc(100svh-5rem)]">
+      <div className="relative w-full bg-[#f7f7f7] border-b border-[#ebebeb] overflow-hidden flex items-start sm:items-center min-h-[calc(100svh-5rem)]">
         {/* Subtle radial gallery light */}
         <div
           aria-hidden="true"
@@ -65,7 +65,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-6 sm:py-10">
+        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 pt-5 pb-6 sm:py-10">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
             {/* Hero Copy (Left) */}
             <div className="col-span-1 sm:col-span-5 space-y-4 sm:space-y-5 text-left">
@@ -84,7 +84,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                   Driven by Trust. Defined by Quality. Inspired by Excellence.
                 </p>
                 <p className="hidden sm:block text-[14px] sm:text-[15px] text-[#6a6a6a] max-w-xl leading-relaxed">
-                  Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to verified vehicles across Japan, the United Kingdom, Germany and Thailand.
+                  Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to quality vehicles from Japan, the United Kingdom, Germany and Thailand.
                 </p>
               </div>
 
@@ -168,7 +168,6 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                     />
                     <span
                       className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#DC2626] text-white flex items-center justify-center border-2 border-white shadow-xs"
-                      title="Verified Director"
                     >
                       <ShieldCheck className="w-3.5 h-3.5" />
                     </span>
@@ -223,7 +222,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                 </li>
                 <li className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-[#222222] shrink-0" />
-                  <span>Next to Ganjoni Primary School, Mombasa</span>
+                  <span>Mombasa, Kenya</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <CheckCircle2 className="w-4 h-4 text-[#DC2626] shrink-0" />
