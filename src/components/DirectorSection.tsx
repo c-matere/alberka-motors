@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  ArrowDown,
   ArrowRight,
   Banknote,
   Building2,
@@ -15,6 +16,8 @@ interface DirectorSectionProps {
   onExploreFleet: () => void;
   onOpenCompanyProfile: () => void;
 }
+
+const DIRECTOR_IMAGE = '/team/waqas-rafique.png';
 
 const HIGHLIGHTS = [
   {
@@ -43,18 +46,126 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
   onExploreFleet,
   onOpenCompanyProfile,
 }) => {
+  const scrollToMessage = () => {
+    const el = document.getElementById('ceo-message');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section className="w-full bg-white text-[#222222] py-12 sm:py-16 px-5 sm:px-8">
-      <div className="max-w-[1040px] mx-auto">
+    <section className="w-full bg-white text-[#222222]">
+      {/* 1. Immersive Airbnb-Aligned Executive Hero */}
+      <div className="relative w-full bg-[#f7f7f7] border-b border-[#ebebeb] overflow-hidden">
+        {/* Subtle radial gallery light */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 75% 80% at 72% 45%, rgba(255,255,255,0.95) 0%, rgba(247,247,247,0.4) 60%, transparent 100%)',
+          }}
+        />
+
+        <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 lg:pt-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+            {/* Hero Copy (Left) */}
+            <div className="lg:col-span-7 pb-10 sm:pb-14 lg:pb-16 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#ebebeb] shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#222222]">
+                  Chief Executive Officer · Est. 2008
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.04]">
+                  Waqas Rafique
+                </h1>
+                <p className="text-lg sm:text-xl font-medium text-[#222222] tracking-[-0.01em]">
+                  Driven by Trust. Defined by Quality. Inspired by Excellence.
+                </p>
+                <p className="text-[15px] text-[#6a6a6a] max-w-xl leading-relaxed">
+                  Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to verified vehicles across Japan, the United Kingdom, Germany and Thailand.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={scrollToMessage}
+                  className="px-6 py-3 rounded-full bg-[#222222] hover:bg-black text-white text-[13px] font-semibold inline-flex items-center gap-2 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                >
+                  <span>Read CEO&apos;s Message</span>
+                  <ArrowDown className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onExploreFleet}
+                  className="px-6 py-3 rounded-full bg-white hover:bg-[#ebebeb]/60 border border-[#dddddd] text-[#222222] text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <span>Explore Fleet</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Quiet Hairline Stat Bar */}
+              <div className="pt-6 border-t border-[#e5e5e5] grid grid-cols-3 gap-6 max-w-lg">
+                <div>
+                  <span className="text-xl sm:text-2xl font-bold text-[#222222] tracking-tight block">
+                    18+ Yrs
+                  </span>
+                  <span className="text-[12px] text-[#6a6a6a]">Automotive heritage</span>
+                </div>
+                <div>
+                  <span className="text-xl sm:text-2xl font-bold text-[#222222] tracking-tight block">
+                    4 Markets
+                  </span>
+                  <span className="text-[12px] text-[#6a6a6a]">JP · UK · DE · TH</span>
+                </div>
+                <div>
+                  <span className="text-xl sm:text-2xl font-bold text-[#222222] tracking-tight block">
+                    Since 2008
+                  </span>
+                  <span className="text-[12px] text-[#6a6a6a]">Mombasa, Kenya</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Hero Portrait Cutout (Right — Grounded on Canvas, No Card Prison) */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
+              <div className="relative w-full max-w-[420px] flex justify-center">
+                <img
+                  src={DIRECTOR_IMAGE}
+                  alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="w-auto h-[360px] sm:h-[440px] lg:h-[500px] object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
+                  style={{
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, black 84%, transparent 100%)',
+                    maskImage:
+                      'linear-gradient(to bottom, black 84%, transparent 100%)',
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Airbnb Host-Style Profile + Quiet White Gallery Wall Letter */}
+      <div id="ceo-message" className="max-w-[1040px] mx-auto py-12 sm:py-16 px-5 sm:px-8 scroll-mt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Airbnb Host-Style Profile Card + Verified Details */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-            {/* Elevated White Host Card */}
             <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#ebebeb] shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex flex-col items-center text-center flex-1">
-                  <div className="relative w-24 h-24 rounded-full bg-[#222222] text-white flex items-center justify-center text-2xl font-bold tracking-tight">
-                    WR
+                  <div className="relative w-24 h-24 rounded-full bg-[#f7f7f7] border border-[#ebebeb] overflow-hidden">
+                    <img
+                      src={DIRECTOR_IMAGE}
+                      alt="Waqas Rafique"
+                      className="w-full h-full object-cover object-top scale-110"
+                    />
                     <span
                       className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#DC2626] text-white flex items-center justify-center border-2 border-white shadow-xs"
                       title="Verified Director"
@@ -62,9 +173,9 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                       <ShieldCheck className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                  <h1 className="mt-3.5 text-[22px] font-bold tracking-[-0.02em] text-[#222222] leading-tight">
+                  <h2 className="mt-3.5 text-[20px] font-bold tracking-[-0.02em] text-[#222222] leading-tight">
                     Waqas Rafique
-                  </h1>
+                  </h2>
                   <p className="text-[13px] font-medium text-[#6a6a6a] mt-0.5">
                     Chief Executive Officer
                   </p>
@@ -100,11 +211,11 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
               </div>
             </div>
 
-            {/* Flat Confirmed Info List (Airbnb Verified Info style) */}
+            {/* Flat Confirmed Info List */}
             <div className="px-1 space-y-3.5 text-[14px] text-[#222222]">
-              <h2 className="text-[16px] font-semibold tracking-tight text-[#222222]">
+              <h3 className="text-[16px] font-semibold tracking-tight text-[#222222]">
                 Waqas&apos;s confirmed details
-              </h2>
+              </h3>
               <ul className="space-y-3 text-[13.5px] text-[#222222]">
                 <li className="flex items-center gap-3">
                   <Building2 className="w-4 h-4 text-[#222222] shrink-0" />
@@ -133,15 +244,12 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                 A Message From Our CEO
               </span>
               <h2 className="text-[26px] sm:text-[32px] font-bold tracking-[-0.025em] text-[#222222] leading-[1.18]">
-                Driven by Trust. Defined by Quality.
+                More Than Cars. A Commitment to Excellence.
               </h2>
-              <p className="text-[15px] text-[#6a6a6a]">
-                More Than Cars. A Commitment to Excellence — Since 2008.
-              </p>
             </div>
 
             {/* Clean Geometric Sans Letter */}
-            <div className="space-y-4 text-[15px] text-[#222222] leading-[1.7]">
+            <div className="space-y-4 text-[15px] text-[#222222] leading-[1.75]">
               <p>
                 At Alberka Enterprises Ltd, our journey has always been about more than selling cars. It has been about building trust, creating opportunities and delivering value to every customer we serve.
               </p>
