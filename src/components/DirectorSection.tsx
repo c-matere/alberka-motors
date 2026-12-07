@@ -65,7 +65,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 pt-5 pb-6 sm:py-10">
+        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 pt-5 pb-0 sm:py-10">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
             {/* Hero Copy (Left) */}
             <div className="col-span-1 sm:col-span-5 space-y-4 sm:space-y-5 text-left">
@@ -132,7 +132,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
 
             {/* Hero Portrait Cutout (Right — Grounded on Canvas, Stretches to the Fold) */}
             <div className="col-span-1 sm:col-span-7 flex justify-center sm:justify-end items-center h-full">
-              <div className="relative w-full max-w-[300px] sm:max-w-[760px] h-[250px] sm:h-[min(760px,calc(100svh-7rem))] sm:min-h-[420px] sm:max-h-[760px] flex justify-center sm:justify-end">
+              <div className="relative w-full max-w-[360px] sm:max-w-[760px] h-[320px] sm:h-[min(760px,calc(100svh-7rem))] sm:min-h-[420px] sm:max-h-[760px] flex justify-center sm:justify-end">
                 <img
                   src={DIRECTOR_IMAGE}
                   alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
@@ -141,9 +141,9 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                   className="h-full w-auto max-w-full object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
                   style={{
                     WebkitMaskImage:
-                      'linear-gradient(to bottom, black 84%, transparent 100%)',
+                      'linear-gradient(to bottom, black 94%, transparent 100%)',
                     maskImage:
-                      'linear-gradient(to bottom, black 84%, transparent 100%)',
+                      'linear-gradient(to bottom, black 94%, transparent 100%)',
                   }}
                 />
               </div>
