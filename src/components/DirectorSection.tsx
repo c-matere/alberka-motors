@@ -68,7 +68,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
         <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
             {/* Hero Copy (Left) */}
-            <div className="lg:col-span-7 space-y-5 text-left">
+            <div className="lg:col-span-6 space-y-5 text-left">
               <div className="flex items-center gap-2.5">
                 <span className="w-5 h-[1.5px] bg-[#DC2626] shrink-0" aria-hidden="true" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
@@ -131,14 +131,14 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
             </div>
 
             {/* Hero Portrait Cutout (Right — Grounded on Canvas, Stretches to the Fold) */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end items-center h-full">
-              <div className="relative w-full max-w-[520px] h-[calc(100svh-9rem)] min-h-[320px] max-h-[720px] flex justify-center">
+            <div className="lg:col-span-6 flex justify-center lg:justify-end items-center h-full overflow-visible">
+              <div className="relative w-[140%] lg:w-[150%] max-w-[1000px] h-[calc(100svh-4rem)] min-h-[420px] max-h-[1000px] flex justify-end">
                 <img
                   src={DIRECTOR_IMAGE}
                   alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
                   loading="eager"
                   fetchPriority="high"
-                  className="h-full w-auto max-w-full object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
+                  className="h-full w-auto max-w-none object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
                   style={{
                     WebkitMaskImage:
                       'linear-gradient(to bottom, black 84%, transparent 100%)',
