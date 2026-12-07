@@ -65,10 +65,10 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-6 sm:py-10">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
             {/* Hero Copy (Left) */}
-            <div className="lg:col-span-6 space-y-5 text-left">
+            <div className="col-span-1 sm:col-span-7 space-y-4 sm:space-y-5 text-left">
               <div className="flex items-center gap-2.5">
                 <span className="w-5 h-[1.5px] bg-[#DC2626] shrink-0" aria-hidden="true" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
@@ -77,13 +77,13 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
               </div>
 
               <div className="space-y-2">
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.03]">
+                <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.03]">
                   Waqas Rafique
                 </h1>
-                <p className="text-base sm:text-lg font-medium text-[#222222] tracking-[-0.01em]">
+                <p className="text-sm sm:text-lg font-medium text-[#222222] tracking-[-0.01em]">
                   Driven by Trust. Defined by Quality. Inspired by Excellence.
                 </p>
-                <p className="text-[14px] sm:text-[15px] text-[#6a6a6a] max-w-xl leading-relaxed">
+                <p className="hidden sm:block text-[14px] sm:text-[15px] text-[#6a6a6a] max-w-xl leading-relaxed">
                   Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to verified vehicles across Japan, the United Kingdom, Germany and Thailand.
                 </p>
               </div>
@@ -131,14 +131,14 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
             </div>
 
             {/* Hero Portrait Cutout (Right — Grounded on Canvas, Stretches to the Fold) */}
-            <div className="lg:col-span-6 flex justify-center lg:justify-end items-center h-full overflow-visible">
-              <div className="relative w-[140%] lg:w-[150%] max-w-[1000px] h-[calc(100svh-4rem)] min-h-[420px] max-h-[1000px] flex justify-end">
+            <div className="col-span-1 sm:col-span-5 flex justify-center sm:justify-end items-center h-full">
+              <div className="relative w-full max-w-[240px] sm:max-w-[780px] h-[190px] sm:h-[min(650px,calc(100svh-10rem))] sm:min-h-[420px] sm:max-h-[650px] flex justify-center sm:justify-end">
                 <img
                   src={DIRECTOR_IMAGE}
                   alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
                   loading="eager"
                   fetchPriority="high"
-                  className="h-full w-auto max-w-none object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
+                  className="h-full w-auto max-w-full object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
                   style={{
                     WebkitMaskImage:
                       'linear-gradient(to bottom, black 84%, transparent 100%)',
