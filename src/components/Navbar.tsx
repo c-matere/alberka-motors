@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Search, Bookmark, Menu, X, MessageCircle, ArrowRight, MapPin } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Search, Bookmark, Menu, X, MessageCircle, ArrowRight, ChevronDown, Building2, UserCheck, Users, MapPin } from 'lucide-react';
 import alberkaLogo from '../assets/alberka-logo.png';
 
 interface NavbarProps {
@@ -20,14 +20,41 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenWhispers,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
+  const aboutDropdownRef = useRef<HTMLDivElement>(null);
 
   // Editorial navigation links with descriptive subtext for mobile menu
   const navLinks = [
     { id: 'inventory', index: '01', label: 'Showroom', desc: 'Verified Tokyo stock & Japanese imports' },
     { id: 'workshop', index: '02', label: 'Import Process', desc: 'Direct Tokyo auction bidding, shipping & Mombasa port clearing' },
     { id: 'blog', index: '03', label: 'Journal', desc: 'Technical guides, auction decoding & Kenyan market research' },
-    { id: 'about', index: '04', label: 'About Us', desc: '26-year heritage, Japanese sourcing & Mombasa showroom' },
+    { id: 'about', index: '04', label: 'About Us', desc: 'Est. 2008 · Company profile & CEO Waqas Rafique' },
   ];
+
+  const aboutSubLinks = [
+    { id: 'about', label: 'Company Profile', desc: 'Est. 2008 · Sourcing & purchase plans', icon: Building2 },
+    { id: 'director', label: "Director's Page", desc: 'Message from CEO Waqas Rafique', icon: UserCheck },
+    { id: 'about#our-team', label: 'Our Team & Desks', desc: 'Four specialist desks in Mombasa', icon: Users },
+    { id: 'about#about-showroom-location', label: 'Mombasa Showroom', desc: 'Next to Ganjoni Primary School', icon: MapPin },
+  ];
+
+  useEffect(() => {
+    if (!aboutDropdownOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (aboutDropdownRef.current && !aboutDropdownRef.current.contains(e.target as Node)) {
+        setAboutDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAboutDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [aboutDropdownOpen]);
 
   // Prevent background body scroll when mobile menu is open
   useEffect(() => {
@@ -42,8 +69,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const handleLinkClick = (id: string) => {
     onNavigate(id);
+    setAboutDropdownOpen(false);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!id.includes('#')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleContactClick = () => {
@@ -52,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       setMobileMenuOpen(false);
     } else {
       window.open(
-        `https://wa.me/254180423075?text=${encodeURIComponent('Hello Alberka Enterprises, I am inquiring about vehicles at your showroom next to Ganjoni Primary School, Mombasa.')}`,
+        `https://wa.me/254790890856?text=${encodeURIComponent('Hello Alberka Enterprises, I am inquiring about vehicles at your showroom next to Ganjoni Primary School, Mombasa.')}`,
         '_blank'
       );
     }
@@ -101,6 +131,84 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center: Airbnb Tab Navigation with 2px Hof (#222222) Active Underline */}
           <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => {
+              if (link.id === 'about') {
+                const isAboutActive =
+                  currentView === 'about' || currentView === 'director' || currentView === 'locations';
+                return (
+                  <div
+                    key={link.id}
+                    ref={aboutDropdownRef}
+                    className="relative"
+                    onMouseEnter={() => setAboutDropdownOpen(true)}
+                    onMouseLeave={() => setAboutDropdownOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setAboutDropdownOpen((v) => !v)}
+                      aria-expanded={aboutDropdownOpen}
+                      aria-haspopup="menu"
+                      className={`relative py-6 text-sm font-medium transition-colors cursor-pointer select-none whitespace-nowrap inline-flex items-center gap-1 ${
+                        isAboutActive
+                          ? 'text-[#222222] font-semibold'
+                          : 'text-[#6a6a6a] hover:text-[#222222]'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          aboutDropdownOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                      {isAboutActive && (
+                        <span className="absolute bottom-0 inset-x-0 h-[2px] bg-[#222222] rounded-full" />
+                      )}
+                    </button>
+
+                    {aboutDropdownOpen && (
+                      <div
+                        role="menu"
+                        className="absolute top-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-[300px] bg-white border border-[#ebebeb] rounded-[20px] shadow-[0_18px_48px_rgba(0,0,0,0.16)] p-2 z-[60]"
+                      >
+                        <p className="px-3 pt-1.5 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a6a6a]">
+                          Alberka Enterprises Ltd
+                        </p>
+                        {aboutSubLinks.map((sub) => {
+                          const SubIcon = sub.icon;
+                          const isSubActive =
+                            (sub.id === 'director' && currentView === 'director') ||
+                            (sub.id === 'about' && currentView === 'about');
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              role="menuitem"
+                              onClick={() => handleLinkClick(sub.id)}
+                              className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-[14px] text-left transition-colors cursor-pointer ${
+                                isSubActive
+                                  ? 'bg-[#f7f7f7] text-[#222222]'
+                                  : 'hover:bg-[#f7f7f7] text-[#222222]'
+                              }`}
+                            >
+                              <span className="w-8 h-8 rounded-xl bg-[#f7f7f7] border border-[#ebebeb] flex items-center justify-center shrink-0 mt-0.5">
+                                <SubIcon className="w-4 h-4 text-[#DC2626]" />
+                              </span>
+                              <span className="min-w-0">
+                                <span className="text-xs font-semibold block leading-snug">
+                                  {sub.label}
+                                </span>
+                                <span className="text-[11px] text-[#6a6a6a] block leading-snug mt-0.5">
+                                  {sub.desc}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               const isActive = currentView === link.id;
               return (
                 <button
@@ -182,31 +290,50 @@ export const Navbar: React.FC<NavbarProps> = ({
             
             <div className="space-y-1">
               {navLinks.map((link) => {
-                const isActive = currentView === link.id;
+                const isActive =
+                  link.id === 'about'
+                    ? currentView === 'about' || currentView === 'director' || currentView === 'locations'
+                    : currentView === link.id;
                 return (
-                  <button
-                    key={link.id}
-                    onClick={() => handleLinkClick(link.id)}
-                    className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between group ${
-                      isActive
-                        ? 'bg-[#DC2626] text-white shadow-xs'
-                        : 'hover:bg-[#f7f7f7] border border-transparent'
-                    }`}
-                  >
-                    <div className="space-y-0.5">
-                      <div className="flex items-center gap-2">
-                        <span className={`text-[11px] font-mono font-medium ${isActive ? 'text-white/80' : 'text-[#6a6a6a]'}`}>{link.index}</span>
-                        <span className={`text-base font-semibold tracking-tight ${isActive ? 'text-white' : 'text-[#222222]'}`}>
-                          {link.label}
-                        </span>
+                  <div key={link.id} className="space-y-1">
+                    <button
+                      onClick={() => handleLinkClick(link.id)}
+                      className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between group ${
+                        isActive
+                          ? 'bg-[#DC2626] text-white shadow-xs'
+                          : 'hover:bg-[#f7f7f7] border border-transparent'
+                      }`}
+                    >
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className={`text-[11px] font-mono font-medium ${isActive ? 'text-white/80' : 'text-[#6a6a6a]'}`}>{link.index}</span>
+                          <span className={`text-base font-semibold tracking-tight ${isActive ? 'text-white' : 'text-[#222222]'}`}>
+                            {link.label}
+                          </span>
+                        </div>
+                        <p className={`text-xs pl-6 leading-relaxed ${isActive ? 'text-white/90' : 'text-[#6a6a6a]'}`}>
+                          {link.desc}
+                        </p>
                       </div>
-                      <p className={`text-xs pl-6 leading-relaxed ${isActive ? 'text-white/90' : 'text-[#6a6a6a]'}`}>
-                        {link.desc}
-                      </p>
-                    </div>
 
-                    <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isActive ? 'text-white' : 'text-[#6a6a6a]'}`} />
-                  </button>
+                      <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isActive ? 'text-white' : 'text-[#6a6a6a]'}`} />
+                    </button>
+
+                    {link.id === 'about' && (
+                      <div className="pl-6 pr-2 grid grid-cols-2 gap-1.5 pb-1">
+                        {aboutSubLinks.map((sub) => (
+                          <button
+                            key={sub.id}
+                            type="button"
+                            onClick={() => handleLinkClick(sub.id)}
+                            className="px-3 py-2 rounded-xl bg-[#f7f7f7] hover:bg-[#ebebeb] text-left text-xs font-semibold text-[#222222] transition-colors cursor-pointer"
+                          >
+                            {sub.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -252,7 +379,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="inline-flex items-center justify-center">
                 <MessageCircle className="w-4 h-4 text-white fill-white" />
               </span>
-              <span>Chat on WhatsApp (0180 423 075)</span>
+              <span>Chat on WhatsApp (0786 000040)</span>
             </button>
             
             <div className="flex items-center justify-center gap-2 text-[11px] text-zinc-500 font-mono">

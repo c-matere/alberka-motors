@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { VEHICLES, Vehicle } from './data/vehicles';
+import { Vehicle } from './data/vehicles';
 import { useVehicles } from './hooks/useVehicles';
 import { useCmsPages } from './hooks/useCmsPages';
 import { useSiteSettings } from './hooks/useSiteSettings';
@@ -19,6 +19,7 @@ import { ModelHubView } from './components/ModelHubView';
 import { WorkshopSection } from './components/WorkshopSection';
 import { ShowroomMapHub } from './components/ShowroomMapHub';
 import { AboutSection } from './components/AboutSection';
+import { DirectorSection } from './components/DirectorSection';
 import { LocationsSection } from './components/LocationsSection';
 import { BlogSection } from './components/BlogSection';
 import { SitemapSection } from './components/SitemapSection';
@@ -29,6 +30,7 @@ import { MobileBottomDock } from './components/MobileBottomDock';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { LiveChatWidget } from './components/LiveChatWidget';
+import { AiAssistant } from './ai-assistant';
 import { Footer } from './components/Footer';
 import { HelpCenterModal } from './components/HelpCenterModal';
 import { TestimonialSectionDemo } from './components/ui/demo';
@@ -61,6 +63,7 @@ export function App() {
   const [whispersVehicleId, setWhispersVehicleId] = useState<string | undefined>(undefined);
   const [liveChatOpen, setLiveChatOpen] = useState(false);
   const [liveChatUnread, setLiveChatUnread] = useState(0);
+  const [aiChatOpen, setAiChatOpen] = useState(false);
   const [helpCenterOpen, setHelpCenterOpen] = useState(false);
   const [helpCenterInitialTab, setHelpCenterInitialTab] = useState<'faq' | 'policies' | 'contact'>('faq');
   const [heroFilters, setHeroFilters] = useState<HeroSearchFilters | null>(null);
@@ -228,8 +231,15 @@ export function App() {
 
   const handleNavigate = (view: string, param?: string, keepFilters = false) => {
     if (!keepFilters) setHeroFilters(null);
-    let targetView = view === 'locations' ? 'about' : view;
+    const [rawView, hashId] = view.split('#');
+    const targetView = rawView === 'locations' ? 'about' : rawView;
     setCurrentView(targetView);
+    if (hashId) {
+      window.setTimeout(() => {
+        const el = document.getElementById(hashId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 90);
+    }
     setSelectedVehicle(null);
     setSelectedBlogPost(null);
     setSelectedHubId(null);
@@ -549,7 +559,7 @@ export function App() {
                         </button>
 
                         <a
-                          href="https://wa.me/254180423075?text=Hello%20Alberka%20Motors,%20I%20would%20like%20to%20request%20a%20Tokyo%20auction%20import%20quote."
+                          href="https://wa.me/254790890856?text=Hello%20Alberka%20Motors,%20I%20would%20like%20to%20request%20a%20Tokyo%20auction%20import%20quote."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="py-2.5 px-5 rounded-full font-semibold border border-[#ebebeb] bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] text-xs sm:text-sm transition-all cursor-pointer inline-flex items-center gap-2"
@@ -766,6 +776,7 @@ export function App() {
             {(currentView === 'about' || currentView === 'locations') && (
               <AboutSection
                 onExploreFleet={() => handleNavigate('inventory')}
+                onOpenDirector={() => handleNavigate('director')}
                 onExploreLocations={() => {
                   const el = document.getElementById('about-showroom-location');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -775,6 +786,13 @@ export function App() {
                 vehicles={vehicles}
                 teamMembers={teamMembers}
                 locationPhotos={locationPhotos}
+              />
+            )}
+
+            {currentView === 'director' && (
+              <DirectorSection
+                onExploreFleet={() => handleNavigate('inventory')}
+                onOpenCompanyProfile={() => handleNavigate('about')}
               />
             )}
 
@@ -792,11 +810,21 @@ export function App() {
       {/* Floating Scroll to Top Action Button */}
       <ScrollToTopButton />
 
-      {/* Floating Live Chat Button & Widget */}
+      {/* Floating AI / Live Chat entry */}
       <FloatingWhatsAppButton
-        isOpen={liveChatOpen}
+        isOpen={aiChatOpen}
         unreadCount={liveChatUnread}
-        onToggleChat={() => setLiveChatOpen((prev) => !prev)}
+        onToggleChat={() => setAiChatOpen((prev) => !prev)}
+      />
+
+      <AiAssistant
+        isOpen={aiChatOpen}
+        onClose={() => setAiChatOpen(false)}
+        onTalkToHuman={() => {
+          setAiChatOpen(false);
+          setLiveChatOpen(true);
+        }}
+        selectedVehicle={selectedVehicle}
       />
 
       <LiveChatWidget
