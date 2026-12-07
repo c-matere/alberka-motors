@@ -3,13 +3,9 @@ import {
   ArrowDown,
   ArrowRight,
   Banknote,
-  Building2,
   CalendarClock,
-  CheckCircle2,
   Globe2,
   Landmark,
-  MapPin,
-  ShieldCheck,
 } from 'lucide-react';
 
 interface DirectorSectionProps {
@@ -146,92 +142,11 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
         </div>
       </div>
 
-      {/* 2. Airbnb Host-Style Profile + Quiet White Gallery Wall Letter */}
+      {/* 2. Quiet White Gallery Wall Letter */}
       <div id="ceo-message" className="max-w-[1040px] mx-auto py-12 sm:py-16 px-5 sm:px-8 scroll-mt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Airbnb Host-Style Profile Card + Verified Details */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-            <div className="bg-white rounded-[24px] p-6 sm:p-7 border border-[#ebebeb] shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex flex-col items-center text-center flex-1">
-                  <div className="relative w-24 h-24 rounded-full bg-[#f7f7f7] border border-[#ebebeb] overflow-hidden">
-                    <img
-                      src={DIRECTOR_IMAGE}
-                      alt="Waqas Rafique"
-                      className="w-full h-full object-cover object-top scale-110"
-                    />
-                    <span
-                      className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#DC2626] text-white flex items-center justify-center border-2 border-white shadow-xs"
-                    >
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                  <h2 className="mt-3.5 text-[20px] font-bold tracking-[-0.02em] text-[#222222] leading-tight">
-                    Waqas Rafique
-                  </h2>
-                  <p className="text-[13px] font-medium text-[#6a6a6a] mt-0.5">
-                    Chief Executive Officer
-                  </p>
-                </div>
-
-                {/* Airbnb 3-Row Stat Stack */}
-                <div className="flex flex-col justify-center pl-4 border-l border-[#ebebeb] space-y-3 shrink-0 min-w-[96px]">
-                  <div>
-                    <span className="text-[18px] font-bold text-[#222222] leading-none block">
-                      18+
-                    </span>
-                    <span className="text-[11px] text-[#6a6a6a] block mt-0.5">
-                      Years active
-                    </span>
-                  </div>
-                  <div className="pt-2.5 border-t border-[#ebebeb]">
-                    <span className="text-[18px] font-bold text-[#222222] leading-none block">
-                      4
-                    </span>
-                    <span className="text-[11px] text-[#6a6a6a] block mt-0.5">
-                      Source markets
-                    </span>
-                  </div>
-                  <div className="pt-2.5 border-t border-[#ebebeb]">
-                    <span className="text-[18px] font-bold text-[#222222] leading-none block">
-                      2008
-                    </span>
-                    <span className="text-[11px] text-[#6a6a6a] block mt-0.5">
-                      Established
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Flat Confirmed Info List */}
-            <div className="px-1 space-y-3.5 text-[14px] text-[#222222]">
-              <h3 className="text-[16px] font-semibold tracking-tight text-[#222222]">
-                Waqas&apos;s confirmed details
-              </h3>
-              <ul className="space-y-3 text-[13.5px] text-[#222222]">
-                <li className="flex items-center gap-3">
-                  <Building2 className="w-4 h-4 text-[#222222] shrink-0" />
-                  <span>Alberka Enterprises Ltd</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <MapPin className="w-4 h-4 text-[#222222] shrink-0" />
-                  <span>Mombasa, Kenya</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#DC2626] shrink-0" />
-                  <span>Japan, UK, Germany &amp; Thailand imports</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#DC2626] shrink-0" />
-                  <span>Cash, Bank Finance &amp; Hire Purchase</span>
-                </li>
-              </ul>
-            </div>
-          </aside>
-
           {/* Right Column: Quiet White Gallery Wall Editorial Content */}
-          <div className="lg:col-span-8 space-y-8 text-left">
+          <div className="lg:col-span-12 space-y-8 text-left">
             <div className="space-y-2 pb-6 border-b border-[#ebebeb]">
               <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#DC2626] block">
                 A Message From Our CEO
