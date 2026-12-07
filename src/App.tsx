@@ -169,8 +169,8 @@ export function App() {
       const hashClean = hash.split('?')[0];
       const [mainSec, subId] = hashClean.split('/');
 
-      if (['overview', 'inventory', 'workshop', 'blog', 'about', 'locations', 'sitemap'].includes(mainSec)) {
-        const targetView = (mainSec === 'locations' || mainSec === 'about') ? 'about' : mainSec;
+      if (['overview', 'inventory', 'workshop', 'blog', 'about', 'director', 'locations', 'sitemap'].includes(mainSec)) {
+        const targetView = mainSec === 'locations' ? 'about' : mainSec;
         setCurrentView(targetView);
         setSelectedVehicle(null);
         setSelectedBlogPost(null);
