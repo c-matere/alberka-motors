@@ -54,7 +54,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
   return (
     <section className="w-full bg-white text-[#222222]">
       {/* 1. Immersive Airbnb-Aligned Executive Hero */}
-      <div className="relative w-full bg-[#f7f7f7] border-b border-[#ebebeb] overflow-hidden">
+      <div className="relative w-full bg-[#f7f7f7] border-b border-[#ebebeb] overflow-hidden flex items-center min-h-[calc(100svh-5rem)]">
         {/* Subtle radial gallery light */}
         <div
           aria-hidden="true"
@@ -65,10 +65,10 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
           }}
         />
 
-        <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 pt-6 sm:pt-8 lg:pt-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-end">
+        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
             {/* Hero Copy (Left) */}
-            <div className="lg:col-span-7 pb-6 sm:pb-8 lg:pb-10 space-y-4 text-left">
+            <div className="lg:col-span-7 space-y-5 text-left">
               <div className="flex items-center gap-2.5">
                 <span className="w-5 h-[1.5px] bg-[#DC2626] shrink-0" aria-hidden="true" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
@@ -77,7 +77,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
               </div>
 
               <div className="space-y-2">
-                <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.03]">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.03]">
                   Waqas Rafique
                 </h1>
                 <p className="text-base sm:text-lg font-medium text-[#222222] tracking-[-0.01em]">
@@ -130,15 +130,15 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
               </div>
             </div>
 
-            {/* Hero Portrait Cutout (Right — Grounded on Canvas, Fits Above the Fold) */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
-              <div className="relative w-full max-w-[380px] flex justify-center">
+            {/* Hero Portrait Cutout (Right — Grounded on Canvas, Stretches to the Fold) */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end items-center h-full">
+              <div className="relative w-full max-w-[520px] h-[calc(100svh-9rem)] min-h-[320px] max-h-[720px] flex justify-center">
                 <img
                   src={DIRECTOR_IMAGE}
                   alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
                   loading="eager"
                   fetchPriority="high"
-                  className="w-auto h-[270px] sm:h-[340px] lg:h-[min(420px,calc(100svh-8.5rem))] object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
+                  className="h-full w-auto max-w-full object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
                   style={{
                     WebkitMaskImage:
                       'linear-gradient(to bottom, black 84%, transparent 100%)',
