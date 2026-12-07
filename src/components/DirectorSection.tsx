@@ -65,25 +65,25 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
           }}
         />
 
-        <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 lg:pt-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+        <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 pt-6 sm:pt-8 lg:pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-end">
             {/* Hero Copy (Left) */}
-            <div className="lg:col-span-7 pb-10 sm:pb-14 lg:pb-16 space-y-6 text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#ebebeb] shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#222222]">
+            <div className="lg:col-span-7 pb-6 sm:pb-8 lg:pb-10 space-y-4 text-left">
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-[1.5px] bg-[#DC2626] shrink-0" aria-hidden="true" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
                   Chief Executive Officer · Est. 2008
                 </span>
               </div>
 
-              <div className="space-y-3">
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.04]">
+              <div className="space-y-2">
+                <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.03]">
                   Waqas Rafique
                 </h1>
-                <p className="text-lg sm:text-xl font-medium text-[#222222] tracking-[-0.01em]">
+                <p className="text-base sm:text-lg font-medium text-[#222222] tracking-[-0.01em]">
                   Driven by Trust. Defined by Quality. Inspired by Excellence.
                 </p>
-                <p className="text-[15px] text-[#6a6a6a] max-w-xl leading-relaxed">
+                <p className="text-[14px] sm:text-[15px] text-[#6a6a6a] max-w-xl leading-relaxed">
                   Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to verified vehicles across Japan, the United Kingdom, Germany and Thailand.
                 </p>
               </div>
@@ -92,7 +92,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                 <button
                   type="button"
                   onClick={scrollToMessage}
-                  className="px-6 py-3 rounded-full bg-[#222222] hover:bg-black text-white text-[13px] font-semibold inline-flex items-center gap-2 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-[#222222] hover:bg-black text-white text-[13px] font-semibold inline-flex items-center gap-2 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
                   <span>Read CEO&apos;s Message</span>
                   <ArrowDown className="w-4 h-4" />
@@ -100,7 +100,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                 <button
                   type="button"
                   onClick={onExploreFleet}
-                  className="px-6 py-3 rounded-full bg-white hover:bg-[#ebebeb]/60 border border-[#dddddd] text-[#222222] text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#ebebeb]/60 border border-[#dddddd] text-[#222222] text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <span>Explore Fleet</span>
                   <ArrowRight className="w-4 h-4" />
@@ -108,37 +108,37 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
               </div>
 
               {/* Quiet Hairline Stat Bar */}
-              <div className="pt-6 border-t border-[#e5e5e5] grid grid-cols-3 gap-6 max-w-lg">
+              <div className="pt-4 border-t border-[#e5e5e5] grid grid-cols-3 gap-5 max-w-md">
                 <div>
-                  <span className="text-xl sm:text-2xl font-bold text-[#222222] tracking-tight block">
+                  <span className="text-lg sm:text-xl font-bold text-[#222222] tracking-tight block">
                     18+ Yrs
                   </span>
-                  <span className="text-[12px] text-[#6a6a6a]">Automotive heritage</span>
+                  <span className="text-[11.5px] text-[#6a6a6a]">Automotive heritage</span>
                 </div>
                 <div>
-                  <span className="text-xl sm:text-2xl font-bold text-[#222222] tracking-tight block">
+                  <span className="text-lg sm:text-xl font-bold text-[#222222] tracking-tight block">
                     4 Markets
                   </span>
-                  <span className="text-[12px] text-[#6a6a6a]">JP · UK · DE · TH</span>
+                  <span className="text-[11.5px] text-[#6a6a6a]">JP · UK · DE · TH</span>
                 </div>
                 <div>
-                  <span className="text-xl sm:text-2xl font-bold text-[#222222] tracking-tight block">
+                  <span className="text-lg sm:text-xl font-bold text-[#222222] tracking-tight block">
                     Since 2008
                   </span>
-                  <span className="text-[12px] text-[#6a6a6a]">Mombasa, Kenya</span>
+                  <span className="text-[11.5px] text-[#6a6a6a]">Mombasa, Kenya</span>
                 </div>
               </div>
             </div>
 
-            {/* Hero Portrait Cutout (Right — Grounded on Canvas, No Card Prison) */}
+            {/* Hero Portrait Cutout (Right — Grounded on Canvas, Fits Above the Fold) */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
-              <div className="relative w-full max-w-[420px] flex justify-center">
+              <div className="relative w-full max-w-[380px] flex justify-center">
                 <img
                   src={DIRECTOR_IMAGE}
                   alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
                   loading="eager"
                   fetchPriority="high"
-                  className="w-auto h-[360px] sm:h-[440px] lg:h-[500px] object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
+                  className="w-auto h-[270px] sm:h-[340px] lg:h-[min(420px,calc(100svh-8.5rem))] object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
                   style={{
                     WebkitMaskImage:
                       'linear-gradient(to bottom, black 84%, transparent 100%)',
