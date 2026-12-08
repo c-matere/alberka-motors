@@ -6,6 +6,10 @@
 @source not "../scripts/**/*";
 
 @theme {
+  /* shadcn-compatible surface tokens */
+  --color-background: #ffffff;
+  --color-foreground: #222222;
+
   /* Airbnb Design Tokens */
   --color-rausch: #DC2626;
   --color-rausch-600: #B91C1C;
@@ -101,6 +105,69 @@ body {
   overflow-x: clip;
   max-width: 100vw;
   width: 100%;
+}
+
+/* The minimalist hero is embedded under the site navbar; drop its own header and viewport-height offset. */
+.minimalist-embedded {
+  height: calc(100svh - 5rem);
+  padding-bottom: 0;
+  font-family: var(--font-sans);
+}
+.minimalist-embedded h1 {
+  font-family: var(--font-display);
+}
+.minimalist-embedded > header {
+  display: none;
+}
+.minimalist-embedded > div:first-of-type,
+.minimalist-embedded .minimalist-portrait-wrap {
+  position: static;
+}
+.minimalist-embedded .minimalist-portrait {
+  position: absolute;
+  z-index: 10;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: auto;
+  height: calc(100svh - 5rem);
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom;
+  scale: 1.04;
+}
+/* Keep this variant on the site palette and within narrow viewports */
+.minimalist-embedded .bg-yellow-400\/90 {
+  background-color: rgb(220 38 38 / 0.9);
+}
+.minimalist-embedded h1 {
+  font-size: clamp(2.25rem, 8vw, 6rem);
+  line-height: 0.95;
+  overflow-wrap: break-word;
+}
+@media (max-width: 767px) {
+  .minimalist-embedded > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .minimalist-embedded > div > * {
+    min-width: 0;
+  }
+  .minimalist-embedded p {
+    max-width: min(20rem, calc(100vw - 4rem));
+    font-size: 13px;
+  }
+  .minimalist-embedded .minimalist-portrait {
+    height: min(70svh, calc(100svh - 5rem));
+  }
+  .minimalist-embedded .minimalist-hero-copy,
+  .minimalist-embedded .minimalist-overlay-copy,
+  .minimalist-embedded footer {
+    display: none;
+  }
+  .minimalist-embedded .bg-yellow-400\/90 {
+    width: 380px;
+    height: 380px;
+  }
 }
 
 /* Anchor targets clear the 64px sticky navbar */

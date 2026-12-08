@@ -1,6 +1,6 @@
 import React from 'react';
+import MinimalistAlberka from './ui/minimalist-alberka'
 import {
-  ArrowDown,
   ArrowRight,
   Banknote,
   CalendarClock,
@@ -12,8 +12,6 @@ interface DirectorSectionProps {
   onExploreFleet: () => void;
   onOpenCompanyProfile: () => void;
 }
-
-const DIRECTOR_IMAGE = '/team/waqas-rafique.png';
 
 const HIGHLIGHTS = [
   {
@@ -42,105 +40,9 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
   onExploreFleet,
   onOpenCompanyProfile,
 }) => {
-  const scrollToMessage = () => {
-    const el = document.getElementById('ceo-message');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section className="w-full bg-white text-[#222222]">
-      {/* 1. Immersive Airbnb-Aligned Executive Hero */}
-      <div className="relative w-full bg-[#f7f7f7] border-b border-[#ebebeb] overflow-hidden flex items-start sm:items-center min-h-[calc(100svh-5rem)]">
-        {/* Subtle radial gallery light */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 75% 80% at 72% 45%, rgba(255,255,255,0.95) 0%, rgba(247,247,247,0.4) 60%, transparent 100%)',
-          }}
-        />
-
-        <div className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-8 pt-5 pb-0 sm:py-10">
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
-            {/* Hero Copy (Left) */}
-            <div className="order-2 col-span-1 sm:order-1 sm:col-span-5 space-y-4 sm:space-y-5 text-left">
-              <div className="flex items-center gap-2.5">
-                <span className="w-5 h-[1.5px] bg-[#DC2626] shrink-0" aria-hidden="true" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
-                  Chief Executive Officer · Est. 2008
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] text-[#222222] leading-[1.03]">
-                  Waqas Rafique
-                </h1>
-                <p className="text-sm sm:text-lg font-medium text-[#222222] tracking-[-0.01em]">
-                  Driven by Trust. Defined by Quality. Inspired by Excellence.
-                </p>
-                <p className="hidden sm:block text-[14px] sm:text-[15px] text-[#6a6a6a] max-w-xl leading-relaxed">
-                  Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to quality vehicles from Japan, the United Kingdom, Germany and Thailand.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={scrollToMessage}
-                  className="px-5 py-2.5 rounded-full bg-[#222222] hover:bg-black text-white text-[13px] font-semibold inline-flex items-center gap-2 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-                >
-                  <span>Read CEO&apos;s Message</span>
-                  <ArrowDown className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onExploreFleet}
-                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#ebebeb]/60 border border-[#dddddd] text-[#222222] text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
-                >
-                  <span>Explore Fleet</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Quiet Hairline Stat Bar */}
-              <div className="pt-4 border-t border-[#e5e5e5] grid grid-cols-3 gap-5 max-w-md">
-                <div>
-                  <span className="text-lg sm:text-xl font-bold text-[#222222] tracking-tight block">
-                    18+ Yrs
-                  </span>
-                  <span className="text-[11.5px] text-[#6a6a6a]">Automotive heritage</span>
-                </div>
-                <div>
-                  <span className="text-lg sm:text-xl font-bold text-[#222222] tracking-tight block">
-                    4 Markets
-                  </span>
-                  <span className="text-[11.5px] text-[#6a6a6a]">JP · UK · DE · TH</span>
-                </div>
-                <div>
-                  <span className="text-lg sm:text-xl font-bold text-[#222222] tracking-tight block">
-                    Since 2008
-                  </span>
-                  <span className="text-[11.5px] text-[#6a6a6a]">Mombasa, Kenya</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Hero Portrait Cutout (Right — Grounded on Canvas, Stretches to the Fold) */}
-            <div className="order-1 col-span-1 sm:order-2 sm:col-span-7 flex justify-center sm:justify-end items-center h-full">
-              <div className="relative w-full max-w-[360px] sm:max-w-[760px] h-[320px] sm:h-[min(760px,calc(100svh-7rem))] sm:min-h-[420px] sm:max-h-[760px] flex justify-center sm:justify-end">
-                <img
-                  src={DIRECTOR_IMAGE}
-                  alt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="h-full w-auto max-w-full object-contain object-bottom select-none drop-shadow-[0_18px_32px_rgba(0,0,0,0.14)]"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <MinimalistAlberka />
 
       {/* 2. Quiet White Gallery Wall Letter */}
       <div id="ceo-message" className="max-w-[1040px] mx-auto py-12 sm:py-16 px-5 sm:px-8 scroll-mt-24">
