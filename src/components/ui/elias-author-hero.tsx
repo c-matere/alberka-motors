@@ -1911,6 +1911,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   isolation: isolate;
   background-color: #8a1418;
   background-image:
+    linear-gradient(180deg, rgb(58 9 10 / 0) 46%, rgb(58 9 10 / 0.42) 100%),
     radial-gradient(120% 90% at 50% -14%, rgb(239 68 68 / 0.45) 0%, rgb(138 20 24 / 0) 60%),
     radial-gradient(95% 90% at 88% 114%, rgb(69 10 10 / 0.6) 0%, rgb(69 10 10 / 0) 62%),
     radial-gradient(75% 70% at 4% 106%, rgb(185 28 28 / 0.35) 0%, rgb(138 20 24 / 0) 56%);
