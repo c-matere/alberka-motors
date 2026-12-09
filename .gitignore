@@ -28,3 +28,11 @@ dist-ssr
 *.tar.gz
 __pycache__/
 *.pyc
+
+# Runtime / server artifacts (never commit secrets, builds or backups)
+cms/.env
+cms/.next*/
+cms/payload.db*
+*.bak*
+*.before-*.ts
+dist.previous*/
