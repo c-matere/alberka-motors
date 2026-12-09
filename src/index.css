@@ -241,6 +241,10 @@ body {
 }
 [data-slot='elias'] .ea-hero {
   --ea-nav-h: 0px;
+
+  /* The hero sits under the 5rem site navbar, so size it to the visible viewport:
+     otherwise its bottom edge (the portrait base) always falls below the fold. */
+  min-height: calc(100svh - 5rem);
 }
 
 /* The minimalist hero is embedded under the site navbar; drop its own header and viewport-height offset. */

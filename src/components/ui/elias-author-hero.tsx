@@ -1017,6 +1017,9 @@ const SocialLinks = () => {
   // Vars
   const enter = (step: number) => reveal(reduceMotion, MOTION.delays.socials + step * 0.07, 0.8)
 
+  // Nothing to show: skip the empty labelled list (and its gap in the composition)
+  if (SOCIAL_LINKS.length === 0) return null
+
   return (
     <ul
       aria-label='Social links'
@@ -2299,7 +2302,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * the introduction, the writing pad, the book and the social links follow it
  */
 .ea-stage {
-  padding-block: 24px 48px;
+  padding-block: 24px 40px;
 }
 
 .ea-canvas {
@@ -2311,7 +2314,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     'pad'
     'book'
     'socials';
-  row-gap: 48px;
+
+  /* Space rows with margins on the blocks that actually render: an omitted pad/book/socials
+     row must not leave an empty 48px gap behind it */
+  row-gap: 0;
 }
 
 .ea-figure {
@@ -2421,6 +2427,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-intro {
   grid-area: intro;
+  margin-top: 48px;
 }
 
 .ea-intro-roles {
@@ -2430,6 +2437,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   font-size: 11px;
   letter-spacing: 0.12em;
   margin-bottom: 14px;
+  text-wrap: balance;
 }
 
 .ea-intro-headline {
@@ -2449,15 +2457,16 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   max-width: 260px;
   font-size: 13px;
   line-height: 1.43;
+  text-wrap: pretty;
 }
 
 .ea-intro-action {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   gap: 12px;
   margin-top: 18px;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: 999px;
   background: var(--color-ea-ink);
   color: var(--color-ea-page);
@@ -2478,6 +2487,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-book {
   grid-area: book;
+  margin-top: 48px;
 }
 
 .ea-book-frame {
@@ -2494,6 +2504,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-socials {
   grid-area: socials;
+  margin-top: 48px;
 }
 
 @media (min-width: 640px) {
@@ -2527,6 +2538,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-pad {
   grid-area: pad;
   position: relative;
+  margin-top: 48px;
 }
 
 .ea-pad-inner {
@@ -3089,6 +3101,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
     left: 0;
   }
+
+  /* The stacked composition spaces rows with margins; desktop items are placed absolutely */
+  .ea-intro,
+  .ea-book,
+  .ea-pad,
+  .ea-socials {
+    margin-top: 0;
+  }
 }
 
 /**
@@ -3097,6 +3117,12 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  */
 .ea-link {
   position: relative;
+}
+
+.ea-link:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 /**
