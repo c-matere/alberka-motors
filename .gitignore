@@ -34,5 +34,5 @@ cms/.env
 cms/.next*/
 cms/payload.db*
 *.bak*
-*.before-*.ts
+*.before-*
 dist.previous*/
