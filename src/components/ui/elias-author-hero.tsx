@@ -1895,14 +1895,52 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * full viewport width (--ea-w); the design scales with it at every width.
  */
 .ea-hero {
+  /* Director hero: deep oxblood canvas with a warm gradient and micro-grain */
+  --color-ea-accent: #ffb3a0;
+  --color-ea-muted: #f0cfc9;
   --ea-gutter: 16px;
   --ea-nav-h: 84px;
   --ea-w: calc(100cqw - 2 * var(--ea-gutter));
-  --ea-grid: rgba(34, 34, 34, 0.055);
+  --ea-grid: rgba(255, 255, 255, 0.09);
   container-type: inline-size;
   min-height: 100svh;
   overflow: clip;
-  background-color: var(--color-ea-page);
+  background-color: #8a1418;
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgb(220 38 38 / 0.55) 0%, rgb(138 20 24 / 0) 60%),
+    radial-gradient(90% 90% at 82% 108%, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0) 58%),
+    radial-gradient(70% 70% at 8% 100%, rgb(127 29 29 / 0.55) 0%, rgb(138 20 24 / 0) 62%);
+}
+
+/* Light type over the red canvas; the reversed ink splash keeps its dark background and light copy */
+.ea-hero .text-ea-ink {
+  color: #f7f3f2;
+}
+
+.ea-hero .text-ea-page {
+  color: #8a1418;
+}
+
+/* The cursor-reveal duplicate of the surname: keep it legible over red instead of near-black ink */
+.ea-hero .ea-ink-last {
+  color: #ffd9cf;
+}
+
+.ea-hero .ea-intro-action:hover {
+  color: #8a1418;
+}
+
+/* Micro-grain over the red canvas — keeps large flat areas from banding */
+.ea-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='eaGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23eaGrain)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 /* The grid is feathered: strongest in the centre, fading to the page colour at the edges */
