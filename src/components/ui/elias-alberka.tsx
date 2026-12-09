@@ -75,7 +75,7 @@ export function EliasAlberka() {
       name={{ first: 'Waqas', last: 'Rafique' }}
       intro={{
         roles: ['CEO', 'Est. 2008'],
-        headline: ['Driven by trust.', 'Defined by quality.'],
+        headline: [],
         description:
           'Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to quality vehicles from Japan, the United Kingdom, Germany and Thailand.'
       }}
