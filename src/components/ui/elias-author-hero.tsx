@@ -1906,11 +1906,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   min-height: 100svh;
   overflow: clip;
   isolation: isolate;
-  background-color: #7f1d1d;
+  background-color: #8a1418;
   background-image:
-    radial-gradient(125% 90% at 50% -14%, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0) 56%),
-    radial-gradient(95% 85% at 84% 112%, rgb(220 38 38 / 0.8) 0%, rgb(127 29 29 / 0) 60%),
-    radial-gradient(80% 75% at 8% 106%, rgb(255 255 255 / 0.14) 0%, rgb(127 29 29 / 0) 55%);
+    radial-gradient(120% 90% at 50% -14%, rgb(239 68 68 / 0.45) 0%, rgb(138 20 24 / 0) 60%),
+    radial-gradient(95% 90% at 88% 114%, rgb(69 10 10 / 0.6) 0%, rgb(69 10 10 / 0) 62%),
+    radial-gradient(75% 70% at 4% 106%, rgb(185 28 28 / 0.35) 0%, rgb(138 20 24 / 0) 56%);
 }
 
 /* Light type over the red canvas; the reversed ink splash keeps its dark background and light copy */
