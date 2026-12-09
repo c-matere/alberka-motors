@@ -1905,6 +1905,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   container-type: inline-size;
   min-height: 100svh;
   overflow: clip;
+  isolation: isolate;
   background-color: #8a1418;
   background-image:
     radial-gradient(120% 80% at 50% -10%, rgb(220 38 38 / 0.55) 0%, rgb(138 20 24 / 0) 60%),
@@ -1937,10 +1938,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.6;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='eaGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23eaGrain)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='eaGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23eaGrain)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 /* The grid is feathered: strongest in the centre, fading to the page colour at the edges */
