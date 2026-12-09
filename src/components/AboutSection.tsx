@@ -436,7 +436,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="relative min-h-[280px] bg-[#ededed] sm:min-h-[340px] lg:col-span-5 lg:min-h-full">
                 <img
-                  src="/team/waqas-rafique.png"
+                  src="/team/waqas-rafique.webp"
                   alt="Waqas Rafique, Chief Executive Officer of Alberka Enterprises Ltd"
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-contain object-bottom px-6 pt-8"

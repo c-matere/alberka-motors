@@ -80,10 +80,10 @@ export function EliasAlberka() {
           'Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to quality vehicles from Japan, the United Kingdom, Germany and Thailand.'
       }}
       portrait={{
-        src: '/team/waqas-rafique.png',
+        src: '/team/waqas-rafique.webp',
         alt: 'Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd',
-        width: 1199,
-        height: 1312
+        width: 2048,
+        height: 2048
       }}
       books={CARDS}
       bookCard={{ href: '#ceo-message', open: 'Read', close: 'Close and show the next card', folio: '1' }}
