@@ -3,12 +3,12 @@ import { CmsSiteSettings, fetchCmsSiteSettings } from '../services/cmsContent';
 
 const DEFAULT_SETTINGS: CmsSiteSettings = {
   businessName: 'Alberka Enterprises Limited',
-  tagline: 'Direct Japanese Imports · Mombasa Showroom & Yard',
+  tagline: 'Quality Vehicle Imports · Japan, UK, Germany & Thailand · Est. 2008',
   foundedYear: '2008',
   footerNotice: '© 2026 Alberka Enterprises Limited. Direct Japanese Import Specialists. Mombasa, Kenya.',
   phone: '+254 790 890856',
   whatsappNumber: '254790890856',
-  email: 'yard@alberka.co.ke',
+  email: 'info@alberka.co.ke',
   workingHours: 'Monday – Saturday: 8:00 AM – 6:00 PM | Sunday: By Appointment',
   mombasaYardAddress: 'Next to Ganjoni Primary School, Archbishop Makarios Rd, Mombasa, Kenya',
   nairobiShowroomAddress: 'Mombasa Showroom & Yard (Sole Office)',

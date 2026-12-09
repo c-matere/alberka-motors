@@ -104,7 +104,7 @@ export const WhispersDrawer: React.FC<WhispersDrawerProps> = ({
                 DIRECT CONCIERGE
               </span>
               <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#222222] tracking-tight">
-                Chat with Alberka Motors
+                Chat with Alberka Enterprises
               </h2>
             </div>
             <button

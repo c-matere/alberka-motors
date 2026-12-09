@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const aboutSubLinks = [
     { id: 'about', label: 'Company Profile', desc: 'Est. 2008 · Sourcing & purchase plans', icon: Building2 },
     { id: 'director', label: "Director's Page", desc: 'Message from CEO Waqas Rafique', icon: UserCheck },
-    { id: 'about#our-team', label: 'Our Team & Desks', desc: 'Four specialist desks in Mombasa', icon: Users },
+    { id: 'team', label: 'Our Team & Desks', desc: 'Four specialist desks in Mombasa', icon: Users },
     { id: 'about#about-showroom-location', label: 'Mombasa Showroom', desc: 'Next to Ganjoni Primary School', icon: MapPin },
   ];
 
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ENTERPRISES LIMITED
               </span>
               <span className="font-mono text-[9.5px] tracking-[0.16em] text-[#6a6a6a] leading-none mt-0.5 font-medium">
-                QUALITY JAPANESE IMPORTS
+                QUALITY VEHICLE IMPORTS
               </span>
             </div>
           </button>
@@ -145,7 +145,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {navLinks.map((link) => {
               if (link.id === 'about') {
                 const isAboutActive =
-                  currentView === 'about' || currentView === 'director' || currentView === 'locations';
+                  currentView === 'about' ||
+                  currentView === 'team' ||
+                  currentView === 'director' ||
+                  currentView === 'locations';
                 return (
                   <div
                     key={link.id}
@@ -188,6 +191,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           const SubIcon = sub.icon;
                           const isSubActive =
                             (sub.id === 'director' && currentView === 'director') ||
+                            (sub.id === 'team' && currentView === 'team') ||
                             (sub.id === 'about' && currentView === 'about');
                           return (
                             <button
@@ -304,7 +308,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {navLinks.map((link) => {
                 const isActive =
                   link.id === 'about'
-                    ? currentView === 'about' || currentView === 'director' || currentView === 'locations'
+                    ? ['about', 'team', 'director', 'locations'].includes(currentView)
                     : currentView === link.id;
                 return (
                   <div key={link.id} className="space-y-1">

@@ -250,6 +250,7 @@ export const Vehicles: CollectionConfig = {
                   type: 'text',
                   required: false,
                   label: 'Chassis / Frame No',
+                  defaultValue: 'Not supplied',
                   admin: {
                     placeholder: 'e.g. 6AA-AXAH54-0018294',
                     width: '33%',
@@ -260,6 +261,7 @@ export const Vehicles: CollectionConfig = {
                   type: 'text',
                   required: false,
                   label: 'Model Code',
+                  defaultValue: 'Not supplied',
                   admin: {
                     placeholder: 'e.g. 6AA-AXAH54',
                     width: '33%',
@@ -338,7 +340,8 @@ export const Vehicles: CollectionConfig = {
                 {
                   name: 'transmission',
                   type: 'text',
-                  required: true,
+                  required: false,
+                  defaultValue: 'Not supplied',
                   admin: {
                     placeholder: 'e.g. E-CVT / Automatic',
                     width: '25%',
@@ -347,7 +350,8 @@ export const Vehicles: CollectionConfig = {
                 {
                   name: 'drivetrain',
                   type: 'text',
-                  required: true,
+                  required: false,
+                  defaultValue: 'Not supplied',
                   admin: {
                     placeholder: 'e.g. 4WD / E-Four AWD',
                     width: '25%',
@@ -356,7 +360,8 @@ export const Vehicles: CollectionConfig = {
                 {
                   name: 'fuelType',
                   type: 'text',
-                  required: true,
+                  required: false,
+                  defaultValue: 'Not supplied',
                   admin: {
                     placeholder: 'e.g. Hybrid / Petrol',
                     width: '25%',
@@ -371,7 +376,8 @@ export const Vehicles: CollectionConfig = {
                   name: 'engine',
                   type: 'text',
                   label: 'Displacement / Engine Size',
-                  required: true,
+                  required: false,
+                  defaultValue: 'Not supplied',
                   admin: {
                     placeholder: 'e.g. 2,487 cc / 2.5L',
                     width: '25%',
@@ -395,8 +401,9 @@ export const Vehicles: CollectionConfig = {
                 {
                   name: 'bodyType',
                   type: 'text',
-                  required: true,
+                  required: false,
                   label: 'Body Type',
+                  defaultValue: 'Not supplied',
                   admin: {
                     placeholder: 'SUV / Sedan / Van',
                     width: '25%',

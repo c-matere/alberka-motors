@@ -107,8 +107,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
 
   const aboutPages = [
     { id: 'about', label: 'Company Profile' },
+    { id: 'team', label: 'Our Team & Desks' },
     { id: 'director', label: "Director's Page" },
-    { id: 'about#our-team', label: 'Our Team & Desks' },
     { id: 'about#about-showroom-location', label: 'Mombasa Showroom' },
   ];
 
@@ -156,7 +156,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
       <div className="bg-white/95 backdrop-blur-xl border border-[#ebebeb] shadow-lg rounded-full px-3 py-1.5 flex items-center justify-around">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = currentView === item.id;
+          const isActive =
+            item.id === 'about'
+              ? ['about', 'team', 'director', 'locations'].includes(currentView)
+              : currentView === item.id;
           return (
             <button
               key={item.id}

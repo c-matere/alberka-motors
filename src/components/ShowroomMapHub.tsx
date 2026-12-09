@@ -73,91 +73,92 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
       <div className="max-w-[1520px] mx-auto space-y-10 text-left">
         
         {/* Section Heading */}
-        <div className="space-y-1.5">
-          <span className="text-[11px] font-semibold text-[#6a6a6a] uppercase tracking-wider block">
-            WHERE YOU'LL VIEW & TEST DRIVE
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#222222] tracking-tight">
+        <div className="space-y-3">
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+            <span>Where you’ll view &amp; test drive</span>
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#222222] tracking-[-0.04em] leading-[1.05]">
             Visit Our Mombasa Showroom
           </h2>
-          <p className="text-xs sm:text-sm text-[#6a6a6a] max-w-2xl leading-relaxed">
+          <p className="text-[14px] sm:text-[15px] text-[#6a6a6a] max-w-2xl leading-[1.75]">
             Experience our curated Japanese fleet in person, inspect units on our workshop hoist, or meet our team directly next to Ganjoni Primary School in Mombasa.
           </p>
         </div>
 
         {/* Showroom Hub Main Card */}
-        <div className="relative bg-white border border-[#ebebeb] hover:border-[#dddddd] rounded-[16px] p-6 sm:p-8 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] text-left overflow-hidden space-y-6">
+        <div className="relative bg-white rounded-[20px] p-6 sm:p-8 text-left overflow-hidden space-y-6">
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ebebeb] pb-5">
             <div>
-              <div className="inline-flex items-center gap-2 mb-1">
-                <span className="text-xs font-semibold text-[#222222] uppercase tracking-wider">ALBERKA FLAGSHIP</span>
+              <div className="inline-flex items-center gap-2 mb-1.5">
+                <span className="text-[11px] font-semibold text-[#222222] uppercase tracking-[0.14em]">Alberka flagship</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
-                <span className="text-[11px] text-[#6a6a6a] uppercase font-mono">MOMBASA, KENYA</span>
+                <span className="text-[11px] text-[#8a8a8a] uppercase tracking-[0.14em]">Mombasa, Kenya</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-semibold text-[#222222] tracking-tight">Main Showroom & Inspection Bay</h3>
+              <h3 className="text-[20px] sm:text-[23px] font-semibold text-[#222222] tracking-[-0.02em]">Main Showroom &amp; Inspection Bay</h3>
             </div>
-            <span className="font-mono text-xs bg-[#f7f7f7] border border-[#ebebeb] text-[#222222] px-3 py-1 rounded-full font-medium self-start sm:self-center">
-              EST. 2008 · DIRECT IMPORTER
+            <span className="text-[11px] bg-[#f7f7f7] text-[#6a6a6a] px-3 py-1 rounded-full font-medium self-start sm:self-center">
+              Est. 2008 · Direct importer
             </span>
           </div>
 
           {/* Address Highlight */}
-          <div className="p-4 sm:p-5 bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] flex items-start gap-3.5">
-            <div className="w-9 h-9 rounded-full bg-white border border-[#ebebeb] text-[#222222] flex items-center justify-center shrink-0 shadow-2xs">
+          <div className="p-4 sm:p-5 bg-[#f7f7f7] rounded-[14px] flex items-start gap-3.5">
+            <div className="w-9 h-9 rounded-full bg-white text-[#222222] flex items-center justify-center shrink-0">
               <MapPin className="w-4 h-4 text-[#DC2626]" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-[#6a6a6a] uppercase tracking-wider block mb-0.5">PHYSICAL ADDRESS</span>
-              <p className="text-base sm:text-lg font-semibold text-[#222222] leading-snug">
+              <span className="text-[10.5px] font-semibold text-[#8a8a8a] uppercase tracking-[0.14em] block mb-0.5">Physical address</span>
+              <p className="text-[15px] sm:text-[16px] font-semibold text-[#222222] leading-snug">
                 Next to Ganjoni Primary School, Archbishop Makarios Rd, Mombasa, Kenya
               </p>
-              <p className="text-xs text-[#6a6a6a] mt-1">
-                Customer parking & executive handover bay on site. Direct access from port gates.
+              <p className="text-[12.5px] text-[#6a6a6a] mt-1 leading-relaxed">
+                Customer parking &amp; executive handover bay on site. Direct access from port gates.
               </p>
             </div>
           </div>
 
           {/* Contact & Hours 3-Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1 text-xs sm:text-sm">
-            <div className="p-4 bg-white border border-[#ebebeb] rounded-[12px] space-y-1">
-              <div className="flex items-center gap-2 text-[#6a6a6a] font-mono text-xs">
+            <div className="p-4 bg-[#f7f7f7] rounded-[12px] space-y-1">
+              <div className="flex items-center gap-2 text-[#8a8a8a] text-[10.5px] uppercase tracking-[0.14em] font-semibold">
                 <Phone className="w-3.5 h-3.5 text-[#222222]" />
-                <span>ENQUIRY HELPLINE</span>
+                <span>Enquiry helpline</span>
               </div>
-              <a href={`tel:${(settings?.phone || '+254 790 890856').replace(/\s+/g, '')}`} className="font-mono text-base font-semibold text-[#222222] hover:underline block transition-colors">
+              <a href={`tel:${(settings?.phone || '+254 790 890856').replace(/\s+/g, '')}`} className="text-[15px] font-semibold text-[#222222] hover:underline block transition-colors tabular-nums">
                 {settings?.phone || '+254 790 890856'}
               </a>
-              <span className="text-[11px] text-[#6a6a6a] block">WhatsApp & Calls 24/7</span>
+              <span className="text-[11px] text-[#8a8a8a] block">WhatsApp &amp; calls 24/7</span>
             </div>
 
-            <div className="p-4 bg-white border border-[#ebebeb] rounded-[12px] space-y-1">
-              <div className="flex items-center gap-2 text-[#6a6a6a] font-mono text-xs">
+            <div className="p-4 bg-[#f7f7f7] rounded-[12px] space-y-1">
+              <div className="flex items-center gap-2 text-[#8a8a8a] text-[10.5px] uppercase tracking-[0.14em] font-semibold">
                 <Mail className="w-3.5 h-3.5 text-[#222222]" />
-                <span>EMAIL INQUIRIES</span>
+                <span>Email inquiries</span>
               </div>
-              <a href={`mailto:${settings?.email || 'yard@alberka.co.ke'}`} className="font-mono text-sm font-semibold text-[#222222] hover:underline block truncate transition-colors">
-                {settings?.email || 'yard@alberka.co.ke'}
+              <a href={`mailto:${settings?.email || 'info@alberka.co.ke'}`} className="text-[13.5px] font-semibold text-[#222222] hover:underline block truncate transition-colors">
+                {settings?.email || 'info@alberka.co.ke'}
               </a>
-              <span className="text-[11px] text-[#6a6a6a] block">Direct import & showroom enquiries</span>
+              <span className="text-[11px] text-[#8a8a8a] block">Direct import &amp; showroom enquiries</span>
             </div>
 
-            <div className="p-4 bg-white border border-[#ebebeb] rounded-[12px] space-y-1">
-              <div className="flex items-center gap-2 text-[#6a6a6a] font-mono text-xs">
+            <div className="p-4 bg-[#f7f7f7] rounded-[12px] space-y-1">
+              <div className="flex items-center gap-2 text-[#8a8a8a] text-[10.5px] uppercase tracking-[0.14em] font-semibold">
                 <Clock className="w-3.5 h-3.5 text-[#222222]" />
-                <span>OPERATING HOURS</span>
+                <span>Operating hours</span>
               </div>
-              <span className="font-mono text-xs font-semibold text-[#222222] block">
+              <span className="text-[13px] font-semibold text-[#222222] block">
                 {settings?.workingHours || 'Mon – Sat: 8:00 AM – 6:00 PM'}
               </span>
-              <span className="text-[11px] text-[#6a6a6a] block">Sundays by appointment</span>
+              <span className="text-[11px] text-[#8a8a8a] block">Sundays by appointment</span>
             </div>
           </div>
 
           {/* Interactive Google Maps Frame with Floating Pin Capsule */}
           <div className="pt-1">
-            <div className="w-full h-80 sm:h-[420px] rounded-[16px] overflow-hidden border border-[#ebebeb] shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] relative">
-              <div className="absolute top-3.5 left-3.5 z-10 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-full border border-black/5 shadow-md flex items-center gap-2 text-xs font-medium text-[#222222] pointer-events-none">
+            <div className="w-full h-80 sm:h-[420px] rounded-[16px] overflow-hidden relative bg-[#f0f0f0]">
+              <div className="absolute top-3.5 left-3.5 z-10 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-full shadow-md flex items-center gap-2 text-xs font-medium text-[#222222] pointer-events-none">
                 <MapPin className="w-3.5 h-3.5 text-[#DC2626]" />
                 <span>Next to Ganjoni Primary School, Mombasa</span>
               </div>
@@ -185,7 +186,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
                 {locationImages.map((image) => (
                   <figure
                     key={image.src}
-                    className="group relative overflow-hidden rounded-[12px] border border-[#ebebeb] bg-[#f7f7f7]"
+                    className="group relative overflow-hidden rounded-[12px] bg-[#f0f0f0]"
                   >
                     <img
                       src={image.src}
@@ -209,7 +210,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
                 href="https://maps.app.goo.gl/ALv491SA67CFww1f7"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white hover:bg-[#f7f7f7] border border-[#ebebeb] hover:border-[#dddddd] text-[#222222] font-medium py-2.5 px-4 rounded-full text-xs inline-flex items-center gap-2 cursor-pointer transition-all shadow-2xs"
+                className="bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] font-semibold py-2.5 px-4 rounded-full text-[12.5px] inline-flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Navigation className="w-3.5 h-3.5 text-[#222222]" />
                 <span>Get Directions</span>
@@ -218,7 +219,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
                 href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-4.064257,39.663731"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white hover:bg-[#f7f7f7] border border-[#ebebeb] hover:border-[#dddddd] text-[#222222] font-medium py-2.5 px-4 rounded-full text-xs inline-flex items-center gap-2 cursor-pointer transition-all shadow-2xs"
+                className="bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] font-semibold py-2.5 px-4 rounded-full text-[12.5px] inline-flex items-center gap-2 cursor-pointer transition-colors"
                 title="Launch Street View on Google Maps"
               >
                 <Compass className="w-3.5 h-3.5 text-[#6a6a6a]" />
@@ -229,7 +230,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
               href={`https://wa.me/${settings?.whatsappNumber || '254790890856'}?text=${encodeURIComponent('Hello Alberka Enterprises, I would like directions to visit your showroom next to Ganjoni Primary School, Mombasa.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#222222] hover:bg-black text-white font-medium py-2.5 px-5 text-xs sm:text-sm rounded-full shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
+              className="bg-[#222222] hover:bg-black text-white font-semibold py-2.5 px-5 text-[12.5px] sm:text-[13px] rounded-full transition-colors inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
             >
               <MessageCircle className="w-4 h-4 text-white fill-white" />
               <span>WhatsApp Showroom Desk</span>
@@ -239,53 +240,54 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
         </div>
 
         {/* Test Drive Reservation Form */}
-        <div id="test-drive-booking" className="relative bg-white p-6 sm:p-8 border border-[#ebebeb] rounded-[16px] space-y-6 text-left shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] scroll-mt-24">
-          <div className="max-w-xl space-y-1">
-            <span className="text-[11px] font-semibold text-[#6a6a6a] uppercase tracking-wider block">
-              VIP RESERVATION
-            </span>
-            <h3 className="text-xl sm:text-2xl font-semibold text-[#222222] tracking-tight">Schedule a Private Test Drive</h3>
-            <p className="text-xs sm:text-sm text-[#6a6a6a] leading-relaxed">
+        <div id="test-drive-booking" className="relative bg-white p-6 sm:p-8 rounded-[20px] space-y-6 text-left scroll-mt-24">
+          <div className="max-w-xl space-y-2">
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+              <span>VIP reservation</span>
+            </p>
+            <h3 className="text-[20px] sm:text-[23px] font-semibold text-[#222222] tracking-[-0.02em]">Schedule a Private Test Drive</h3>
+            <p className="text-[13px] sm:text-[13.5px] text-[#6a6a6a] leading-relaxed">
               Book a test drive at our showroom next to Ganjoni Primary School. We ensure the car is sanitized, fueled, and staged on our hoist for your arrival.
             </p>
           </div>
 
           {bookingSuccess ? (
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] p-8 text-center text-[#222222] space-y-2 rounded-[14px]">
+            <div className="bg-[#f7f7f7] p-8 text-center text-[#222222] space-y-2 rounded-[14px]">
               <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-[#DC2626]" />
               <h4 className="text-lg font-semibold">Appointment Confirmed</h4>
-              <p className="text-xs sm:text-sm text-[#6a6a6a]">Our showroom concierge is connecting with you on WhatsApp right now to confirm your schedule.</p>
+              <p className="text-[13px] sm:text-[13.5px] text-[#6a6a6a]">Our showroom concierge is connecting with you on WhatsApp right now to confirm your schedule.</p>
             </div>
           ) : (
             <form onSubmit={handleTestDriveSubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-[#222222] block mb-1.5">Your Name</label>
+                  <label className="text-[12px] font-medium text-[#222222] block mb-1.5">Your Name</label>
                   <input
                     type="text"
                     required
                     value={testDriveData.name}
                     onChange={(e) => setTestDriveData({ ...testDriveData, name: e.target.value })}
                     placeholder="e.g. David Mwangi"
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#ebebeb] hover:border-[#dddddd] rounded-lg text-sm text-[#222222] placeholder:text-[#b0b0b0] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] transition-colors"
+                    className="w-full rounded-[10px] bg-[#f7f7f7] px-4 py-2.5 text-[14px] text-[#222222] placeholder:text-[#a0a0a0] transition-colors focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#222222]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium text-[#222222] block mb-1.5">Phone (WhatsApp)</label>
+                  <label className="text-[12px] font-medium text-[#222222] block mb-1.5">Phone (WhatsApp)</label>
                   <input
                     type="tel"
                     required
                     value={testDriveData.phone}
                     onChange={(e) => setTestDriveData({ ...testDriveData, phone: e.target.value })}
                     placeholder="07XX XXX XXX"
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#ebebeb] hover:border-[#dddddd] rounded-lg text-sm font-mono text-[#222222] placeholder:text-[#b0b0b0] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] transition-colors"
+                    className="w-full rounded-[10px] bg-[#f7f7f7] px-4 py-2.5 text-[14px] tabular-nums text-[#222222] placeholder:text-[#a0a0a0] transition-colors focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#222222]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium text-[#222222] block mb-1.5">Showroom Location</label>
-                  <div className="w-full px-3.5 py-2.5 bg-[#f7f7f7] border border-[#ebebeb] rounded-lg text-sm font-medium text-[#222222]">
+                  <label className="text-[12px] font-medium text-[#222222] block mb-1.5">Showroom Location</label>
+                  <div className="w-full rounded-[10px] bg-[#f7f7f7] px-4 py-2.5 text-[14px] font-medium text-[#222222]">
                     Next to Ganjoni Primary School, Mombasa
                   </div>
                 </div>
@@ -293,11 +295,11 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-[#222222] block mb-1.5">Vehicle to Inspect</label>
+                  <label className="text-[12px] font-medium text-[#222222] block mb-1.5">Vehicle to Inspect</label>
                   <select
                     value={testDriveData.carName}
                     onChange={(e) => setTestDriveData({ ...testDriveData, carName: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#ebebeb] hover:border-[#dddddd] rounded-lg text-sm font-medium text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] transition-colors cursor-pointer"
+                    className="w-full rounded-[10px] bg-[#f7f7f7] px-4 py-2.5 text-[14px] font-medium text-[#222222] transition-colors focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#222222] cursor-pointer"
                   >
                     {vehicles.length > 0 ? (
                       vehicles.map((v) => (
@@ -316,11 +318,11 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium text-[#222222] block mb-1.5">Preferred Timing</label>
+                  <label className="text-[12px] font-medium text-[#222222] block mb-1.5">Preferred Timing</label>
                   <select
                     value={testDriveData.timeSlot}
                     onChange={(e) => setTestDriveData({ ...testDriveData, timeSlot: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#ebebeb] hover:border-[#dddddd] rounded-lg text-sm font-medium text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] transition-colors cursor-pointer"
+                    className="w-full rounded-[10px] bg-[#f7f7f7] px-4 py-2.5 text-[14px] font-medium text-[#222222] transition-colors focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#222222] cursor-pointer"
                   >
                     <option>Morning (9:00 AM – 12:00 PM)</option>
                     <option>Afternoon (1:00 PM – 4:00 PM)</option>
@@ -330,12 +332,12 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <span className="text-xs text-[#6a6a6a] font-mono">
+                <span className="text-[12px] text-[#8a8a8a]">
                   Free mechanical overview on hoist · Zero obligation · Instant WhatsApp confirmation
                 </span>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto bg-[#222222] hover:bg-black text-white font-medium py-3 px-6 rounded-full shadow-sm hover:shadow transition-all active:scale-[0.98] cursor-pointer text-xs sm:text-sm inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto bg-[#222222] hover:bg-black text-white font-semibold py-3 px-6 rounded-full transition-colors active:scale-[0.99] cursor-pointer text-[13px] inline-flex items-center justify-center gap-2"
                 >
                   <span>Confirm Test Drive Booking</span>
                   <ArrowRight className="w-4 h-4" />

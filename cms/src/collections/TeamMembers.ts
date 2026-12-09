@@ -7,7 +7,7 @@ export const TeamMembers: CollectionConfig = {
     defaultColumns: ['name', 'role', 'order', 'active'],
     defaultSort: 'order',
     group: 'Content',
-    description: 'People and desks shown on the About page. Portraits upload into Media.',
+    description: 'People and desks shown on the Team page. Portraits upload into Media.',
   },
   access: {
     read: () => true,

@@ -29,7 +29,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ settings, members }) =
   const desks = members && members.length > 0 ? members : TEAM_DESKS;
   const phone = settings?.phone || '+254 790 890856';
   const whatsapp = settings?.whatsappNumber || '254790890856';
-  const email = settings?.email || 'yard@alberka.co.ke';
+  const email = settings?.email || 'info@alberka.co.ke';
 
   const contacts = [
     {

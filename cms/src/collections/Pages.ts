@@ -49,7 +49,7 @@ export const Pages: CollectionConfig = {
               type: 'text',
               label: 'Eyebrow Badge / Tagline',
               admin: {
-                placeholder: 'e.g. HERITAGE & PROVENANCE · ESTABLISHED 2000',
+                placeholder: 'e.g. ABOUT ALBERKA ENTERPRISES · ESTABLISHED 2008',
               },
             },
             {
@@ -58,7 +58,7 @@ export const Pages: CollectionConfig = {
               label: 'Main Page Heading (Hero Title)',
               required: true,
               admin: {
-                placeholder: 'e.g. 15 Years in Kenya. 4,000+ Verified Imports.',
+                placeholder: 'e.g. 18+ Years in Kenya. 4,000+ Verified Imports.',
               },
             },
             {
@@ -94,12 +94,12 @@ export const Pages: CollectionConfig = {
                   name: 'value',
                   type: 'text',
                   required: true,
-                  admin: { placeholder: 'e.g. Year 2000' },
+                  admin: { placeholder: 'e.g. Year 2008' },
                 },
                 {
                   name: 'description',
                   type: 'text',
-                  admin: { placeholder: 'e.g. 15 years continuous operations' },
+                  admin: { placeholder: 'e.g. 18+ years of operation' },
                 },
               ],
             },

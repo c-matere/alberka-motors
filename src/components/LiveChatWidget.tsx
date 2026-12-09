@@ -237,7 +237,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({
     <div
       className="fixed inset-x-2.5 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 sm:bottom-24 z-[9998] sm:w-[390px] h-[72dvh] sm:h-[540px] max-h-[calc(100vh-7.5rem)] bg-white rounded-[22px] sm:rounded-[24px] shadow-[0_24px_70px_rgba(0,0,0,0.28)] border border-[#e5e5e5] flex flex-col overflow-hidden text-[#222222] animate-fadeIn"
       role="dialog"
-      aria-label="Live Chat with Alberka Motors"
+      aria-label="Live Chat with Alberka Enterprises"
     >
       {/* Header */}
       <div className="bg-white text-[#222222] border-b border-[#ebebeb] px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
@@ -352,7 +352,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({
         <div className="flex items-start gap-2 max-w-[88%]">
           <div className="bg-white border border-[#ebebeb] rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-2xs text-xs leading-relaxed text-[#222222]">
             <p className="font-semibold text-[11px] text-[#DC2626] mb-1 flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> Alberka Motors
+              <Sparkles className="w-3 h-3" /> Alberka Enterprises
             </p>
             Karibu! Ask us anything about our Mombasa stock, Japanese auction sheets, financing, or viewing times — our team receives your message live.
           </div>

@@ -19,6 +19,7 @@ import { ModelHubView } from './components/ModelHubView';
 import { WorkshopSection } from './components/WorkshopSection';
 import { ShowroomMapHub } from './components/ShowroomMapHub';
 import { AboutSection } from './components/AboutSection';
+import { TeamPage } from './components/TeamPage';
 import { DirectorSection } from './components/DirectorSection';
 import { LocationsSection } from './components/LocationsSection';
 import { BlogSection } from './components/BlogSection';
@@ -34,6 +35,10 @@ import { AiAssistant } from './ai-assistant';
 import { Footer } from './components/Footer';
 import { HelpCenterModal } from './components/HelpCenterModal';
 import { TestimonialSectionDemo } from './components/ui/demo';
+import { HomeCredibility } from './components/HomeCredibility';
+import { HomeTeamPreview } from './components/HomeTeamPreview';
+import { HomeJournalPreview } from './components/HomeJournalPreview';
+import { HomeFaq } from './components/HomeFaq';
 import { ScrollRevealBox } from './components/ScrollRevealBox';
 import { BlueprintBackground } from './components/BlueprintBackground';
 import {
@@ -165,11 +170,11 @@ export function App() {
         return;
       }
 
-      // Section views: #overview, #inventory, #workshop, #blog, #about, #locations, #sitemap (with optional sub-target e.g. #about/anti-tampering-policy)
+      // Section views: #overview, #inventory, #workshop, #blog, #about, #team, #locations, #sitemap (with optional sub-target e.g. #about/anti-tampering-policy)
       const hashClean = hash.split('?')[0];
       const [mainSec, subId] = hashClean.split('/');
 
-      if (['overview', 'inventory', 'workshop', 'blog', 'about', 'director', 'locations', 'sitemap'].includes(mainSec)) {
+      if (['overview', 'inventory', 'workshop', 'blog', 'about', 'team', 'director', 'locations', 'sitemap'].includes(mainSec)) {
         const targetView = mainSec === 'locations' ? 'about' : mainSec;
         setCurrentView(targetView);
         setSelectedVehicle(null);
@@ -371,7 +376,7 @@ export function App() {
                 />
 
                 {/* Visual Category Discovery Bar (Sticky Airbnb Pill Bar) */}
-                <div className="w-full bg-white border-y border-[#ebebeb] sticky top-20 z-20 shadow-2xs backdrop-blur-md bg-white/95">
+                <div className="w-full bg-white/95 border-y border-[#ebebeb] sticky top-20 z-20 backdrop-blur-md">
                   <div className="max-w-[1520px] mx-auto px-4 sm:px-8 py-3 overflow-x-auto no-scrollbar flex items-center justify-start sm:justify-center gap-2 sm:gap-3 text-xs">
                     {[
                       { label: 'All Stock', tag: 'all', count: vehicles.length },
@@ -393,15 +398,15 @@ export function App() {
                             handleNavigate('inventory');
                           }
                         }}
-                        className={`px-3.5 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                        className={`px-3.5 py-1.5 rounded-full font-medium transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 ${
                           idx === 0
-                            ? 'bg-[#222222] text-white shadow-2xs'
-                            : 'bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] border border-transparent hover:border-[#dddddd]'
+                            ? 'bg-[#222222] text-white'
+                            : 'bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222]'
                         }`}
                       >
                         <span>{cat.label}</span>
                         {cat.count !== undefined && cat.count > 0 && (
-                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${idx === 0 ? 'bg-white/20 text-white' : 'bg-black/5 text-[#6a6a6a]'}`}>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-medium tabular-nums ${idx === 0 ? 'bg-white/20 text-white' : 'bg-black/5 text-[#6a6a6a]'}`}>
                             {cat.count}
                           </span>
                         )}
@@ -418,20 +423,21 @@ export function App() {
                   <div className="max-w-[1520px] mx-auto space-y-8 relative z-10">
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#ebebeb]">
                       <div>
-                        <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#DC2626] block mb-1.5 font-bold">
-                          MOMBASA SHOWROOM · VERIFIED STOCK
-                        </span>
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#222222] tracking-[-0.03em]">
+                        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a] mb-2">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                          <span>Mombasa showroom · Verified stock</span>
+                        </p>
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#222222] tracking-[-0.035em]">
                           Recently Landed in Mombasa
                         </h2>
-                        <p className="text-xs sm:text-sm text-[#6a6a6a] mt-1 font-normal">
+                        <p className="text-[13.5px] sm:text-[14px] text-[#6a6a6a] mt-1.5 leading-relaxed">
                           Duty-paid, original Japanese auction sheets, genuine QISJ/JEVIC odometers, and ready for handover.
                         </p>
                       </div>
 
                       <button
                         onClick={() => handleNavigate('inventory')}
-                        className="text-xs py-2 px-4.5 self-start sm:self-auto inline-flex items-center gap-1.5 shrink-0 cursor-pointer rounded-full border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#222222] font-semibold transition-all shadow-2xs hover:shadow-xs hover:border-[#dddddd]"
+                        className="text-[13px] py-2.5 px-5 self-start sm:self-auto inline-flex items-center gap-1.5 shrink-0 cursor-pointer rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] font-semibold transition-colors"
                       >
                         <span>View Full Collection ({vehicles.length})</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#6a6a6a]" />
@@ -462,7 +468,7 @@ export function App() {
                     <div className="text-center pt-2">
                       <button
                         onClick={() => handleNavigate('inventory')}
-                        className="py-3 px-8 text-xs sm:text-sm rounded-full font-bold bg-[#222222] hover:bg-black text-white shadow-xs transition-all hover:scale-102 active:scale-98 inline-flex items-center gap-2 cursor-pointer"
+                        className="py-3 px-8 text-[13px] sm:text-sm rounded-full font-semibold bg-[#222222] hover:bg-black text-white transition-colors inline-flex items-center gap-2 cursor-pointer"
                       >
                         <span>Explore All {vehicles.length} Vehicles in Stock</span>
                         <ArrowRight className="w-4 h-4" />
@@ -471,17 +477,24 @@ export function App() {
                   </div>
                 </section>
 
+                {/* Company credibility — Est. 2008 · 18+ years · vision */}
+                <HomeCredibility
+                  onOpenAbout={() => handleNavigate('about')}
+                  onOpenDirector={() => handleNavigate('director')}
+                />
+
                 {/* Custom Japanese Auction Import Workflow */}
-                <section id="custom-tokyo-import" className="w-full bg-[#fbfbfb] py-16 sm:py-24 px-4 sm:px-8 border-y border-[#ebebeb] relative">
+                <section id="custom-tokyo-import" className="w-full bg-[#f7f7f7] py-16 sm:py-24 px-4 sm:px-8 border-y border-[#ebebeb] relative">
                   <div className="max-w-[1520px] mx-auto space-y-12 sm:space-y-16 relative z-10">
                     <div className="max-w-2xl text-left">
-                      <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#DC2626] block mb-2 font-bold">
-                        DIRECT JAPANESE AUCTION SOURCING
-                      </span>
-                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#222222] tracking-[-0.035em]">
+                      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a] mb-3">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                        <span>Direct Japanese auction sourcing</span>
+                      </p>
+                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#222222] tracking-[-0.04em] leading-[1.05]">
                         Can’t Find Your Exact Model? Import on Order.
                       </h2>
-                      <p className="text-sm sm:text-base text-[#6a6a6a] mt-3 leading-relaxed">
+                      <p className="text-[14.5px] sm:text-[15px] text-[#6a6a6a] mt-4 leading-[1.75]">
                         Access over 150,000+ weekly live vehicles across USS Tokyo, USS Yokohama, CAA, and TAA lanes. We bid, inspect, ship to Mombasa, and clear KRA duty for you.
                       </p>
                     </div>
@@ -515,20 +528,20 @@ export function App() {
                       ].map((card, i) => (
                         <div
                           key={i}
-                          className="bg-white rounded-[16px] border border-[#ebebeb] p-6 text-left shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+                          className="bg-white rounded-[16px] p-6 text-left transition-colors hover:bg-[#fcfcfc] flex flex-col justify-between"
                         >
                           <div>
                             <div className="flex items-center justify-between mb-4">
-                              <span className="font-mono text-2xl font-bold text-[#222222]/30">{card.step}</span>
-                              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#f7f7f7] text-[#6a6a6a] border border-[#ebebeb]">
+                              <span className="text-2xl font-semibold tabular-nums text-[#d4d4d4]">{card.step}</span>
+                              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#f7f7f7] text-[#6a6a6a]">
                                 {card.tag}
                               </span>
                             </div>
-                            <h3 className="text-lg font-bold text-[#222222] mb-2">{card.title}</h3>
-                            <p className="text-xs sm:text-[13px] text-[#6a6a6a] leading-relaxed">{card.desc}</p>
+                            <h3 className="text-[17px] font-semibold text-[#222222] mb-2 tracking-[-0.01em]">{card.title}</h3>
+                            <p className="text-[13px] sm:text-[13.5px] text-[#6a6a6a] leading-relaxed">{card.desc}</p>
                           </div>
-                          <div className="pt-4 mt-4 border-t border-[#f0f0f0] flex items-center justify-between text-xs">
-                            <span className="text-[#6a6a6a] font-mono text-[11px]">Direct from Japan</span>
+                          <div className="pt-4 mt-4 border-t border-[#ebebeb] flex items-center justify-between text-xs">
+                            <span className="text-[#8a8a8a] text-[11px]">Direct from Japan</span>
                             <CheckCircle2 className="w-4 h-4 text-[#222222]" />
                           </div>
                         </div>
@@ -536,12 +549,12 @@ export function App() {
                     </div>
 
                     {/* Custom Sourcing Callout Banner */}
-                    <div className="bg-white rounded-[16px] border border-[#ebebeb] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)]">
+                    <div className="bg-white rounded-[16px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                       <div className="space-y-1.5 text-left">
-                        <h4 className="text-lg sm:text-xl font-bold text-[#222222]">
-                          Want an Instant CIF Mombasa & Duty Quote?
+                        <h4 className="text-[17px] sm:text-[19px] font-semibold tracking-[-0.01em] text-[#222222]">
+                          Want an Instant CIF Mombasa &amp; Duty Quote?
                         </h4>
-                        <p className="text-xs sm:text-sm text-[#6a6a6a] max-w-xl">
+                        <p className="text-[13px] sm:text-[14px] text-[#6a6a6a] max-w-xl leading-relaxed">
                           Tell us the vehicle make, year, and target budget. Our import specialists calculate the current KRA CRSP duty schedule and deliver an all-inclusive quotation.
                         </p>
                       </div>
@@ -552,7 +565,7 @@ export function App() {
                             setWhispersVehicleId(undefined);
                             setWhispersDrawerOpen(true);
                           }}
-                          className="py-2.5 px-6 rounded-full font-bold bg-[#222222] hover:bg-black text-white text-xs sm:text-sm shadow-xs transition-all hover:scale-102 active:scale-98 cursor-pointer inline-flex items-center gap-2"
+                          className="py-2.5 px-6 rounded-full font-semibold bg-[#222222] hover:bg-black text-white text-[13px] transition-colors cursor-pointer inline-flex items-center gap-2"
                         >
                           <span>Request Tokyo Sourcing</span>
                           <ArrowRight className="w-4 h-4" />
@@ -562,7 +575,7 @@ export function App() {
                           href="https://wa.me/254790890856?text=Hello%20Alberka%20Motors,%20I%20would%20like%20to%20request%20a%20Tokyo%20auction%20import%20quote."
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-2.5 px-5 rounded-full font-semibold border border-[#ebebeb] bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] text-xs sm:text-sm transition-all cursor-pointer inline-flex items-center gap-2"
+                          className="py-2.5 px-5 rounded-full font-semibold bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] text-[13px] transition-colors cursor-pointer inline-flex items-center gap-2"
                         >
                           <span>Chat on WhatsApp</span>
                         </a>
@@ -575,13 +588,14 @@ export function App() {
                 <section className="w-full bg-transparent py-16 sm:py-24 px-4 sm:px-8 relative">
                   <div className="max-w-[1240px] mx-auto space-y-12 sm:space-y-16 relative z-10">
                     <div className="max-w-2xl text-left">
-                      <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6a6a6a] block mb-3 font-semibold">
-                        THE ALBERKA COVENANT
-                      </span>
-                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#222222] tracking-[-0.035em] leading-[1.05]">
+                      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a] mb-3">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                        <span>The Alberka covenant</span>
+                      </p>
+                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#222222] tracking-[-0.04em] leading-[1.05]">
                         Three Principles of Provenance.
                       </h2>
-                      <p className="text-base sm:text-lg text-[#6a6a6a] mt-4 leading-relaxed font-normal">
+                      <p className="text-[14.5px] sm:text-[15px] text-[#6a6a6a] mt-4 leading-[1.75] font-normal">
                         Every vehicle we import into Kenya undergoes a disciplined, verified journey before keys are handed over.
                       </p>
                     </div>
@@ -591,13 +605,13 @@ export function App() {
                       {/* Pillar 01 */}
                       <ScrollRevealBox delay={0}>
                         <div className="space-y-4 lg:pr-12 text-left">
-                          <span className="font-mono text-xs text-[#6a6a6a] uppercase tracking-widest block font-semibold">
-                            01 · DIRECT SOURCING
+                          <span className="text-[11px] font-semibold text-[#8a8a8a] uppercase tracking-[0.18em] block">
+                            01 · Direct sourcing
                           </span>
-                          <h3 className="text-2xl sm:text-3xl font-bold text-[#222222] tracking-tight">
+                          <h3 className="text-[22px] sm:text-[26px] font-semibold text-[#222222] tracking-[-0.025em]">
                             Tokyo Auction Selection
                           </h3>
-                          <p className="text-sm sm:text-[15px] text-[#6a6a6a] leading-relaxed font-normal">
+                          <p className="text-[13.5px] sm:text-[14px] text-[#6a6a6a] leading-[1.75] font-normal">
                             Handpicked directly at USS Tokyo and CAA lanes. Zero intermediaries, verified Japanese auction sheets, and guaranteed JEVIC mileage certificates.
                           </p>
                           <div className="pt-2">
@@ -615,13 +629,13 @@ export function App() {
                       {/* Pillar 02 */}
                       <ScrollRevealBox delay={75}>
                         <div className="space-y-4 lg:px-12 text-left pt-8 lg:pt-0 border-t lg:border-t-0 border-[#ebebeb]">
-                          <span className="font-mono text-xs text-[#6a6a6a] uppercase tracking-widest block font-semibold">
-                            02 · PREPARATION
+                          <span className="text-[11px] font-semibold text-[#8a8a8a] uppercase tracking-[0.18em] block">
+                            02 · Preparation
                           </span>
-                          <h3 className="text-2xl sm:text-3xl font-bold text-[#222222] tracking-tight">
+                          <h3 className="text-[22px] sm:text-[26px] font-semibold text-[#222222] tracking-[-0.025em]">
                             100-Point Technical Overhaul
                           </h3>
-                          <p className="text-sm sm:text-[15px] text-[#6a6a6a] leading-relaxed font-normal">
+                          <p className="text-[13.5px] sm:text-[14px] text-[#6a6a6a] leading-[1.75] font-normal">
                             100-point pre-delivery inspection at Tangana Road. Castrol Edge synthetic lubricants, OEM filtration, full computerized diagnostics, and suspension recalibration.
                           </p>
                           <div className="pt-2">
@@ -639,13 +653,13 @@ export function App() {
                       {/* Pillar 03 */}
                       <ScrollRevealBox delay={150}>
                         <div className="space-y-4 lg:pl-12 text-left pt-8 lg:pt-0 border-t lg:border-t-0 border-[#ebebeb]">
-                          <span className="font-mono text-xs text-[#6a6a6a] uppercase tracking-widest block font-semibold">
-                            03 · VERIFICATION
+                          <span className="text-[11px] font-semibold text-[#8a8a8a] uppercase tracking-[0.18em] block">
+                            03 · Verification
                           </span>
-                          <h3 className="text-2xl sm:text-3xl font-bold text-[#222222] tracking-tight">
+                          <h3 className="text-[22px] sm:text-[26px] font-semibold text-[#222222] tracking-[-0.025em]">
                             Japanese Export Dossier
                           </h3>
-                          <p className="text-sm sm:text-[15px] text-[#6a6a6a] leading-relaxed font-normal">
+                          <p className="text-[13.5px] sm:text-[14px] text-[#6a6a6a] leading-[1.75] font-normal">
                             Original Japanese export certificate, verified QISJ/JEVIC odometer certification, and translated auction inspection sheet delivered with your logbook.
                           </p>
                           <div className="pt-2">
@@ -663,55 +677,62 @@ export function App() {
                   </div>
                 </section>
 
+                {/* Four desks — team preview */}
+                <HomeTeamPreview
+                  members={teamMembers}
+                  onOpenTeam={() => handleNavigate('team')}
+                />
+
                 {/* Bank Financing Solutions */}
                 <section className="w-full bg-white py-16 sm:py-24 px-4 sm:px-8 border-y border-[#ebebeb] relative">
                   <div className="max-w-[1520px] mx-auto space-y-12 relative z-10">
                     <div className="max-w-2xl text-left">
-                      <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#DC2626] block mb-2 font-bold">
-                        SEAMLESS ACQUISITION
-                      </span>
-                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#222222] tracking-[-0.035em]">
+                      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a] mb-3">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                        <span>Seamless acquisition</span>
+                      </p>
+                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#222222] tracking-[-0.04em] leading-[1.05]">
                         Flexible Ownership Pathways
                       </h2>
-                      <p className="text-sm sm:text-base text-[#6a6a6a] mt-3 leading-relaxed">
+                      <p className="text-[14.5px] sm:text-[15px] text-[#6a6a6a] mt-4 leading-[1.75]">
                         Spread payments with Kenya’s leading asset financing banks, with rapid approvals and flexible repayment tenures.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 sm:gap-8 max-w-3xl">
                       {/* Bank Asset Financing Module */}
-                      <div className="bg-[#fbfbfb] rounded-[16px] border border-[#ebebeb] p-6 sm:p-8 flex flex-col justify-between text-left shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)]">
+                      <div className="bg-[#f7f7f7] rounded-[16px] p-6 sm:p-8 flex flex-col justify-between text-left">
                         <div className="space-y-4">
-                          <div className="w-10 h-10 rounded-full bg-white border border-[#ebebeb] flex items-center justify-center text-[#222222] shadow-2xs">
+                          <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#222222]">
                             <Building2 className="w-5 h-5" />
                           </div>
                           <div>
-                            <span className="font-mono text-[10.5px] uppercase text-[#6a6a6a] tracking-wider block mb-1 font-semibold">
-                              APPROVED TIER-1 BANK FINANCING
+                            <span className="text-[10.5px] uppercase text-[#8a8a8a] tracking-[0.16em] block mb-1 font-semibold">
+                              Approved tier-1 bank financing
                             </span>
-                            <h3 className="text-xl sm:text-2xl font-bold text-[#222222]">
+                            <h3 className="text-[20px] sm:text-[23px] font-semibold tracking-[-0.02em] text-[#222222]">
                               Up to 80% Asset Financing
                             </h3>
                           </div>
-                          <p className="text-xs sm:text-sm text-[#6a6a6a] leading-relaxed">
+                          <p className="text-[13px] sm:text-[13.5px] text-[#6a6a6a] leading-relaxed">
                             Partnered with Kenya’s leading commercial banks for rapid loan processing, competitive interest rates, and flexible repayment tenures of up to 48 months.
                           </p>
 
                           <div className="pt-1">
-                            <span className="text-[11px] font-mono text-[#6a6a6a] uppercase block mb-2 font-medium">
-                              Approved Banking Partners:
+                            <span className="text-[11px] text-[#8a8a8a] uppercase tracking-[0.14em] block mb-2 font-medium">
+                              Approved banking partners
                             </span>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                               {['NCBA Bank', 'KCB Bank', 'Co-op Bank', 'Stanbic Bank'].map((bank, i) => (
-                                <div key={i} className="bg-white border border-[#ebebeb] rounded-lg p-2.5 text-center shadow-2xs">
-                                  <span className="text-xs font-bold text-[#222222] block">{bank}</span>
-                                  <span className="text-[10px] text-[#6a6a6a]">Pre-approved</span>
+                                <div key={i} className="bg-white rounded-lg p-2.5 text-center">
+                                  <span className="text-xs font-semibold text-[#222222] block">{bank}</span>
+                                  <span className="text-[10px] text-[#8a8a8a]">Pre-approved</span>
                                 </div>
                               ))}
                             </div>
                           </div>
 
-                          <p className="text-xs text-[#6a6a6a] leading-relaxed">
+                          <p className="text-[12.5px] text-[#6a6a6a] leading-relaxed">
                             Salaried and business accounts eligible. Proforma invoice issued within 1 hour for immediate bank submission.
                           </p>
                         </div>
@@ -722,7 +743,7 @@ export function App() {
                               setWhispersVehicleId(undefined);
                               setWhispersDrawerOpen(true);
                             }}
-                            className="py-2.5 px-6 rounded-full font-bold bg-[#222222] hover:bg-black text-white text-xs sm:text-sm shadow-xs transition-all hover:scale-102 active:scale-98 cursor-pointer inline-flex items-center gap-2"
+                            className="py-2.5 px-6 rounded-full font-semibold bg-[#222222] hover:bg-black text-white text-[13px] transition-colors cursor-pointer inline-flex items-center gap-2"
                           >
                             <span>Request Bank Proforma Invoice</span>
                             <ArrowRight className="w-4 h-4" />
@@ -733,10 +754,25 @@ export function App() {
                   </div>
                 </section>
 
+                {/* The Alberka Journal — latest entries */}
+                <HomeJournalPreview
+                  blogs={blogs}
+                  onSelectPost={handleSelectBlogPost}
+                  onOpenJournal={() => handleNavigate('blog')}
+                />
+
                 {/* Verified Customer Testimonials Section */}
                 <div id="customer-reviews" className="scroll-mt-24">
                   <TestimonialSectionDemo />
                 </div>
+
+                {/* Buyer FAQ — mirrors the Help Center */}
+                <HomeFaq
+                  onOpenHelpCenter={() => {
+                    setHelpCenterInitialTab('faq');
+                    setHelpCenterOpen(true);
+                  }}
+                />
 
                 {/* Official Mombasa Showroom & Interactive Google Map Hub */}
                 <ShowroomMapHub
@@ -777,6 +813,7 @@ export function App() {
               <AboutSection
                 onExploreFleet={() => handleNavigate('inventory')}
                 onOpenDirector={() => handleNavigate('director')}
+                onOpenTeam={() => handleNavigate('team')}
                 onExploreLocations={() => {
                   const el = document.getElementById('about-showroom-location');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -786,6 +823,16 @@ export function App() {
                 vehicles={vehicles}
                 teamMembers={teamMembers}
                 locationPhotos={locationPhotos}
+              />
+            )}
+
+            {currentView === 'team' && (
+              <TeamPage
+                settings={settings}
+                members={teamMembers}
+                onOpenDirector={() => handleNavigate('director')}
+                onOpenCompanyProfile={() => handleNavigate('about')}
+                onExploreFleet={() => handleNavigate('inventory')}
               />
             )}
 

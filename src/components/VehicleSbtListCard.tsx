@@ -6,15 +6,10 @@ import {
   Sliders,
   Compass,
   Fuel,
-  Palette,
-  MapPin,
   Heart,
   ArrowRight,
-  ShieldCheck,
-  FileText,
-  Camera,
   CheckCircle2,
-  Sparkles,
+  Camera,
   MessageCircle
 } from 'lucide-react';
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
@@ -112,61 +107,70 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
     return eng.split(' ')[0] || eng;
   };
 
+  const specs = [
+    { icon: Gauge, label: 'Mileage', value: `${vehicle.mileageKm.toLocaleString()} KM` },
+    { icon: Calendar, label: 'Year', value: `${vehicle.year} / ${vehicle.registrationMonth || '08'}` },
+    { icon: Cpu, label: 'Engine', value: formatEngineSummary(vehicle.engine), title: vehicle.engine },
+    { icon: Sliders, label: 'Gearbox', value: vehicle.transmission || 'Automatic' },
+    { icon: Compass, label: 'Drive', value: vehicle.drivetrain || '2WD' },
+    { icon: Fuel, label: 'Fuel', value: vehicle.fuelType || 'Petrol' },
+  ];
+
   return (
-    <div
+    <article
       onClick={() => onSelect(vehicle)}
-      className="bg-white border border-[#ebebeb] hover:border-[#dddddd] rounded-[16px] p-3.5 sm:p-4 transition-all duration-300 flex flex-col lg:flex-row gap-4 lg:gap-5 text-left relative group cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5"
+      className="group relative flex cursor-pointer flex-col gap-4 rounded-[14px] bg-white p-3 text-left transition-colors duration-300 hover:bg-[#fcfcfc] lg:flex-row lg:gap-5 sm:p-4"
     >
       {/* 1. LEFT COLUMN: Media Viewer & Gallery Preview */}
-      <div className="w-full sm:w-80 lg:w-72 xl:w-80 shrink-0 space-y-2">
-        <div className="relative aspect-[4/3] rounded-[12px] overflow-hidden bg-[#0a0a0c] border border-[#ebebeb]/60 group/img">
+      <div className="w-full shrink-0 space-y-2 sm:w-80 lg:w-72 xl:w-80">
+        <div className="group/img relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#f0f0f0]">
           <img
             src={activeImageUrl}
             alt={vehicle.name}
             loading="lazy"
-            className="w-full h-full object-cover object-center group-hover/img:scale-103 transition-transform duration-500 ease-out"
+            className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
           />
 
-          {/* Gradient Film */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 pointer-events-none" />
+          {/* Soft film for legibility of overlay pills */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/5" />
 
-          {/* Top-Left: Guest Favorite / Auction Grade Pill */}
-          <div className="absolute top-2.5 left-2.5 z-10">
-            <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-[#222222] border border-black/5 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
+          {/* Top-Left: Auction Grade Pill */}
+          <div className="absolute left-2.5 top-2.5 z-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#222222] shadow-[0_1px_3px_rgba(0,0,0,0.14)] backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
               <span>Grade {vehicle.auctionGrade || '4.5'}</span>
             </span>
           </div>
 
-          {/* Top-Right: Airbnb Wishlist Heart Button */}
+          {/* Top-Right: Wishlist Heart Button */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               onToggleFavorite(vehicle.id);
             }}
-            className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-xs ${
+            className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.14)] backdrop-blur-xs transition-all hover:scale-110 active:scale-95 ${
               isFavorite
-                ? 'bg-white text-[#DC2626] shadow-xs'
-                : 'bg-white/85 hover:bg-white text-[#222222] hover:text-[#DC2626] shadow-xs border border-white/60'
+                ? 'bg-white text-[#DC2626]'
+                : 'bg-white/85 text-[#222222] hover:bg-white hover:text-[#DC2626]'
             }`}
             title={isFavorite ? 'Remove from saved' : 'Save vehicle'}
             aria-label={isFavorite ? 'Remove from saved' : 'Save vehicle'}
           >
-            <Heart className={`w-4 h-4 ${isFavorite ? 'fill-[#DC2626] text-[#DC2626]' : 'stroke-[2.2]'}`} />
+            <Heart className={`h-4 w-4 ${isFavorite ? 'fill-[#DC2626] text-[#DC2626]' : 'stroke-[2.2]'}`} />
           </button>
 
           {/* Bottom-Left: Photo Count Pill */}
           <div className="absolute bottom-2.5 left-2.5 z-10">
-            <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-[#222222] border border-black/5 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full shadow-2xs">
-              <Camera className="w-3 h-3 text-[#222222]" />
-              <span>{vehicle.gallery?.length || 15} Photos</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[10.5px] font-medium text-[#222222] shadow-[0_1px_3px_rgba(0,0,0,0.14)] backdrop-blur-md">
+              <Camera className="h-3 w-3" />
+              <span>{vehicle.gallery?.length || 15} photos</span>
             </span>
           </div>
 
           {/* Bottom-Right: Stock Location */}
           <div className="absolute bottom-2.5 right-2.5 z-10">
-            <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-md text-[#222222] border border-black/5 text-[10px] font-medium px-2 py-0.5 rounded-full shadow-2xs">
-              Mombasa Stock
+            <span className="inline-flex items-center rounded-full bg-white/95 px-2 py-0.5 text-[10.5px] font-medium text-[#222222] shadow-[0_1px_3px_rgba(0,0,0,0.14)] backdrop-blur-md">
+              Mombasa stock
             </span>
           </div>
         </div>
@@ -179,14 +183,14 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
                 key={tIdx}
                 onMouseEnter={() => setActiveThumbIndex(tIdx)}
                 onClick={() => setActiveThumbIndex(tIdx)}
-                className={`aspect-[4/3] rounded-[8px] overflow-hidden border transition-all cursor-pointer bg-[#f7f7f7] ${
+                className={`aspect-[4/3] cursor-pointer overflow-hidden rounded-[8px] bg-[#f7f7f7] transition-all ${
                   activeThumbIndex === tIdx
-                    ? 'border-[#222222] ring-1 ring-[#222222]/30 shadow-2xs scale-102'
-                    : 'border-[#ebebeb] opacity-75 hover:opacity-100 hover:border-[#dddddd]'
+                    ? 'opacity-100 ring-2 ring-[#222222] ring-offset-1 ring-offset-white'
+                    : 'opacity-55 hover:opacity-100'
                 }`}
                 title={`Preview photo ${tIdx + 1}`}
               >
-                <img src={url} alt={`Preview ${tIdx + 1}`} className="w-full h-full object-cover" />
+                <img src={url} alt={`Preview ${tIdx + 1}`} className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
@@ -194,142 +198,82 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
       </div>
 
       {/* 2. MIDDLE COLUMN: Vehicle Identity & Detailed Specifications Table */}
-      <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5 space-y-3">
-        
+      <div className="flex min-w-0 flex-1 flex-col justify-between space-y-3 py-0.5">
         {/* Identity & Reference Header */}
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[11px] font-medium text-[#222222] bg-[#f7f7f7] border border-[#ebebeb] px-2.5 py-0.5 rounded-full">
-              STOCK: {vehicle.stockNo}
-            </span>
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#6a6a6a]">
+            <span className="font-semibold text-[#222222]">Stock {vehicle.stockNo}</span>
             {vehicle.sbtStockId && (
-              <span className="font-mono text-[11px] font-normal text-[#6a6a6a] bg-[#f7f7f7] border border-[#ebebeb] px-2.5 py-0.5 rounded-full">
-                Stock ID: {vehicle.sbtStockId || vehicle.stockNo}
-              </span>
+              <>
+                <span className="text-[#dddddd]">·</span>
+                <span>ID {vehicle.sbtStockId}</span>
+              </>
             )}
-            {/* Model code hidden - not applicable to most listings */}
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#222222] bg-[#f7f7f7] border border-[#ebebeb] px-2.5 py-0.5 rounded-full">
-              <CheckCircle2 className="w-3 h-3 text-[#222222]" />
-              <span>JEVIC Verified</span>
+            <span className="text-[#dddddd]">·</span>
+            <span className="inline-flex items-center gap-1 text-[#222222]">
+              <CheckCircle2 className="h-3 w-3" />
+              JEVIC verified
             </span>
           </div>
 
           {/* Vehicle Title & Maker Logo */}
-          <div className="flex items-center gap-2.5 pt-0.5">
+          <div className="flex items-center gap-2.5">
             {makeLogo && (
-              <div className="w-8 h-8 rounded-[8px] bg-[#f7f7f7] border border-[#ebebeb] p-1 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:border-[#dddddd] transition-all">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center">
                 <img
                   src={makeLogo}
                   alt={makeKey}
-                  className="w-6 h-6 object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 shrink-0"
+                  className="h-6 w-6 shrink-0 object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                   onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
                 />
               </div>
             )}
-            <h2 className="text-lg sm:text-[20px] font-medium text-[#222222] group-hover:text-black transition-colors tracking-tight leading-snug">
+            <h2 className="text-[20px] font-medium leading-snug tracking-[-0.02em] text-[#222222] sm:text-[22px]">
               {vehicleDisplayName(vehicle.year, vehicle.name)}
             </h2>
           </div>
 
-          <p className="text-xs sm:text-[13px] text-[#6a6a6a] font-normal line-clamp-1">
+          <p className="line-clamp-1 text-[13px] font-normal text-[#6a6a6a]">
             {vehicle.tagline || vehicle.moniker}
           </p>
         </div>
 
-        {/* 6-Specification Matrix (Quiet, Architectural) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-3 bg-white border border-[#ebebeb] rounded-[10px] p-3 sm:p-3.5 text-xs">
-          {/* Mileage */}
-          <div className="flex items-center gap-2 min-w-0">
-            <Gauge className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-            <div className="min-w-0">
-              <span className="text-[10px] font-mono text-[#6a6a6a] uppercase block font-normal leading-tight mb-0.5">
-                Mileage
-              </span>
-              <span className="font-medium text-[#222222] font-mono text-[13px] block leading-tight">
-                {vehicle.mileageKm.toLocaleString()} KM
-              </span>
-            </div>
-          </div>
-
-          {/* Year / Reg */}
-          <div className="flex items-center gap-2 min-w-0">
-            <Calendar className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-            <div className="min-w-0">
-              <span className="text-[10px] font-mono text-[#6a6a6a] uppercase block font-normal leading-tight mb-0.5">
-                Year / Reg
-              </span>
-              <span className="font-medium text-[#222222] font-mono text-[13px] block leading-tight">
-                {vehicle.year} / {vehicle.registrationMonth || '08'}
-              </span>
-            </div>
-          </div>
-
-          {/* Engine Capacity */}
-          <div className="flex items-center gap-2 min-w-0">
-            <Cpu className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-            <div className="min-w-0">
-              <span className="text-[10px] font-mono text-[#6a6a6a] uppercase block font-normal leading-tight mb-0.5">
-                Engine
-              </span>
-              <span className="font-medium text-[#222222] font-mono text-[13px] block leading-tight truncate" title={vehicle.engine}>
-                {formatEngineSummary(vehicle.engine)}
-              </span>
-            </div>
-          </div>
-
-          {/* Transmission */}
-          <div className="flex items-center gap-2 min-w-0">
-            <Sliders className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-            <div className="min-w-0">
-              <span className="text-[10px] font-mono text-[#6a6a6a] uppercase block font-normal leading-tight mb-0.5">
-                Gearbox
-              </span>
-              <span className="font-medium text-[#222222] font-mono text-[13px] block leading-tight">
-                {vehicle.transmission || 'Automatic'}
-              </span>
-            </div>
-          </div>
-
-          {/* Drivetrain */}
-          <div className="flex items-center gap-2 min-w-0">
-            <Compass className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-            <div className="min-w-0">
-              <span className="text-[10px] font-mono text-[#6a6a6a] uppercase block font-normal leading-tight mb-0.5">
-                Drive
-              </span>
-              <span className="font-medium text-[#222222] font-mono text-[13px] block leading-tight">
-                {vehicle.drivetrain || '2WD'}
-              </span>
-            </div>
-          </div>
-
-          {/* Fuel Type */}
-          <div className="flex items-center gap-2 min-w-0">
-            <Fuel className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-            <div className="min-w-0">
-              <span className="text-[10px] font-mono text-[#6a6a6a] uppercase block font-normal leading-tight mb-0.5">
-                Fuel
-              </span>
-              <span className="font-medium text-[#222222] font-mono text-[13px] block leading-tight">
-                {vehicle.fuelType || 'Petrol'}
-              </span>
-            </div>
-          </div>
+        {/* Specification Matrix — hairline rules, no boxed chrome */}
+        <div className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-[#ebebeb] pt-3 sm:grid-cols-3 lg:grid-cols-2">
+          {specs.map((spec) => {
+            const Icon = spec.icon;
+            return (
+              <div key={spec.label} className="flex min-w-0 items-center gap-2">
+                <Icon className="h-3.5 w-3.5 shrink-0 text-[#9a9a9a]" />
+                <div className="min-w-0">
+                  <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-[0.08em] text-[#6a6a6a]">
+                    {spec.label}
+                  </span>
+                  <span
+                    className="block truncate text-[13px] font-medium leading-tight text-[#222222]"
+                    title={spec.title || spec.value}
+                  >
+                    {spec.value}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Feature Highlights Badges */}
         {activeOptions.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {activeOptions.slice(0, 6).map((opt, oIdx) => (
               <span
                 key={oIdx}
-                className="bg-white text-[#6a6a6a] hover:text-[#222222] font-normal text-[11px] px-2.5 py-0.5 rounded-full border border-[#ebebeb]"
+                className="rounded-full bg-[#f7f7f7] px-2.5 py-1 text-[11px] font-normal text-[#4a4a4a]"
               >
                 {opt}
               </span>
             ))}
             {activeOptions.length > 6 && (
-              <span className="text-[10px] font-mono text-[#6a6a6a]">
+              <span className="text-[11px] text-[#6a6a6a]">
                 +{activeOptions.length - 6} more
               </span>
             )}
@@ -338,108 +282,101 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
       </div>
 
       {/* 3. RIGHT COLUMN: Pricing & Direct Actions */}
-      <div className="w-full lg:w-64 xl:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-[#ebebeb] pt-3 lg:pt-0 lg:pl-5 flex flex-col justify-between space-y-3.5">
-        
+      <div className="flex w-full shrink-0 flex-col justify-between space-y-3.5 border-t border-[#ebebeb] pt-3 lg:w-64 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 xl:w-72">
         {/* Delivered Cash Price Block */}
         <div className="space-y-1">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="font-mono text-[10px] text-[#6a6a6a] uppercase tracking-wider font-medium block whitespace-nowrap">
-              DELIVERED CASH PRICE
+            <span className="block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6a6a6a]">
+              Delivered cash price
             </span>
             {pricing.hasDiscount && (
-              <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold bg-[#f7f7f7] text-[#222222] border border-[#ebebeb] font-mono shadow-2xs whitespace-nowrap shrink-0">
+              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#f7f7f7] px-2 py-0.5 text-[10px] font-semibold text-[#222222]">
                 Save KES {pricing.savingsKes.toLocaleString()}
               </span>
             )}
           </div>
 
           <div className="flex items-baseline gap-2">
-            <div className="text-2xl sm:text-[26px] font-bold text-[#DC2626] font-mono tracking-tight leading-none">
+            <div className="text-[24px] font-bold leading-none tracking-[-0.02em] text-[#222222] sm:text-[27px]">
               KES {vehicle.priceKes.toLocaleString()}
             </div>
           </div>
 
           {pricing.hasDiscount && (
-            <div className="text-xs font-mono text-[#6a6a6a] line-through">
+            <div className="text-[11.5px] text-[#6a6a6a] line-through">
               Was KES {pricing.originalPrice.toLocaleString()}
             </div>
           )}
 
-          <p className="text-[11px] text-[#6a6a6a] font-normal leading-tight pt-0.5">
+          <p className="pt-0.5 text-[11.5px] font-normal leading-snug text-[#6a6a6a]">
             Includes KRA customs duty, port clearance & Mombasa yard handover.
           </p>
         </div>
 
-        {/* Action Buttons (Pill-shaped, Airbnb Hierarchy) */}
+        {/* Action Buttons (Pill-shaped, Airbnb hierarchy) */}
         <div className="space-y-2 pt-1" onClick={(e) => e.stopPropagation()}>
-          {/* Primary View Car Dossier */}
           <button
             onClick={() => onSelect(vehicle)}
-            className="w-full bg-[#222222] hover:bg-black text-white font-medium py-2.5 px-4 rounded-full text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs hover:shadow active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#222222] px-4 py-2.5 text-[12.5px] font-medium text-white transition-colors hover:bg-black active:scale-[0.98] cursor-pointer"
           >
-            <span>Explore Vehicle Dossier</span>
-            <ArrowRight className="w-3.5 h-3.5 text-white/90" />
+            <span>Explore vehicle dossier</span>
+            <ArrowRight className="h-3.5 w-3.5 text-white/90" />
           </button>
 
-          {/* WhatsApp Direct Inquiry */}
           <button
             onClick={handleWhatsAppInquiry}
-            className="w-full bg-white hover:bg-[#f7f7f7] text-[#222222] border border-[#ebebeb] hover:border-[#dddddd] font-medium py-2 px-4 rounded-full text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-[#dddddd] bg-white px-4 py-2 text-[12.5px] font-medium text-[#222222] transition-colors hover:border-[#222222] hover:bg-[#f7f7f7] active:scale-[0.98] cursor-pointer"
           >
-            <MessageCircle className="w-3.5 h-3.5 text-[#222222] fill-[#222222]" />
-            <span>Chat WhatsApp</span>
+            <MessageCircle className="h-3.5 w-3.5 fill-[#222222]" />
+            <span>Chat on WhatsApp</span>
           </button>
         </div>
-
       </div>
-    </div>
+    </article>
   );
 };
 
 export const VehicleSbtListCardSkeleton: React.FC = () => {
   return (
-    <div className="bg-white border border-[#ebebeb] rounded-[16px] p-3.5 sm:p-4 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] flex flex-col lg:flex-row gap-4 lg:gap-5 animate-pulse text-left">
+    <div className="flex animate-pulse flex-col gap-4 rounded-[14px] bg-white p-3 text-left lg:flex-row lg:gap-5 sm:p-4">
       {/* Left Media skeleton */}
-      <div className="w-full lg:w-72 xl:w-80 shrink-0 space-y-2">
-        <div className="aspect-[4/3] rounded-[12px] bg-[#f7f7f7] border border-[#ebebeb]" />
+      <div className="w-full shrink-0 space-y-2 sm:w-80 lg:w-72 xl:w-80">
+        <div className="aspect-[4/3] rounded-[12px] bg-[#f0f0f0]" />
         <div className="grid grid-cols-4 gap-1.5">
-          <div className="aspect-[4/3] rounded-[8px] bg-[#f7f7f7]" />
-          <div className="aspect-[4/3] rounded-[8px] bg-[#f7f7f7]" />
-          <div className="aspect-[4/3] rounded-[8px] bg-[#f7f7f7]" />
-          <div className="aspect-[4/3] rounded-[8px] bg-[#f7f7f7]" />
+          <div className="aspect-[4/3] rounded-[8px] bg-[#f0f0f0]" />
+          <div className="aspect-[4/3] rounded-[8px] bg-[#f0f0f0]" />
+          <div className="aspect-[4/3] rounded-[8px] bg-[#f0f0f0]" />
+          <div className="aspect-[4/3] rounded-[8px] bg-[#f0f0f0]" />
         </div>
       </div>
 
       {/* Middle Specs skeleton */}
       <div className="flex-1 space-y-3 py-1">
-        <div className="flex gap-2">
-          <div className="h-5 w-24 bg-[#f7f7f7] border border-[#ebebeb] rounded-full" />
-          <div className="h-5 w-28 bg-[#f7f7f7] border border-[#ebebeb] rounded-full" />
-        </div>
-        <div className="h-6 w-3/4 bg-[#f7f7f7] rounded" />
-        <div className="h-4 w-1/2 bg-[#f7f7f7] rounded" />
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-3 bg-white border border-[#ebebeb] rounded-[10px] p-3 sm:p-3.5">
+        <div className="h-4 w-40 rounded bg-[#f0f0f0]" />
+        <div className="h-6 w-3/4 rounded bg-[#f0f0f0]" />
+        <div className="h-4 w-1/2 rounded bg-[#f0f0f0]" />
+        <div className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-[#ebebeb] pt-3 sm:grid-cols-3 lg:grid-cols-2">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-8 bg-[#ebebeb]/60 rounded" />
+            <div key={i} className="h-8 rounded bg-[#f7f7f7]" />
           ))}
         </div>
         <div className="flex gap-1.5">
-          <div className="h-5 w-20 bg-[#f7f7f7] border border-[#ebebeb] rounded-full" />
-          <div className="h-5 w-20 bg-[#f7f7f7] border border-[#ebebeb] rounded-full" />
-          <div className="h-5 w-20 bg-[#f7f7f7] border border-[#ebebeb] rounded-full" />
+          <div className="h-6 w-20 rounded-full bg-[#f7f7f7]" />
+          <div className="h-6 w-20 rounded-full bg-[#f7f7f7]" />
+          <div className="h-6 w-20 rounded-full bg-[#f7f7f7]" />
         </div>
       </div>
 
       {/* Right Price skeleton */}
-      <div className="w-full lg:w-64 xl:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-[#ebebeb] pt-3 lg:pt-0 lg:pl-5 flex flex-col justify-between space-y-3.5">
+      <div className="flex w-full shrink-0 flex-col justify-between space-y-3.5 border-t border-[#ebebeb] pt-3 lg:w-64 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 xl:w-72">
         <div className="space-y-2">
-          <div className="h-3 w-32 bg-[#f7f7f7] rounded" />
-          <div className="h-8 w-44 bg-[#f7f7f7] rounded" />
-          <div className="h-3 w-full bg-[#f7f7f7] rounded" />
+          <div className="h-3 w-32 rounded bg-[#f0f0f0]" />
+          <div className="h-8 w-44 rounded bg-[#f0f0f0]" />
+          <div className="h-3 w-full rounded bg-[#f0f0f0]" />
         </div>
         <div className="space-y-2">
-          <div className="h-9 w-full bg-[#f7f7f7] rounded-full border border-[#ebebeb]" />
-          <div className="h-9 w-full bg-[#f7f7f7] rounded-full border border-[#ebebeb]" />
+          <div className="h-9 w-full rounded-full bg-[#f0f0f0]" />
+          <div className="h-9 w-full rounded-full bg-[#f0f0f0]" />
         </div>
       </div>
     </div>

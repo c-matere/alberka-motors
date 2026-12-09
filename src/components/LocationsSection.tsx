@@ -107,8 +107,8 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({
                     <Mail className="w-3.5 h-3.5 text-[#DC2626]" />
                     <span>EMAIL INQUIRIES</span>
                   </div>
-                  <a href="mailto:sales@alberkamotors.co.ke" className="font-mono text-sm font-bold text-[#222222] hover:text-[#DC2626] block truncate transition-colors">
-                    sales@alberkamotors.co.ke
+                  <a href="mailto:info@alberka.co.ke" className="font-mono text-sm font-bold text-[#222222] hover:text-[#DC2626] block truncate transition-colors">
+                    info@alberka.co.ke
                   </a>
                   <span className="text-[11px] text-[#6a6a6a] block">Japanese Auction CIF Inquiries</span>
                 </div>

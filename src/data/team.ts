@@ -15,7 +15,7 @@ export interface TeamDesk {
 }
 
 /**
- * The About page presents the four desks that handle a vehicle from Tokyo
+ * The Team page presents the four desks that handle a vehicle from Tokyo
  * auction to Kenyan handover. These are functions, not named individuals —
  * replace with verified names and portraits when they are supplied.
  */

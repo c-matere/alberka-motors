@@ -34,16 +34,17 @@ export const TestimonialSection = ({
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
-    <section className="w-full bg-[#f8f9fa] py-16 sm:py-24 border-t border-zinc-200 overflow-hidden relative">
+    <section className="w-full bg-[#f7f7f7] py-16 sm:py-24 border-t border-[#ebebeb] overflow-hidden relative">
       <div className="container mx-auto max-w-6xl px-4 text-center mb-10 sm:mb-14">
         {/* Section Header */}
-        <span className="font-mono text-xs uppercase tracking-widest text-red-600 font-bold block mb-2">
-          CLIENT EXPERIENCES · ALBERKA ENTERPRISES LIMITED
-        </span>
-        <h2 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl">
+        <p className="flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+          <span>Client experiences · Alberka Enterprises Limited</span>
+        </p>
+        <h2 className="mx-auto mt-4 max-w-[22ch] text-[30px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#222222] sm:text-[40px] md:text-[46px]">
           {title}
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-zinc-600">
+        <p className="mx-auto mt-4 max-w-2xl text-[14.5px] sm:text-[15px] leading-[1.75] text-[#6a6a6a]">
           {subtitle}
         </p>
       </div>
@@ -57,8 +58,8 @@ export const TestimonialSection = ({
         onTouchEnd={() => setIsPaused(false)}
       >
         {/* Left & Right Soft Ambient Vignette Masks */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#f8f9fa] to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#f8f9fa] to-transparent z-10" />
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#f7f7f7] to-transparent z-10" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#f7f7f7] to-transparent z-10" />
 
         <motion.div
           className="flex gap-6 w-max px-4"
@@ -77,7 +78,7 @@ export const TestimonialSection = ({
           {duplicatedTestimonials.map((testimonial, idx) => (
             <div
               key={`${testimonial.id}-${idx}`}
-              className="relative w-[310px] sm:w-[380px] shrink-0 overflow-hidden rounded-2xl bg-white border border-zinc-200/90 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group text-left select-none"
+              className="relative w-[310px] sm:w-[380px] shrink-0 overflow-hidden rounded-[14px] bg-white transition-all duration-300 group text-left select-none"
             >
               <div className="relative h-96 sm:h-[420px] w-full overflow-hidden bg-zinc-100">
                 <img
@@ -115,7 +116,7 @@ export const TestimonialSection = ({
 
       {/* Subtle Interaction Hint */}
       <div className="mt-6 text-center">
-        <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
+        <span className="text-[11px] text-[#9a9a9a]">
           Auto-scrolling single row · Hover or touch to pause
         </span>
       </div>

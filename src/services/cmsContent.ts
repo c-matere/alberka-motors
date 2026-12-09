@@ -91,12 +91,12 @@ export interface CmsBlogPost {
 
 const DEFAULT_SITE_SETTINGS: CmsSiteSettings = {
   businessName: 'Alberka Enterprises Limited',
-  tagline: 'Direct Japanese Imports · Mombasa Showroom & Yard',
+  tagline: 'Quality Vehicle Imports · Japan, UK, Germany & Thailand · Est. 2008',
   foundedYear: '2008',
   footerNotice: '© 2026 Alberka Enterprises Limited. Direct Japanese Import Specialists. Mombasa, Kenya.',
   phone: '+254 790 890856',
   whatsappNumber: '254790890856',
-  email: 'yard@alberka.co.ke',
+  email: 'info@alberka.co.ke',
   workingHours: 'Monday – Saturday: 8:00 AM – 6:00 PM | Sunday: By Appointment',
   mombasaYardAddress: 'Next to Ganjoni Primary School, Archbishop Makarios Rd, Mombasa, Kenya',
   nairobiShowroomAddress: 'Mombasa Showroom & Yard (Sole Office)',
@@ -128,7 +128,22 @@ export async function fetchCmsSiteSettings(): Promise<CmsSiteSettings | null> {
     const value = data[key];
     if (typeof value === 'string' && value.trim()) settings[key] = value;
   });
+  settings.email = normalizeContactEmail(settings.email);
   return settings;
+}
+
+/**
+ * Legacy records still carry pre-rebrand mailboxes. Normalize them to the
+ * single public contact address so stale CMS values never reach the UI.
+ */
+const CANONICAL_EMAIL = 'info@alberka.co.ke';
+
+function normalizeContactEmail(value: string): string {
+  const email = value.trim().toLowerCase();
+  if (!email) return CANONICAL_EMAIL;
+  if (email.endsWith('@alberkamotors.co.ke')) return CANONICAL_EMAIL;
+  if (email === 'yard@alberka.co.ke' || email === 'sales@alberka.co.ke') return CANONICAL_EMAIL;
+  return value.trim();
 }
 
 export async function fetchCmsBlogPosts(): Promise<CmsBlogPost[]> {

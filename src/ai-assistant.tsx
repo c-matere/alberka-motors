@@ -118,7 +118,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
         <div className="flex items-start gap-2 max-w-[90%]">
           <div className="bg-white border border-[#ebebeb] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs leading-relaxed">
             <p className="font-semibold text-[11px] text-[#DC2626] mb-1 flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> Alberka Motors
+              <Sparkles className="w-3 h-3" /> Alberka Enterprises
             </p>
             Karibu! Ask me about our Mombasa stock, Japanese auction sheets, financing,
             or viewing times. For a human reply, tap <strong>Talk to a human</strong> below.

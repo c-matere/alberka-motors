@@ -1,22 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { CmsPage } from '../services/cmsContent';
 import {
-  Ship,
   FileCheck2,
   ShieldCheck,
   CheckCircle2,
   ArrowRight,
   Clock,
-  Calculator,
-  FileText,
-  MapPin,
-  MessageCircle,
-  Search,
-  Award,
-  Globe,
-  SlidersHorizontal,
-  ChevronRight,
-  DollarSign
+  MessageCircle
 } from 'lucide-react';
 
 interface WorkshopSectionProps {
@@ -24,6 +14,19 @@ interface WorkshopSectionProps {
   onOpenWhispers?: () => void;
   onExploreFleet?: () => void;
 }
+
+const Eyebrow: React.FC<{ children: React.ReactNode; className?: string; accent?: boolean }> = ({
+  children,
+  className = '',
+  accent = false,
+}) => (
+  <p
+    className={`flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a] ${className}`}
+  >
+    {accent && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />}
+    <span>{children}</span>
+  </p>
+);
 
 export const WorkshopSection: React.FC<WorkshopSectionProps> = ({
   pageData,
@@ -196,91 +199,99 @@ export const WorkshopSection: React.FC<WorkshopSectionProps> = ({
     setInquirySubmitted(true);
   };
 
-  return (
-    <section className="w-full bg-[#f7f7f7] py-16 sm:py-24 px-4 sm:px-8 text-[#222222] relative">
-      <div className="max-w-[1280px] mx-auto space-y-16 sm:space-y-20 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-[840px] mx-auto space-y-3.5">
-          <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#DC2626] font-bold">
-              {pageData?.badge || 'DIRECT JAPANESE SOURCING · PORT OF MOMBASA'}
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-[#222222] tracking-[-0.035em] leading-[1.05]">
-            {pageData?.heroTitle || 'The Direct Japanese Import Process'}
-          </h1>
-          <p className="text-base sm:text-lg text-[#6a6a6a] leading-relaxed font-normal max-w-2xl mx-auto">
-            {pageData?.heroSubtitle || 'From Tokyo auction halls to Kilindini Harbour customs clearance and nationwide handover. Zero broker markups, genuine auction sheets, and complete transparency.'}
-          </p>
-        </div>
+  const inputClass =
+    'w-full rounded-[10px] bg-[#f7f7f7] px-4 py-2.5 text-[14px] text-[#222222] placeholder:text-[#a0a0a0] transition-colors focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#222222]';
+  const labelClass = 'mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#6a6a6a]';
 
-        {/* Cinematic Cinema Stage — Mobile Responsive Aspect Ratio */}
-        <div className="space-y-6">
-          <div className="w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] min-h-[320px] sm:min-h-[440px] md:min-h-[520px] max-h-[620px] overflow-hidden relative bg-zinc-950 border border-[#ebebeb] rounded-[14px] shadow-sm group">
+  return (
+    <section className="relative w-full bg-[#f7f7f7] px-4 py-16 text-[#222222] sm:px-8 sm:py-20">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] space-y-16 sm:space-y-20">
+
+        {/* 1 · Editorial header */}
+        <header className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <Eyebrow accent>
+              {pageData?.badge || 'DIRECT JAPANESE SOURCING · PORT OF MOMBASA'}
+            </Eyebrow>
+            <h1 className="mt-5 max-w-[18ch] text-[34px] font-semibold leading-[1.03] tracking-[-0.04em] text-[#222222] sm:mt-6 sm:text-[48px] lg:text-[58px]">
+              {pageData?.heroTitle || 'The Direct Japanese Import Process'}
+            </h1>
+          </div>
+
+          <div className="lg:col-span-5 lg:border-l lg:border-[#e4e4e4] lg:pl-10">
+            <p className="text-[14.5px] leading-[1.75] text-[#6a6a6a] sm:text-[15px]">
+              {pageData?.heroSubtitle ||
+                'From Tokyo auction halls to Kilindini Harbour customs clearance and nationwide handover. Zero broker markups, genuine auction sheets, and complete transparency.'}
+            </p>
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a8a8a]">
+              Tokyo → Mombasa → Nationwide
+            </p>
+          </div>
+        </header>
+
+        {/* 2 · Cinema band + key pillars */}
+        <div className="space-y-5 sm:space-y-6">
+          <div className="group relative aspect-[16/10] max-h-[620px] min-h-[320px] w-full overflow-hidden rounded-[20px] bg-[#141414] sm:aspect-[16/9] sm:min-h-[440px] sm:rounded-[24px] md:min-h-[520px] lg:aspect-[21/9]">
             <video
               autoPlay
               muted
               loop
               playsInline
               preload="metadata"
-              className="w-full h-full object-cover scale-100 group-hover:scale-102 transition-transform duration-700 ease-out"
+              className="h-full w-full scale-100 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             >
               <source src="/videos/flatbed-delivery.mp4" type="video/mp4" />
             </video>
 
-            {/* Subtle Gradient Scrim for Legible Typography on all Devices */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20 flex flex-col justify-end p-5 sm:p-8 md:p-12 pointer-events-none">
-              <div className="text-left max-w-2xl space-y-2 drop-shadow-md">
-                <span className="font-mono text-[9.5px] sm:text-xs text-red-600 uppercase tracking-widest font-bold block">
-                  NATIONWIDE FLATBED CARRIER TRANSIT · 100-POINT OVERHAUL
+            <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-black/10 p-5 sm:p-8 md:p-12">
+              <div className="max-w-2xl space-y-2 text-left">
+                <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65 sm:text-[11px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                  Nationwide flatbed transit · 100-point overhaul
                 </span>
-                <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-white tracking-tight leading-snug">
-                  Precision Overhaul & Nationwide Flatbed Delivery
+                <h2 className="text-[22px] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[30px] md:text-[38px]">
+                  Precision Overhaul &amp; Nationwide Flatbed Delivery
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed max-w-xl font-normal">
+                <p className="max-w-xl text-[12.5px] leading-relaxed text-white/70 sm:text-[14px]">
                   Every vehicle is inspected on Japanese soil, shipped in covered car carriers, cleared through KRA customs, fully overhauled at our Mombasa facility, and delivered safely to your doorstep.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Key Import Pillars Matrix (Airbnb Clean Minimalist Strip) */}
-          <div className="bg-white border border-[#ebebeb] rounded-[14px] p-6 sm:p-8 shadow-xs grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
-            <div>
-              <span className="font-mono text-[10px] text-[#6a6a6a] uppercase tracking-wider block mb-1">WEEKLY AUCTION FLEET</span>
-              <span className="text-base sm:text-xl font-bold text-[#222222] block">150,000+ Cars</span>
-              <span className="text-xs text-[#6a6a6a]">USS Tokyo, TAA, CAA, JU</span>
-            </div>
-            <div>
-              <span className="font-mono text-[10px] text-[#6a6a6a] uppercase tracking-wider block mb-1">OCEAN TRANSIT DURATION</span>
-              <span className="text-base sm:text-xl font-bold text-[#222222] block">28 – 35 Days</span>
-              <span className="text-xs text-[#6a6a6a]">Yokohama/Kobe to Mombasa</span>
-            </div>
-            <div>
-              <span className="font-mono text-[10px] text-[#6a6a6a] uppercase tracking-wider block mb-1">EXPORT VERIFICATION</span>
-              <span className="text-base sm:text-xl font-bold text-[#222222] block">100% QISJ / JEVIC</span>
-              <span className="text-xs text-[#6a6a6a]">Certified genuine mileage</span>
-            </div>
-            <div>
-              <span className="font-mono text-[10px] text-[#6a6a6a] uppercase tracking-wider block mb-1">CUSTOMS DUTY PRICING</span>
-              <span className="text-base sm:text-xl font-bold text-[#DC2626] block">KRA CRSP Sched.</span>
-              <span className="text-xs text-[#6a6a6a]">No arbitrary broker markups</span>
-            </div>
+          {/* Key import pillars — hairline metrics on a white surface */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 rounded-[14px] bg-white p-6 text-left sm:p-8 md:grid-cols-4">
+            {[
+              { label: 'Weekly auction fleet', value: '150,000+ Cars', note: 'USS Tokyo, TAA, CAA, JU' },
+              { label: 'Ocean transit duration', value: '28 – 35 Days', note: 'Yokohama/Kobe to Mombasa' },
+              { label: 'Export verification', value: '100% QISJ / JEVIC', note: 'Certified genuine mileage' },
+              { label: 'Customs duty pricing', value: 'KRA CRSP Sched.', note: 'No arbitrary broker markups' },
+            ].map((pillar, i) => (
+              <div
+                key={pillar.label}
+                className={i > 0 ? 'md:border-l md:border-[#e4e4e4] md:pl-6' : ''}
+              >
+                <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6a6a6a]">
+                  {pillar.label}
+                </span>
+                <span className="block text-[20px] font-semibold tracking-[-0.02em] text-[#222222] tabular-nums sm:text-[24px]">
+                  {pillar.value}
+                </span>
+                <span className="mt-0.5 block text-[12px] leading-snug text-[#6a6a6a]">{pillar.note}</span>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Interactive 6-Stage Timeline Protocol */}
-        <div id="import-timeline" className="space-y-6 text-left scroll-mt-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        {/* 3 · Interactive 6-stage timeline */}
+        <div id="import-timeline" className="scroll-mt-24 space-y-6 text-left">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-red-600 font-bold block mb-1">
-                STEP-BY-STEP PROVENANCE
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
+              <Eyebrow accent>Step-by-step provenance</Eyebrow>
+              <h2 className="mt-3 text-[26px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#222222] sm:text-[34px]">
                 The 6-Stage Import Timeline
               </h2>
-              <p className="text-sm text-zinc-600 mt-1">
+              <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[#6a6a6a]">
                 Select any stage to inspect the safeguards, official documentation, and timelines.
               </p>
             </div>
@@ -290,36 +301,48 @@ export const WorkshopSection: React.FC<WorkshopSectionProps> = ({
                 const el = document.getElementById('custom-import-form');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="text-xs font-mono font-bold text-red-600 hover:text-red-700 inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+              className="group inline-flex items-center gap-2 self-start rounded-full border border-[#dddddd] bg-white px-5 py-2.5 text-[13px] font-semibold text-[#222222] transition-colors hover:border-[#222222] sm:self-auto cursor-pointer"
             >
-              <span>Calculate Custom Import Quote</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Calculate custom import quote</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
 
-          {/* Minimalist Stage Selector Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+          {/* Stage selector */}
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
             {importSteps.map((step, idx) => {
               const isActive = activeStep === idx;
               return (
                 <button
                   key={step.id}
                   onClick={() => setActiveStep(idx)}
-                  className={`p-3.5 text-left rounded-xl transition-all duration-200 cursor-pointer flex flex-col justify-between h-24 border ${
+                  className={`flex h-24 cursor-pointer flex-col justify-between rounded-[12px] p-3.5 text-left transition-colors duration-200 ${
                     isActive
-                      ? 'bg-red-50/80 border-red-500 text-zinc-950 shadow-sm ring-1 ring-red-500/30'
-                      : 'bg-white/70 border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:border-zinc-300'
+                      ? 'bg-[#222222] text-white'
+                      : 'bg-white text-[#6a6a6a] hover:text-[#222222]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-bold text-red-600">
-                      STEP {step.number}
+                    <span
+                      className={`text-[10px] font-semibold uppercase tracking-[0.12em] ${
+                        isActive ? 'text-white/55' : 'text-[#9a9a9a]'
+                      }`}
+                    >
+                      Step {step.number}
                     </span>
-                    <span className="text-[10px] font-mono text-zinc-400">
+                    <span
+                      className={`text-[10px] font-medium tabular-nums ${
+                        isActive ? 'text-white/45' : 'text-[#b0b0b0]'
+                      }`}
+                    >
                       {step.duration.split(' ')[0]}
                     </span>
                   </div>
-                  <span className="text-xs font-semibold leading-snug line-clamp-2">
+                  <span
+                    className={`line-clamp-2 text-[12.5px] font-semibold leading-snug ${
+                      isActive ? 'text-white' : 'text-[#222222]'
+                    }`}
+                  >
                     {step.title.split('&')[0]}
                   </span>
                 </button>
@@ -327,256 +350,239 @@ export const WorkshopSection: React.FC<WorkshopSectionProps> = ({
             })}
           </div>
 
-          {/* Active Stage Detailed Breakdown Box */}
-          <div className="bg-white border border-[#ebebeb] rounded-[14px] p-6 sm:p-8 space-y-6 shadow-xs">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#ebebeb]">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] text-[#DC2626] font-bold uppercase tracking-widest">
-                    STAGE {importSteps[activeStep].number} OF 06 · {importSteps[activeStep].badge}
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#222222] tracking-tight">
+          {/* Active stage detail */}
+          <div className="space-y-6 rounded-[14px] bg-white p-6 sm:p-8">
+            <div className="flex flex-col gap-4 border-b border-[#ebebeb] pb-5 sm:flex-row sm:items-start sm:justify-between">
+              <div className="space-y-1.5">
+                <p className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#6a6a6a]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                  Stage {importSteps[activeStep].number} of 06 · {importSteps[activeStep].badge}
+                </p>
+                <h3 className="text-[22px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#222222] sm:text-[26px]">
                   {importSteps[activeStep].title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#6a6a6a] font-mono">
-                  Standard Timeline: <span className="font-bold text-[#222222]">{importSteps[activeStep].duration}</span>
+                <p className="text-[12.5px] text-[#6a6a6a]">
+                  Standard timeline:{' '}
+                  <span className="font-semibold text-[#222222]">{importSteps[activeStep].duration}</span>
                 </p>
               </div>
 
-              <div className="font-mono text-[11px] font-semibold text-[#222222] bg-[#f7f7f7] border border-[#ebebeb] px-3 py-1.5 rounded-full w-fit flex items-center gap-1.5 shrink-0">
-                <ShieldCheck className="w-4 h-4 text-[#DC2626]" />
-                <span>100% VERIFIED PROTOCOL</span>
+              <div className="flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#f7f7f7] px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#222222]">
+                <ShieldCheck className="h-4 w-4 text-[#DC2626]" />
+                <span>100% verified protocol</span>
               </div>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-[#222222] leading-relaxed max-w-3xl font-normal">
+            <p className="max-w-3xl text-[14px] leading-relaxed text-[#222222] sm:text-[15px]">
               {importSteps[activeStep].description}
             </p>
 
-            <div className="space-y-3 pt-2">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#6a6a6a] block font-bold">
-                KEY SAFEGUARDS & ACTIONS:
+            <div className="space-y-3 pt-1">
+              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#6a6a6a]">
+                Key safeguards &amp; actions
               </span>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {importSteps[activeStep].checklist.map((item, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#222222]">
-                    <CheckCircle2 className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                  <div key={i} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-[#222222] sm:text-[14px]">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" strokeWidth={1.8} />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Official Documentation Pass */}
-            <div className="mt-4 pt-4 border-t border-[#ebebeb] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs bg-[#f7f7f7] p-4 rounded-[12px] border border-[#ebebeb]">
-              <div className="flex items-center gap-2">
-                <FileCheck2 className="w-4 h-4 text-[#DC2626] shrink-0" />
-                <span className="font-semibold text-[#222222]">Official Document Issued:</span>
-                <span className="text-[#6a6a6a] font-mono">{importSteps[activeStep].deliverable}</span>
+            {/* Official documentation */}
+            <div className="mt-2 flex flex-col justify-between gap-2 rounded-[12px] bg-[#f7f7f7] p-4 text-[12px] sm:flex-row sm:items-center">
+              <div className="flex flex-wrap items-center gap-2">
+                <FileCheck2 className="h-4 w-4 shrink-0 text-[#DC2626]" />
+                <span className="font-semibold text-[#222222]">Official document issued:</span>
+                <span className="text-[#6a6a6a]">{importSteps[activeStep].deliverable}</span>
               </div>
-              <span className="font-mono text-[11px] text-[#6a6a6a]">Provided to client at handover</span>
+              <span className="text-[11px] text-[#9a9a9a]">Provided to client at handover</span>
             </div>
           </div>
         </div>
 
-        {/* Transparent Cost Breakdown & Kenya Import Duty Guide */}
-        <div className="bg-white border border-[#ebebeb] rounded-[14px] p-6 sm:p-10 space-y-8 text-left shadow-xs">
-          <div className="max-w-2xl space-y-1">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#DC2626] font-bold block">
-              TAX & DUTY TRANSPARENCY
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#222222] tracking-tight">
-              How Kenyan Import Duty & Costs Are Calculated
+        {/* 4 · Transparent cost breakdown */}
+        <div className="space-y-8 rounded-[14px] bg-white p-6 text-left sm:p-10">
+          <div className="max-w-2xl space-y-2">
+            <Eyebrow accent>Tax &amp; duty transparency</Eyebrow>
+            <h3 className="text-[24px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#222222] sm:text-[30px]">
+              How Kenyan Import Duty &amp; Costs Are Calculated
             </h3>
-            <p className="text-sm text-[#6a6a6a] leading-relaxed">
+            <p className="text-[14px] leading-relaxed text-[#6a6a6a]">
               We operate with 100% open accounting. Unlike street brokers who add arbitrary "clearing fees," every Kenyan tax component is derived strictly from KRA published CRSP valuations.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] p-5 space-y-2">
-              <span className="text-xs font-mono font-bold text-[#DC2626] block">01 · IMPORT DUTY</span>
-              <span className="text-2xl font-black text-[#222222] font-mono block">25%</span>
-              <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                Calculated on the KRA Current Retail Selling Price (CRSP) after legal age depreciation deductions.
-              </p>
-            </div>
-
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] p-5 space-y-2">
-              <span className="text-xs font-mono font-bold text-[#DC2626] block">02 · EXCISE DUTY</span>
-              <span className="text-2xl font-black text-[#222222] font-mono block">20% – 35%</span>
-              <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                20% for engines under 1,500cc; 25% for 1,500cc – 2,500cc; 35% for high-displacement & luxury SUVs.
-              </p>
-            </div>
-
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] p-5 space-y-2">
-              <span className="text-xs font-mono font-bold text-[#DC2626] block">03 · VALUE ADDED TAX</span>
-              <span className="text-2xl font-black text-[#222222] font-mono block">16% VAT</span>
-              <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                Applied on Customs Value + Import Duty + Excise Duty per Kenya Revenue Authority tax statutes.
-              </p>
-            </div>
-
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] p-5 space-y-2">
-              <span className="text-xs font-mono font-bold text-[#DC2626] block">04 · LEVIES & NTSA</span>
-              <span className="text-2xl font-black text-[#222222] font-mono block">IDF + RDL</span>
-              <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                3.5% Import Declaration Fee + 2.0% Railway Development Levy + standard NTSA number plate registration.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                index: '01',
+                label: 'Import duty',
+                value: '25%',
+                note: 'Calculated on the KRA Current Retail Selling Price (CRSP) after legal age depreciation deductions.',
+              },
+              {
+                index: '02',
+                label: 'Excise duty',
+                value: '20% – 35%',
+                note: '20% for engines under 1,500cc; 25% for 1,500cc – 2,500cc; 35% for high-displacement & luxury SUVs.',
+              },
+              {
+                index: '03',
+                label: 'Value added tax',
+                value: '16% VAT',
+                note: 'Applied on Customs Value + Import Duty + Excise Duty per Kenya Revenue Authority tax statutes.',
+              },
+              {
+                index: '04',
+                label: 'Levies & NTSA',
+                value: 'IDF + RDL',
+                note: '3.5% Import Declaration Fee + 2.0% Railway Development Levy + standard NTSA number plate registration.',
+              },
+            ].map((item) => (
+              <div key={item.index} className="space-y-2 rounded-[12px] bg-[#f7f7f7] p-5">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6a6a6a]">
+                  {item.index} · {item.label}
+                </span>
+                <span className="block text-[24px] font-semibold leading-none tracking-[-0.02em] text-[#222222] tabular-nums">
+                  {item.value}
+                </span>
+                <p className="text-[12px] leading-relaxed text-[#6a6a6a]">{item.note}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Required Documents Checklist for Buyers */}
-        <div className="bg-white border border-[#ebebeb] rounded-[14px] p-6 sm:p-8 space-y-6 text-left shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {/* 5 · Buyer document checklist */}
+        <div className="space-y-6 rounded-[14px] bg-white p-6 text-left sm:p-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#6a6a6a] font-semibold block mb-0.5">
-                CLEARANCE PREREQUISITES
-              </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#222222]">
+              <Eyebrow>Clearance prerequisites</Eyebrow>
+              <h3 className="mt-3 text-[22px] font-semibold leading-[1.1] tracking-[-0.025em] text-[#222222] sm:text-[26px]">
                 Documents You Need to Provide
               </h3>
             </div>
-            <span className="font-mono text-xs text-[#222222] bg-[#f7f7f7] px-3 py-1 rounded-full border border-[#ebebeb] font-semibold w-fit">
-              Simple 3-Item Client Checklist
+            <span className="w-fit rounded-full bg-[#f7f7f7] px-3 py-1 text-[11px] font-semibold text-[#222222]">
+              Simple 3-item client checklist
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] p-4 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] flex items-center justify-center font-bold text-xs shrink-0">
-                1
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {[
+              {
+                title: 'KRA PIN Certificate',
+                body: 'Required for Simba / iCMS customs clearance and eCitizen duty payment receipts.',
+              },
+              {
+                title: 'National ID or Passport',
+                body: 'Valid government identification for NTSA TIMS motor vehicle registration.',
+              },
+              {
+                title: 'eCitizen TIMS Account',
+                body: 'Your personal or company eCitizen profile where the digital logbook is transferred.',
+              },
+            ].map((doc, i) => (
+              <div key={doc.title} className="flex items-start gap-3 rounded-[12px] bg-[#f7f7f7] p-4">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-[#222222] tabular-nums">
+                  {i + 1}
+                </div>
+                <div>
+                  <h4 className="text-[13.5px] font-semibold text-[#222222]">{doc.title}</h4>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-[#6a6a6a]">{doc.body}</p>
+                </div>
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#222222]">KRA PIN Certificate</h4>
-                <p className="text-xs text-[#6a6a6a] mt-0.5">Required for Simba / iCMS customs clearance and eCitizen duty payment receipts.</p>
-              </div>
-            </div>
-
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] p-4 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] flex items-center justify-center font-bold text-xs shrink-0">
-                2
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#222222]">National ID or Passport</h4>
-                <p className="text-xs text-[#6a6a6a] mt-0.5">Valid government identification for NTSA TIMS motor vehicle registration.</p>
-              </div>
-            </div>
-
-            <div className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[12px] p-4 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] flex items-center justify-center font-bold text-xs shrink-0">
-                3
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#222222]">eCitizen TIMS Account</h4>
-                <p className="text-xs text-[#6a6a6a] mt-0.5">Your personal or company eCitizen profile where the digital logbook is transferred.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Custom Import on Order Consultation Form */}
-        <div
-          id="custom-import-form"
-          className="relative bg-white p-6 sm:p-10 border border-[#ebebeb] rounded-[14px] space-y-8 text-left shadow-xs"
-        >
+        {/* 6 · Custom import consultation */}
+        <div id="custom-import-form" className="space-y-8 rounded-[14px] bg-white p-6 text-left sm:p-10">
           <div className="max-w-2xl space-y-2">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-red-600 font-bold block">
-              DIRECT AUCTION CONCIERGE
-            </span>
-            <h3 className="text-2xl sm:text-4xl font-bold text-zinc-950 tracking-tight leading-tight">
+            <Eyebrow accent>Direct auction concierge</Eyebrow>
+            <h3 className="text-[26px] font-semibold leading-[1.06] tracking-[-0.035em] text-[#222222] sm:text-[36px]">
               Import Your Dream Japanese Car on Order
             </h3>
-            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
+            <p className="text-[14px] leading-relaxed text-[#6a6a6a] sm:text-[15px]">
               Tell our Mombasa desk what make, model, year, and trim you desire. We will pull current live Tokyo auction sales data, verify typical winning bid prices, and provide a full landed cost estimate to Port of Mombasa.
             </p>
           </div>
 
           {inquirySubmitted ? (
-            <div className="bg-zinc-50 border border-zinc-200 p-8 text-center text-zinc-950 space-y-3 rounded-2xl">
-              <CheckCircle2 className="w-10 h-10 mx-auto text-red-600" />
-              <h4 className="text-xl font-bold">Import Inquiry Dispatched Successfully</h4>
-              <p className="text-sm text-zinc-600 max-w-lg mx-auto">
+            <div className="space-y-3 rounded-[12px] bg-[#f7f7f7] p-8 text-center">
+              <CheckCircle2 className="mx-auto h-10 w-10 text-[#DC2626]" strokeWidth={1.6} />
+              <h4 className="text-[20px] font-semibold tracking-[-0.02em] text-[#222222]">
+                Import inquiry dispatched successfully
+              </h4>
+              <p className="mx-auto max-w-lg text-[13.5px] leading-relaxed text-[#6a6a6a]">
                 Our Mombasa import desk is reviewing your requirements on WhatsApp right now. We will send matching auction lots and full landed cost sheets within 1 hour.
               </p>
               <button
                 onClick={() => setInquirySubmitted(false)}
-                className="mt-4 text-xs font-mono font-bold text-red-600 hover:text-red-700 underline cursor-pointer"
+                className="mt-4 cursor-pointer text-[13px] font-semibold text-[#222222] underline underline-offset-4"
               >
                 Submit another vehicle request
               </button>
             </div>
           ) : (
             <form onSubmit={handleInquirySubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <label className="text-[11px] font-mono uppercase text-zinc-600 block mb-1.5 font-bold">
-                    Your Full Name
-                  </label>
+                  <label className={labelClass}>Your full name</label>
                   <input
                     type="text"
                     required
                     value={inquiryData.name}
                     onChange={(e) => setInquiryData({ ...inquiryData, name: e.target.value })}
                     placeholder="e.g. Dr. Samuel Karani"
-                    className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-red-600 focus:bg-white transition-colors"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-mono uppercase text-zinc-600 block mb-1.5 font-bold">
-                    WhatsApp Phone Number
-                  </label>
+                  <label className={labelClass}>WhatsApp phone number</label>
                   <input
                     type="tel"
                     required
                     value={inquiryData.phone}
                     onChange={(e) => setInquiryData({ ...inquiryData, phone: e.target.value })}
                     placeholder="07XX XXX XXX"
-                    className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl text-sm font-mono text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-red-600 focus:bg-white transition-colors"
+                    className={`${inputClass} tabular-nums`}
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-mono uppercase text-zinc-600 block mb-1.5 font-bold">
-                    Target Vehicle Model
-                  </label>
+                  <label className={labelClass}>Target vehicle model</label>
                   <input
                     type="text"
                     required
                     value={inquiryData.targetCar}
                     onChange={(e) => setInquiryData({ ...inquiryData, targetCar: e.target.value })}
                     placeholder="e.g. Toyota Prado TX / Mazda CX-5"
-                    className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-red-600 focus:bg-white transition-colors"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <div>
-                  <label className="text-[11px] font-mono uppercase text-zinc-600 block mb-1.5 font-bold">
-                    Target Budget (KES Delivered)
-                  </label>
+                  <label className={labelClass}>Target budget (KES delivered)</label>
                   <input
                     type="text"
                     value={inquiryData.maxBudgetKes}
                     onChange={(e) => setInquiryData({ ...inquiryData, maxBudgetKes: e.target.value })}
                     placeholder="e.g. 3,500,000"
-                    className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl text-sm font-mono text-zinc-950 focus:outline-none focus:border-red-600 focus:bg-white transition-colors"
+                    className={`${inputClass} tabular-nums`}
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-mono uppercase text-zinc-600 block mb-1.5 font-bold">
-                    Preferred Model Year
-                  </label>
+                  <label className={labelClass}>Preferred model year</label>
                   <select
                     value={inquiryData.preferredYear}
                     onChange={(e) => setInquiryData({ ...inquiryData, preferredYear: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl text-sm text-zinc-950 focus:outline-none focus:border-red-600 focus:bg-white transition-colors cursor-pointer"
+                    className={`${inputClass} cursor-pointer`}
                   >
                     <option value="2018 - 2019">2018 – 2019 (Max 8-Year KEBS Rule)</option>
                     <option value="2020 - 2021">2020 – 2021 (Modern Low Mileage)</option>
@@ -586,13 +592,11 @@ export const WorkshopSection: React.FC<WorkshopSectionProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-mono uppercase text-zinc-600 block mb-1.5 font-bold">
-                    Drivetrain / Fuel
-                  </label>
+                  <label className={labelClass}>Drivetrain / fuel</label>
                   <select
                     value={inquiryData.fuelPreference}
                     onChange={(e) => setInquiryData({ ...inquiryData, fuelPreference: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl text-sm text-zinc-950 focus:outline-none focus:border-red-600 focus:bg-white transition-colors cursor-pointer"
+                    className={`${inputClass} cursor-pointer`}
                   >
                     <option value="Petrol / Hybrid">Hybrid / Self-Charging e:HEV</option>
                     <option value="Petrol Normal">Petrol (Standard ICE)</option>
@@ -603,32 +607,28 @@ export const WorkshopSection: React.FC<WorkshopSectionProps> = ({
               </div>
 
               <div>
-                <label className="text-[11px] font-mono uppercase text-zinc-600 block mb-1.5 font-bold">
-                  Special Options or Preferences (Optional)
-                </label>
+                <label className={labelClass}>Special options or preferences (optional)</label>
                 <textarea
                   rows={3}
                   value={inquiryData.notes}
                   onChange={(e) => setInquiryData({ ...inquiryData, notes: e.target.value })}
                   placeholder="e.g. Leather interior, sunroof, 360-degree camera, Pearl White or Black color, under 50,000 km..."
-                  className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-300 rounded-xl text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-red-600 focus:bg-white transition-colors"
+                  className={`${inputClass} resize-none`}
                 />
               </div>
 
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex flex-col items-center justify-between gap-4 pt-1 sm:flex-row">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto bg-[#222222] hover:bg-black text-white font-medium py-3 px-7 rounded-full text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#222222] px-7 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-black active:scale-[0.99] sm:w-auto"
                 >
-                  <span className="inline-flex items-center justify-center">
-                    <MessageCircle className="w-4 h-4 text-white fill-white" />
-                  </span>
-                  <span>Request Custom Import Quote via WhatsApp</span>
+                  <MessageCircle className="h-4 w-4 fill-white text-white" />
+                  <span>Request custom import quote via WhatsApp</span>
                 </button>
 
-                <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-                  <Clock className="w-3.5 h-3.5 text-zinc-400" />
-                  <span>Showroom Desk: Mon – Sat: 8:00 AM – 6:00 PM</span>
+                <div className="flex items-center gap-2 text-[11.5px] text-[#6a6a6a]">
+                  <Clock className="h-3.5 w-3.5 text-[#9a9a9a]" />
+                  <span>Showroom desk: Mon – Sat, 8:00 AM – 6:00 PM</span>
                 </div>
               </div>
             </form>

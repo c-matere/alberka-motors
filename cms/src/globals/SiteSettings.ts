@@ -19,23 +19,23 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'businessName',
               type: 'text',
-              defaultValue: 'Alberka Motors',
+              defaultValue: 'Alberka Enterprises Limited',
               required: true,
             },
             {
               name: 'tagline',
               type: 'text',
-              defaultValue: 'Direct Japanese Imports · Mombasa Port & Nairobi',
+              defaultValue: 'Quality Vehicle Imports · Japan, UK, Germany & Thailand · Est. 2008',
             },
             {
               name: 'foundedYear',
               type: 'text',
-              defaultValue: '2000',
+              defaultValue: '2008',
             },
             {
               name: 'footerNotice',
               type: 'text',
-              defaultValue: '© 2026 Alberka Motors. Direct Japanese Import Specialists. Mombasa & Nairobi.',
+              defaultValue: '© 2026 Alberka Enterprises Limited. Quality Vehicle Imports. Mombasa, Kenya.',
             },
           ],
         },
@@ -59,7 +59,7 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'email',
               type: 'email',
-              defaultValue: 'yard@alberkamotors.co.ke',
+              defaultValue: 'info@alberka.co.ke',
             },
             {
               name: 'workingHours',

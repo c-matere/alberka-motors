@@ -90,18 +90,18 @@ export const SitemapSection: React.FC<SitemapSectionProps> = ({
                   onClick={() => onNavigate('about')}
                   className="font-medium text-zinc-950 hover:text-zinc-700 text-left cursor-pointer transition-colors block"
                 >
-                  26-Year Provenance
+                  Company Profile & Provenance
                 </button>
-                <p className="text-xs text-zinc-600">Direct Japanese wholesale auction bidding.</p>
+                <p className="text-xs text-zinc-600">Est. 2008 · 18+ years across four source markets.</p>
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('locations')}
+                  onClick={() => onNavigate('team')}
                   className="font-medium text-zinc-950 hover:text-zinc-700 text-left cursor-pointer transition-colors block"
                 >
-                  Showroom Locations
+                  Our Team & Desks
                 </button>
-                <p className="text-xs text-zinc-600">Tangana Road Flagship & Westlands Executive Hub.</p>
+                <p className="text-xs text-zinc-600">Four specialist desks behind every vehicle.</p>
               </li>
             </ul>
           </div>

@@ -65,7 +65,7 @@ export const StickyLocalNav: React.FC<StickyLocalNavProps> = ({
     overview: { kicker: 'Overview', title: 'Quality Japanese Cars' },
     inventory: { kicker: 'Showroom', title: 'Cars Available Now' },
     workshop: { kicker: 'Technical Workshop', title: '100-Point Pre-Delivery Overhaul' },
-    about: { kicker: 'About Us', title: '15 Years of Trust in Kenya' },
+    about: { kicker: 'About Us', title: '18+ Years of Trust in Kenya' },
     locations: { kicker: 'Showroom', title: 'Next to Ganjoni Primary School, Mombasa' },
     sitemap: { kicker: 'Directory', title: 'Quick Links' },
   };

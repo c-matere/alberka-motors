@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({
                 {settings?.businessName || 'Alberka Enterprises Limited'}
               </span>
               <span className="text-[11px] text-[#6a6a6a] mt-0.5 block font-medium">
-                Direct Japanese Vehicle Importers · Mombasa, Kenya
+                Quality Vehicle Imports · Japan, UK, Germany &amp; Thailand
               </span>
             </div>
           </div>
@@ -89,6 +89,14 @@ export const Footer: React.FC<FooterProps> = ({
               Provenance & Compliance
             </h4>
             <ul className="space-y-2.5 text-xs">
+              <li>
+                <button
+                  onClick={() => onNavigate('team')}
+                  className="text-[#6a6a6a] hover:text-[#222222] transition-colors cursor-pointer text-left"
+                >
+                  Our Team &amp; Desks
+                </button>
+              </li>
               <li>
                 <button
                   onClick={() => (onOpenHelpCenter ? onOpenHelpCenter('faq') : onNavigate('about'))}

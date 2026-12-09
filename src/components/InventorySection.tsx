@@ -317,10 +317,10 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
     <div className="space-y-6 text-left">
       {/* 1. Keyword Search Box */}
       <div className="space-y-1.5">
-        <label className="text-[11px] font-mono uppercase tracking-wider text-[#6a6a6a] font-medium block">
+        <label className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-medium block">
           Search Vehicle
         </label>
-        <div className="relative bg-white border border-[#ebebeb] focus-within:border-[#222222] focus-within:shadow-2xs rounded-full px-3.5 py-2 flex items-center gap-2 transition-all">
+        <div className="relative flex items-center gap-2 rounded-full bg-[#f7f7f7] px-3.5 py-2 transition-colors focus-within:bg-white focus-within:ring-1 focus-within:ring-[#222222]">
           <Search className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
           <input
             type="text"
@@ -341,7 +341,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
         {heroBudget && (
           <button
             onClick={() => setHeroBudget('')}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DC2626]/10 border border-[#DC2626]/20 text-[10px] font-semibold text-[#DC2626] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f7f7f7] text-[10px] font-semibold text-[#222222] cursor-pointer"
           >
             {heroBudget === 'luxury'
               ? 'KES 4.5M+'
@@ -354,13 +354,13 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
       {/* 2. Body Type Filter with Authentic SBT Japan Silhouettes */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-mono uppercase tracking-wider text-[#6a6a6a] font-semibold block">
+          <label className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-semibold block">
             Body Type
           </label>
           {activeBodyType !== 'all' && (
             <button
               onClick={() => setActiveBodyType('all')}
-              className="text-[11px] font-mono text-[#6a6a6a] hover:text-[#222222] font-medium cursor-pointer"
+              className="text-[11px] text-[#6a6a6a] hover:text-[#222222] font-medium cursor-pointer"
             >
               Show All
             </button>
@@ -376,15 +376,15 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 onClick={() => setActiveBodyType(bt.id)}
                 className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all cursor-pointer text-left group ${
                   isSelected
-                    ? 'bg-[#222222] text-white font-semibold shadow-xs'
-                    : 'bg-[#f7f7f7]/80 hover:bg-[#ebebeb] text-[#222222] font-medium border border-transparent'
+                    ? 'bg-[#222222] text-white font-semibold'
+                    : 'hover:bg-[#f7f7f7] text-[#222222] font-medium'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className={`w-8 h-6 rounded-md border flex items-center justify-center shrink-0 p-0.5 transition-all ${
+                  <div className={`w-8 h-6 rounded-md flex items-center justify-center shrink-0 p-0.5 transition-all ${
                     isSelected 
-                      ? 'bg-white/10 border-white/20 text-white' 
-                      : 'bg-white border-[#ebebeb] group-hover:border-[#dddddd]'
+                      ? 'bg-white/10 text-white' 
+                      : 'bg-[#f7f7f7] group-hover:bg-[#ebebeb]'
                   }`}>
                     {bt.iconSrc ? (
                       <img
@@ -398,11 +398,11 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   </div>
                   <span className="truncate font-medium">{bt.name}</span>
                 </div>
-                <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                <span className={`text-[10px] px-1.5 py-0.5 rounded ${
                   isSelected
-                    ? 'bg-white/20 text-white font-semibold'
+                    ? 'text-white/75 font-semibold'
                     : count > 0
-                      ? 'bg-white text-[#6a6a6a] font-medium border border-[#ebebeb]'
+                      ? 'text-[#6a6a6a] font-medium'
                       : 'text-[#c1c1c1] font-normal'
                 }`}>
                   {bt.id === 'all' ? `${count}` : count > 0 ? `${count} in stock` : 'Order'}
@@ -416,13 +416,13 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
       {/* 3. Make / Brand Filter with High-Resolution Maker Logos */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-mono uppercase tracking-wider text-[#6a6a6a] font-semibold block">
+          <label className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-semibold block">
             Make / Manufacturer
           </label>
           {activeMake !== 'all' && (
             <button
               onClick={() => setActiveMake('all')}
-              className="text-[11px] font-mono text-[#6a6a6a] hover:text-[#222222] font-medium cursor-pointer"
+              className="text-[11px] text-[#6a6a6a] hover:text-[#222222] font-medium cursor-pointer"
             >
               Show All
             </button>
@@ -438,15 +438,15 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 onClick={() => setActiveMake(m.id)}
                 className={`w-full flex items-center justify-between p-2 rounded-xl text-xs transition-all cursor-pointer text-left group ${
                   isSelected
-                    ? 'bg-[#222222] text-white font-semibold shadow-xs'
-                    : 'bg-[#f7f7f7]/80 hover:bg-[#ebebeb] text-[#222222] font-medium border border-transparent'
+                    ? 'bg-[#222222] text-white font-semibold'
+                    : 'hover:bg-[#f7f7f7] text-[#222222] font-medium'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 p-1 transition-all ${
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 p-1 transition-all ${
                     isSelected 
-                      ? 'bg-white text-[#222222] shadow-2xs border-white' 
-                      : 'bg-white border-[#ebebeb] group-hover:border-[#dddddd]'
+                      ? 'bg-white' 
+                      : 'bg-[#f7f7f7] group-hover:bg-[#ebebeb]'
                   }`}>
                     {logoSrc ? (
                       <img
@@ -465,11 +465,11 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   </div>
                   <span className="capitalize truncate font-medium">{m.label}</span>
                 </div>
-                <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                <span className={`text-[10px] px-1.5 py-0.5 rounded ${
                   isSelected
-                    ? 'bg-white/20 text-white font-semibold'
+                    ? 'text-white/75 font-semibold'
                     : m.count > 0
-                      ? 'bg-white text-[#6a6a6a] font-medium border border-[#ebebeb]'
+                      ? 'text-[#6a6a6a] font-medium'
                       : 'text-[#c1c1c1] font-normal'
                 }`}>
                   {m.id === 'all' ? `${m.count}` : m.count > 0 ? `${m.count} in stock` : 'Order'}
@@ -482,7 +482,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
 
       {/* 3. Category & Feature Filter with Authentic Japanese Automotive SVGs */}
       <div className="space-y-2 pt-2 border-t border-[#ebebeb]">
-        <label className="text-[11px] font-mono uppercase tracking-wider text-[#6a6a6a] font-semibold block">
+        <label className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-semibold block">
           Japanese Export Categories
         </label>
         <div className="space-y-1">
@@ -496,19 +496,19 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 onClick={() => setActiveCategory(c.id)}
                 className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs transition-all cursor-pointer text-left ${
                   isSelected
-                    ? 'bg-[#222222] text-white font-semibold shadow-xs'
-                    : 'bg-[#f7f7f7]/80 hover:bg-[#ebebeb] text-[#222222] font-medium border border-transparent'
+                    ? 'bg-[#222222] text-white font-semibold'
+                    : 'hover:bg-[#f7f7f7] text-[#222222] font-medium'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                    isSelected ? 'bg-white/15 text-white' : 'bg-white text-[#6a6a6a] border border-[#ebebeb]'
+                    isSelected ? 'bg-white/15 text-white' : 'bg-[#f7f7f7] text-[#6a6a6a]'
                   }`}>
                     <Icon className="w-4 h-4" />
                   </div>
                   <span className="truncate font-medium">{c.name}</span>
                 </div>
-                <span className={`font-mono text-[10.5px] shrink-0 ml-2 ${isSelected ? 'text-white/80 font-semibold' : 'text-[#6a6a6a]'}`}>
+                <span className={`text-[10.5px] shrink-0 ml-2 ${isSelected ? 'text-white/80 font-semibold' : 'text-[#6a6a6a]'}`}>
                   ({localCount})
                 </span>
               </button>
@@ -519,7 +519,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
 
       {/* 4. Price Range Filter */}
       <div className="space-y-2 pt-2 border-t border-[#ebebeb]">
-        <label className="text-[11px] font-mono uppercase tracking-wider text-[#6a6a6a] font-semibold block">
+        <label className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-semibold block">
           Delivered Cash Price (KES)
         </label>
         <div className="space-y-1">
@@ -531,8 +531,8 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 onClick={() => setPriceRange(pr.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer text-left ${
                   isSelected
-                    ? 'bg-[#222222] text-white font-semibold shadow-xs'
-                    : 'bg-[#f7f7f7]/80 hover:bg-[#ebebeb] text-[#222222] font-medium border border-transparent'
+                    ? 'bg-[#222222] text-white font-semibold'
+                    : 'hover:bg-[#f7f7f7] text-[#222222] font-medium'
                 }`}
               >
                 <span className="font-medium">{pr.label}</span>
@@ -546,13 +546,13 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
       {/* 5. Drivetrain & Transmission */}
       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#ebebeb]">
         <div className="space-y-1">
-          <label className="text-[10px] font-mono uppercase tracking-wider text-[#6a6a6a] font-semibold block">
+          <label className="text-[10px] uppercase tracking-wider text-[#6a6a6a] font-semibold block">
             Drive
           </label>
           <select
             value={drivetrainFilter}
             onChange={(e) => setDrivetrainFilter(e.target.value)}
-            className="w-full bg-[#f7f7f7] border border-[#ebebeb] rounded-lg text-xs font-mono py-1.5 px-2 text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] cursor-pointer"
+            className="w-full bg-[#f7f7f7] border border-[#ebebeb] rounded-lg text-xs py-1.5 px-2 text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] cursor-pointer"
           >
             <option value="all">All Drive</option>
             <option value="2wd">2WD</option>
@@ -561,13 +561,13 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
         </div>
 
         <div className="space-y-1">
-          <label className="text-[10px] font-mono uppercase tracking-wider text-[#6a6a6a] font-semibold block">
+          <label className="text-[10px] uppercase tracking-wider text-[#6a6a6a] font-semibold block">
             Transmission
           </label>
           <select
             value={transmissionFilter}
             onChange={(e) => setTransmissionFilter(e.target.value)}
-            className="w-full bg-[#f7f7f7] border border-[#ebebeb] rounded-lg text-xs font-mono py-1.5 px-2 text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] cursor-pointer"
+            className="w-full bg-[#f7f7f7] border border-[#ebebeb] rounded-lg text-xs py-1.5 px-2 text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] cursor-pointer"
           >
             <option value="all">All Trans</option>
             <option value="auto">Automatic</option>
@@ -597,21 +597,21 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
       <div className="pt-10 sm:pt-14 pb-6 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 max-w-[1920px] 2xl:max-w-[2160px] mx-auto text-left space-y-2 border-b border-[#ebebeb]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="font-sans text-[10.5px] uppercase tracking-[0.22em] text-[#DC2626] font-bold block mb-1">
+            <span className="block mb-1 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#6a6a6a]">
               {pageData?.badge || 'VERIFIED INVENTORY · SBT JAPAN DIRECT SOURCED'}
             </span>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-[#222222] tracking-tight leading-tight">
+            <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#222222] sm:text-[40px] md:text-[48px]">
               {pageData?.heroTitle || 'Used Cars in Stock'}
             </h1>
-            <p className="text-xs sm:text-sm text-[#6a6a6a] mt-1 max-w-2xl font-normal leading-relaxed">
+            <p className="mt-2 max-w-2xl text-[13.5px] font-normal leading-relaxed text-[#6a6a6a] sm:text-[15px]">
               {pageData?.heroSubtitle || 'Browse direct Japanese export units in Mombasa. All vehicles inspected, cleared through KRA customs duty, and ready for immediate delivery.'}
             </p>
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-white border border-[#ebebeb] text-[#222222] shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
-              <span>{vehicles.length} Units Available in Mombasa</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-[#222222]">
+              <span className="h-2 w-2 rounded-full bg-[#DC2626] animate-pulse" />
+              <span>{vehicles.length} units available in Mombasa</span>
             </span>
           </div>
         </div>
@@ -623,20 +623,20 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
           
           {/* DESKTOP LEFT COLUMN: SBT JAPAN SEARCH & FILTER SIDEBAR */}
           <aside className="hidden lg:block w-72 xl:w-80 2xl:w-88 shrink-0 space-y-5 text-left">
-            <div className="bg-white border border-[#ebebeb] rounded-[16px] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] space-y-5 lg:sticky lg:top-24">
+            <div className="space-y-5 rounded-[14px] bg-white p-4 sm:p-5 lg:sticky lg:top-24">
               
               {/* Sidebar Header */}
               <div className="flex items-center justify-between pb-3 border-b border-[#ebebeb]">
                 <div className="flex items-center gap-2">
                   <Filter className="w-4 h-4 text-[#222222]" />
-                  <h3 className="font-mono text-xs font-semibold text-[#222222] uppercase tracking-wider">
+                  <h3 className="text-xs font-semibold text-[#222222] uppercase tracking-wider">
                     Filter Fleet
                   </h3>
                 </div>
                 {activeFilterCount > 0 && (
                   <button
                     onClick={resetAllFilters}
-                    className="text-[11px] font-mono text-[#6a6a6a] hover:text-[#222222] font-medium cursor-pointer inline-flex items-center gap-1"
+                    className="text-[11px] text-[#6a6a6a] hover:text-[#222222] font-medium cursor-pointer inline-flex items-center gap-1"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Reset ({activeFilterCount})</span>
@@ -666,11 +666,11 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 <div className="px-5 py-4 border-b border-[#ebebeb] flex items-center justify-between bg-white shrink-0">
                   <div className="flex items-center gap-2">
                     <Filter className="w-4 h-4 text-[#222222]" />
-                    <h3 className="font-semibold text-sm text-[#222222] uppercase tracking-wider font-mono">
-                      Filter Vehicle Fleet
+                    <h3 className="text-[13px] font-semibold text-[#222222] uppercase tracking-[0.1em]">
+                      Filter vehicle fleet
                     </h3>
                     {activeFilterCount > 0 && (
-                      <span className="bg-[#222222] text-white text-[10px] font-mono px-2 py-0.5 rounded-full font-bold">
+                      <span className="bg-[#222222] text-white text-[10px] px-2 py-0.5 rounded-full font-bold">
                         {activeFilterCount}
                       </span>
                     )}
@@ -680,7 +680,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                     {activeFilterCount > 0 && (
                       <button
                         onClick={resetAllFilters}
-                        className="text-xs font-mono text-[#6a6a6a] hover:text-[#222222] font-semibold cursor-pointer px-2 py-1"
+                        className="text-xs text-[#6a6a6a] hover:text-[#222222] font-semibold cursor-pointer px-2 py-1"
                       >
                         Reset
                       </button>
@@ -727,7 +727,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 <Filter className="w-3.5 h-3.5 text-[#222222]" />
                 <span>Filters</span>
                 {activeFilterCount > 0 && (
-                  <span className="bg-[#222222] text-white text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold">
+                  <span className="bg-[#222222] text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">
                     {activeFilterCount}
                   </span>
                 )}
@@ -735,16 +735,16 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
 
               {/* Discreet Sort By (Aligned Right) */}
               <div className="flex items-center gap-2 ml-auto">
-                <span className="text-xs font-mono text-[#6a6a6a] uppercase font-medium hidden sm:inline">
+                <span className="text-xs text-[#6a6a6a] uppercase font-medium hidden sm:inline">
                   Sort:
                 </span>
-                <div className="flex items-center gap-1.5 bg-white border border-[#ebebeb] rounded-full px-3 py-1.5 shadow-2xs">
+                <div className="flex items-center gap-1.5 bg-white border border-[#ebebeb] rounded-full px-3 py-1.5">
                   <ArrowUpDown className="w-3.5 h-3.5 text-[#6a6a6a]" />
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
                     aria-label="Sort vehicles"
-                    className="bg-transparent text-xs font-mono font-medium text-[#222222] focus:outline-none cursor-pointer pr-1"
+                    className="bg-transparent text-xs font-medium text-[#222222] focus:outline-none cursor-pointer pr-1"
                   >
                     <option value="featured">Featured Provenance</option>
                     <option value="price-asc">Price: Low to High</option>
@@ -779,7 +779,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 </div>
 
                 {/* SBT Japan Pagination Bar */}
-                <div className="bg-white border border-[#ebebeb] rounded-[16px] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] text-xs font-mono">
+                <div className="bg-white rounded-[14px] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
                   {/* Left: Showing range */}
                   <div className="text-[#6a6a6a]">
                     Showing <span className="font-semibold text-[#222222]">{Math.min((currentPage - 1) * itemsPerPage + 1, filteredVehicles.length)}</span> to{' '}
@@ -792,7 +792,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                     <button
                       onClick={() => goToPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="px-3 py-1.5 rounded-lg border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#222222] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-medium"
+                      className="px-3 py-1.5 rounded-full border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#222222] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-medium"
                       aria-label="Previous page"
                     >
                       Prev
@@ -802,10 +802,10 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                       <button
                         key={page}
                         onClick={() => goToPage(page)}
-                        className={`w-8 h-8 rounded-lg font-semibold text-xs flex items-center justify-center transition-all cursor-pointer ${
+                        className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                           currentPage === page
-                            ? 'bg-[#222222] text-white shadow-xs'
-                            : 'bg-white border border-[#ebebeb] text-[#222222] hover:bg-[#f7f7f7]'
+                            ? 'bg-[#222222] text-white'
+                            : 'text-[#222222] hover:bg-[#f7f7f7]'
                         }`}
                       >
                         {page}
@@ -815,7 +815,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                     <button
                       onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1.5 rounded-lg border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#222222] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-medium"
+                      className="px-3 py-1.5 rounded-full border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#222222] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-medium"
                       aria-label="Next page"
                     >
                       Next
@@ -831,7 +831,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                         setItemsPerPage(Number(e.target.value));
                         goToPage(1);
                       }}
-                      className="bg-[#f7f7f7] border border-[#ebebeb] rounded-lg px-2.5 py-1 text-xs font-mono text-[#222222] focus:outline-none cursor-pointer"
+                      className="bg-[#f7f7f7] border border-[#ebebeb] rounded-lg px-2.5 py-1 text-xs text-[#222222] focus:outline-none cursor-pointer"
                     >
                       <option value={5}>5</option>
                       <option value={10}>10</option>
@@ -842,7 +842,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="text-center py-20 bg-white border border-[#ebebeb] rounded-[16px] p-8 space-y-4 max-w-xl mx-auto shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)]">
+              <div className="text-center py-20 bg-white rounded-[14px] p-8 space-y-4 max-w-xl mx-auto">
                 <div className="w-12 h-12 rounded-full bg-[#f7f7f7] border border-[#ebebeb] flex items-center justify-center mx-auto text-[#222222]">
                   <Search className="w-6 h-6" />
                 </div>
@@ -870,10 +870,10 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
             )}
 
             {/* Custom Auction Order Banner at the bottom of the list */}
-            <div className="relative bg-white border border-[#ebebeb] rounded-[16px] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] text-left mt-10">
+            <div className="relative bg-white rounded-[14px] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 text-left mt-10">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10.5px] text-[#6a6a6a] uppercase tracking-[0.2em] font-semibold">
+                  <span className="text-[10.5px] text-[#6a6a6a] uppercase tracking-[0.2em] font-semibold">
                     CANNOT FIND YOUR EXACT TRIM?
                   </span>
                 </div>
@@ -910,7 +910,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
           <Filter className="w-4 h-4 text-[#222222]" />
           <span>Filters</span>
           {activeFilterCount > 0 && (
-            <span className="bg-[#222222] text-white text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold">
+            <span className="bg-[#222222] text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">
               {activeFilterCount}
             </span>
           )}
