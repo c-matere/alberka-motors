@@ -1906,11 +1906,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   min-height: 100svh;
   overflow: clip;
   isolation: isolate;
-  background-color: #8a1418;
+  background-color: #7f1d1d;
   background-image:
-    radial-gradient(120% 80% at 50% -10%, rgb(220 38 38 / 0.55) 0%, rgb(138 20 24 / 0) 60%),
-    radial-gradient(90% 90% at 82% 108%, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0) 58%),
-    radial-gradient(70% 70% at 8% 100%, rgb(127 29 29 / 0.55) 0%, rgb(138 20 24 / 0) 62%);
+    radial-gradient(125% 90% at 50% -14%, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0) 56%),
+    radial-gradient(95% 85% at 84% 112%, rgb(220 38 38 / 0.8) 0%, rgb(127 29 29 / 0) 60%),
+    radial-gradient(80% 75% at 8% 106%, rgb(255 255 255 / 0.14) 0%, rgb(127 29 29 / 0) 55%);
 }
 
 /* Light type over the red canvas; the reversed ink splash keeps its dark background and light copy */
@@ -1931,17 +1931,17 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   color: #8a1418;
 }
 
-/* Micro-grain over the red canvas — keeps large flat areas from banding */
+/* Fine film grain over the red canvas — reads as material, not noise; also defeats banding */
 .ea-hero::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.18;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='eaGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23eaGrain)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='eaGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.28' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23eaGrain)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
 }
 
 /* The grid is feathered: strongest in the centre, fading to the page colour at the edges */
