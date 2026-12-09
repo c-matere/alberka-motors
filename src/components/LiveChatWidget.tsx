@@ -227,7 +227,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({
 
   if (!isOpen) return null;
 
-  const waFallbackHref = `https://wa.me/254180423075?text=${encodeURIComponent(
+  const waFallbackHref = `https://wa.me/254790890856?text=${encodeURIComponent(
     activeVehicleLabel
       ? `Hello Alberka Enterprises, I am inquiring about the ${activeVehicleLabel}.`
       : 'Hello Alberka Enterprises, I am inquiring from your website.'

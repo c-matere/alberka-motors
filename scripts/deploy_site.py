@@ -17,6 +17,8 @@ VPS_HOST = "169.58.169.64"
 VPS_USER = "root"
 VPS_KEY_PATH = r"C:\Users\ADMIN\.ssh\smart_team.pem"
 REMOTE_DIST_PATH = "/home/ec2-user/alberka-motors/dist"
+REMOTE_STAGING_PATH = "/home/ec2-user/alberka-motors/dist_new"
+REMOTE_OLD_PATH = "/home/ec2-user/alberka-motors/dist_old"
 NGINX_DIR = os.path.join(ROOT_DIR, "deploy", "nginx")
 CF_ZONE_ID = "35b136dc268c7a8ad91b149b8c325e8c"
 
@@ -32,7 +34,7 @@ def get_cloudflare_token():
 def build():
     print("[*] Running npm run build...")
     env = os.environ.copy()
-    env["NODE_OPTIONS"] = "--max-old-space-size=4096"
+    env["NODE_OPTIONS"] = "--max-old-space-size=1536"
     res = subprocess.run(["npm.cmd", "run", "build"], cwd=ROOT_DIR, capture_output=True, text=True, env=env)
     if res.returncode != 0:
         print("[!] Build failed:")
@@ -66,11 +68,16 @@ def deploy():
         sys.exit(1)
 
     print("[*] Extracting dist and reloading nginx on VPS...")
+    # Extract into staging first, then swap, so nginx/CF never see a half-written dist.
     remote_commands = (
-        f"rm -rf {REMOTE_DIST_PATH} && mkdir -p {REMOTE_DIST_PATH} && "
-        f"tar -xzf {remote_tar} -C {REMOTE_DIST_PATH} && rm -f {remote_tar} && "
-        f"chown -R ec2-user:ec2-user {REMOTE_DIST_PATH} && "
-        f"chmod -R 755 {REMOTE_DIST_PATH} && nginx -s reload"
+        f"rm -rf {REMOTE_STAGING_PATH} {REMOTE_OLD_PATH} && mkdir -p {REMOTE_STAGING_PATH} && "
+        f"tar -xzf {remote_tar} -C {REMOTE_STAGING_PATH} && rm -f {remote_tar} && "
+        f"test -s {REMOTE_STAGING_PATH}/index.html && "
+        f"chown -R ec2-user:ec2-user {REMOTE_STAGING_PATH} && "
+        f"chmod -R 755 {REMOTE_STAGING_PATH} && "
+        f"mv {REMOTE_DIST_PATH} {REMOTE_OLD_PATH} && "
+        f"mv {REMOTE_STAGING_PATH} {REMOTE_DIST_PATH} && "
+        f"rm -rf {REMOTE_OLD_PATH} && nginx -s reload"
     )
     ssh_cmd = [
         "ssh.exe",
@@ -129,43 +136,6 @@ def deploy_nginx():
         sys.exit(1)
     print("[✓] Payload reverse proxy active (nginx -t passed, config reloaded)")
 
-def sync_cms_vehicles():
-    """Create any live-catalogue vehicles missing from Payload (never overwrites edits)."""
-    print("[*] Aligning Payload vehicle inventory with the live catalogue...")
-    uploads = [
-        (os.path.join(ROOT_DIR, "src", "data", "vehicles.ts"),
-         "/home/ec2-user/alberka-motors/src/data/vehicles.ts"),
-        (os.path.join(ROOT_DIR, "cms", "sync-vehicles.ts"),
-         "/home/ec2-user/alberka-motors/cms/sync-vehicles.ts"),
-    ]
-    for local_path, remote_path in uploads:
-        res = subprocess.run(
-            ["scp.exe", "-i", VPS_KEY_PATH, "-o", "StrictHostKeyChecking=no",
-             local_path, f"{VPS_USER}@{VPS_HOST}:{remote_path}"],
-            capture_output=True, text=True,
-        )
-        if res.returncode != 0:
-            print(f"[!] scp failed for {local_path}: {res.stderr}")
-            sys.exit(1)
-
-    remote_commands = (
-        "cd /home/ec2-user/alberka-motors/cms && "
-        "chown -R ec2-user:ec2-user /home/ec2-user/alberka-motors/src/data/vehicles.ts "
-        "/home/ec2-user/alberka-motors/cms/sync-vehicles.ts && "
-        "./node_modules/.bin/tsx sync-vehicles.ts"
-    )
-    res = subprocess.run(
-        ["ssh.exe", "-i", VPS_KEY_PATH, "-o", "StrictHostKeyChecking=no",
-         f"{VPS_USER}@{VPS_HOST}", remote_commands],
-        capture_output=True, text=True,
-    )
-    if res.returncode != 0:
-        print("[!] CMS vehicle sync failed:")
-        print(res.stderr or res.stdout)
-        sys.exit(1)
-    print(res.stdout.strip())
-    print("[✓] Payload vehicle inventory aligned with the live catalogue")
-
 def purge_cf():
     token = get_cloudflare_token()
     if not token:
@@ -194,6 +164,5 @@ if __name__ == "__main__":
     build()
     deploy()
     deploy_nginx()
-    sync_cms_vehicles()
     purge_cf()
     print("\n[✓] FULL DEPLOYMENT PIPELINE COMPLETE!")

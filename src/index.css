@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@keyframes director-star-turn {
+  to { transform: rotate(360deg); }
+}
+
+.director-star {
+  transform-origin: center;
+  animation: director-star-turn 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .director-star { animation: none; }
+}
+
 /* Docs and one-off maintenance scripts are not app sources — scanning them
    generates dead utility classes (including legacy pink accents). */
 @source not "../AIRBNB_DESIGN.md";
@@ -107,6 +120,14 @@ body {
   width: 100%;
 }
 
+/* The Elias editorial hero is embedded below the site navbar; suppress its own bar. */
+[data-slot='elias'] .ea-nav {
+  display: none;
+}
+[data-slot='elias'] .ea-hero {
+  --ea-nav-h: 0px;
+}
+
 /* The minimalist hero is embedded under the site navbar; drop its own header and viewport-height offset. */
 .minimalist-embedded {
   height: calc(100svh - 5rem);
@@ -134,7 +155,8 @@ body {
   max-width: none;
   object-fit: contain;
   object-position: bottom;
-  scale: 1.04;
+  transform-origin: bottom center;
+  scale: 1.18;
 }
 /* Keep this variant on the site palette and within narrow viewports */
 .minimalist-embedded .bg-yellow-400\/90 {

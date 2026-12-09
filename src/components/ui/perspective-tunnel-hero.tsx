@@ -364,13 +364,13 @@ export default function PerspectiveTunnelHero({
         {/* Secondary Clean Actions Row */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
           <a
-            href="https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20am%20inquiring%20about%20your%20verified%20Japanese%20import%20stock."
+            href="https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20am%20inquiring%20about%20your%20verified%20Japanese%20import%20stock."
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs font-semibold text-[#222222] hover:text-[#DC2626] inline-flex items-center gap-1.5 transition-colors cursor-pointer py-1 px-3 rounded-full hover:bg-white/80"
           >
             <MessageCircle className="w-3.5 h-3.5 text-[#DC2626]" />
-            <span>Showroom Concierge (0180 423 075)</span>
+            <span>Showroom Concierge (0786 000040)</span>
           </a>
         </div>
 

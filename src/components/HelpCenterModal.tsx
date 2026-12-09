@@ -270,8 +270,8 @@ export const HelpCenterModal: React.FC<HelpCenterModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-4 bg-white border border-zinc-200 rounded-xl space-y-1">
                   <span className="text-[10px] font-mono text-zinc-500 uppercase font-semibold">Direct Phone</span>
-                  <a href="tel:0180423075" className="text-sm font-mono font-bold text-zinc-950 hover:text-red-600 block">
-                    0180 423 075
+                  <a href="tel:0786000040" className="text-sm font-mono font-bold text-zinc-950 hover:text-red-600 block">
+                    0786 000040
                   </a>
                   <span className="text-[11px] text-zinc-500">Call anytime during showroom hours</span>
                 </div>
@@ -286,13 +286,13 @@ export const HelpCenterModal: React.FC<HelpCenterModalProps> = ({
               </div>
 
               <a
-                href={`https://wa.me/${settings?.whatsappNumber || '254180423075'}?text=${encodeURIComponent('Hello Alberka Enterprises Support, I have an inquiry regarding vehicles in stock.')}`}
+                href={`https://wa.me/${settings?.whatsappNumber || '254790890856'}?text=${encodeURIComponent('Hello Alberka Enterprises Support, I have an inquiry regarding vehicles in stock.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3 px-4 bg-[#222222] hover:bg-black text-white font-medium text-xs sm:text-sm rounded-full shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
-                <span>Chat Directly on WhatsApp Desk (+254 180 423 075)</span>
+                <span>Chat Directly on WhatsApp Desk (+254 790 890856)</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>

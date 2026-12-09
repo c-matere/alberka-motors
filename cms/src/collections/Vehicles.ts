@@ -248,7 +248,7 @@ export const Vehicles: CollectionConfig = {
                 {
                   name: 'chassisNo',
                   type: 'text',
-                  required: true,
+                  required: false,
                   label: 'Chassis / Frame No',
                   admin: {
                     placeholder: 'e.g. 6AA-AXAH54-0018294',
@@ -258,7 +258,7 @@ export const Vehicles: CollectionConfig = {
                 {
                   name: 'modelCode',
                   type: 'text',
-                  required: true,
+                  required: false,
                   label: 'Model Code',
                   admin: {
                     placeholder: 'e.g. 6AA-AXAH54',
@@ -842,6 +842,26 @@ export const Vehicles: CollectionConfig = {
                 },
               ],
             },
+          ],
+        },
+        {
+          label: 'Editorial Story (CMS Source)',
+          fields: [
+            { name: 'kicker', type: 'text', label: 'Kicker' },
+            { name: 'hubId', type: 'text', label: 'Model Hub ID' },
+            { name: 'originalPriceKes', type: 'number', label: 'Original Price (KES)' },
+            { name: 'discountPercent', type: 'number', label: 'Discount Percent' },
+            { name: 'power', type: 'text', label: 'Power' },
+            { name: 'torque', type: 'text', label: 'Torque' },
+            { name: 'exteriorGrade', type: 'text', label: 'Exterior Grade' },
+            { name: 'equipmentRemarks', type: 'text', label: 'Equipment Remarks' },
+            { name: 'colors', type: 'json', label: 'Colour Swatches (JSON)' },
+            { name: 'closerLookPoints', type: 'json', label: 'Closer Look Points (JSON)' },
+            { name: 'editorialFeatures', type: 'json', label: 'Editorial Features (JSON)' },
+            { name: 'chapters', type: 'json', label: 'Story Chapters (JSON)' },
+            { name: 'specifications', type: 'json', label: 'Specifications (JSON)' },
+            { name: 'workshopProtocol', type: 'json', label: 'Workshop Protocol (JSON)' },
+            { name: 'equipmentChecklist', type: 'json', label: 'Equipment Checklist (JSON)' },
           ],
         },
       ],

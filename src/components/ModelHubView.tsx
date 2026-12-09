@@ -32,7 +32,7 @@ export const ModelHubView: React.FC<ModelHubViewProps> = ({
     const text = encodeURIComponent(
       `Hello Alberka Enterprises, I am interested in sourcing a specific grade/trim of the ${currentHub.name} directly from Japanese auctions. Please advise on available auction units and CIF Mombasa pricing.`
     );
-    window.open(`https://wa.me/254180423075?text=${text}`, '_blank');
+    window.open(`https://wa.me/254790890856?text=${text}`, '_blank');
   };
 
   return (

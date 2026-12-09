@@ -55,6 +55,21 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(10);
+
+  const scrollToInventoryTop = () => {
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById('inventory');
+      const top = el
+        ? el.getBoundingClientRect().top + window.scrollY - 88
+        : 0;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+  };
+
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    scrollToInventoryTop();
+  };
   const [heroBudget, setHeroBudget] = useState<string>('');
 
   // Apply filters submitted from the home-page hero search bar
@@ -150,7 +165,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
       manual: vehicles.filter((v) => v.transmission.toLowerCase().includes('manual') || v.transmission.toLowerCase().includes('mt')).length,
       '4wd': vehicles.filter((v) => v.drivetrain.toLowerCase().includes('4wd') || v.drivetrain.toLowerCase().includes('awd') || v.drivetrain.toLowerCase().includes('4x4')).length,
       electric: vehicles.filter((v) => v.fuelType.toLowerCase().includes('electric') || v.fuelType.toLowerCase().includes('ev')).length,
-      sunroof: vehicles.filter((v) => v.options?.sunroof === true || v.sbtOptions?.sunroof === true || (v.features && v.features.some((f) => f.toLowerCase().includes('sunroof') || f.toLowerCase().includes('moonroof')))).length,
+      sunroof: vehicles.filter((v) => v.options?.sunroof === true).length,
       diesel: vehicles.filter((v) => v.fuelType.toLowerCase().includes('diesel')).length,
       kei: vehicles.filter((v) => v.category === 'compact' || v.category === 'van' || v.bodyType.toLowerCase().includes('kei') || v.engine.toLowerCase().includes('660') || (parseInt(v.engine) > 0 && parseInt(v.engine) <= 1200)).length,
     };
@@ -227,7 +242,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
           return v.fuelType.toLowerCase().includes('electric') || v.fuelType.toLowerCase().includes('ev');
         }
         if (activeCategory === 'sunroof') {
-          return v.options?.sunroof === true || v.sbtOptions?.sunroof === true || (v.features && v.features.some((f) => f.toLowerCase().includes('sunroof') || f.toLowerCase().includes('moonroof')));
+          return v.options?.sunroof === true;
         }
         if (activeCategory === 'diesel') {
           return v.fuelType.toLowerCase().includes('diesel');
@@ -576,13 +591,13 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
   );
 
   return (
-    <section className="w-full bg-[#f7f7f7] text-[#222222] relative min-h-screen">
+    <section id="inventory" className="w-full bg-[#f7f7f7] text-[#222222] relative min-h-screen scroll-mt-24">
       
       {/* 1. Header Banner */}
       <div className="pt-10 sm:pt-14 pb-6 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 max-w-[1920px] 2xl:max-w-[2160px] mx-auto text-left space-y-2 border-b border-[#ebebeb]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#DC2626] font-bold block mb-1">
+            <span className="font-sans text-[10.5px] uppercase tracking-[0.22em] text-[#DC2626] font-bold block mb-1">
               {pageData?.badge || 'VERIFIED INVENTORY · SBT JAPAN DIRECT SOURCED'}
             </span>
             <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-[#222222] tracking-tight leading-tight">
@@ -775,7 +790,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   {/* Center: Page numbers & Previous / Next */}
                   <div className="flex items-center gap-1.5">
                     <button
-                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      onClick={() => goToPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
                       className="px-3 py-1.5 rounded-lg border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#222222] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-medium"
                       aria-label="Previous page"
@@ -786,7 +801,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                       <button
                         key={page}
-                        onClick={() => setCurrentPage(page)}
+                        onClick={() => goToPage(page)}
                         className={`w-8 h-8 rounded-lg font-semibold text-xs flex items-center justify-center transition-all cursor-pointer ${
                           currentPage === page
                             ? 'bg-[#222222] text-white shadow-xs'
@@ -798,7 +813,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                     ))}
 
                     <button
-                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                      onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
                       className="px-3 py-1.5 rounded-lg border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#222222] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-medium"
                       aria-label="Next page"
@@ -814,7 +829,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                       value={itemsPerPage}
                       onChange={(e) => {
                         setItemsPerPage(Number(e.target.value));
-                        setCurrentPage(1);
+                        goToPage(1);
                       }}
                       className="bg-[#f7f7f7] border border-[#ebebeb] rounded-lg px-2.5 py-1 text-xs font-mono text-[#222222] focus:outline-none cursor-pointer"
                     >
@@ -871,7 +886,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
               </div>
 
               <a
-                href="https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20am%20looking%20to%20order%20a%20specific%20vehicle%20from%20Japanese%20auctions.%20Please%20guide%20me%20on%20the%20process."
+                href="https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20am%20looking%20to%20order%20a%20specific%20vehicle%20from%20Japanese%20auctions.%20Please%20guide%20me%20on%20the%20process."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#222222] hover:bg-black text-white py-3 px-6 text-xs sm:text-sm font-medium shrink-0 inline-flex items-center gap-2 w-full md:w-auto justify-center rounded-full shadow-sm hover:shadow transition-all"

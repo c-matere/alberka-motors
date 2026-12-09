@@ -92,7 +92,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
         { label: 'Glass Roof', val: false },
         { label: 'Roof Carrier / Base', val: false },
         { label: 'Roof Box', val: false },
-        { label: 'Back Tire Carrier', val: vehicle.modelCode?.includes('GRJ120') || vehicle.name.includes('Prado') },
+        { label: 'Back Tire Carrier', val: vehicle.name.includes('Prado') },
         { label: 'Slide Glass', val: false },
         { label: 'High Roof', val: false },
       ],
@@ -182,7 +182,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 Direct Japanese Import • {vehicle.status}
               </span>
               <span className="text-xs font-mono text-zinc-500 font-semibold">
-                SBT Ref: {vehicle.sbtStockId || `SBT-${vehicle.stockNo}`}
+                Stock ID: {vehicle.sbtStockId || vehicle.stockNo}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 mb-2">
@@ -270,22 +270,18 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             {/* Quick SBT Metrics Grid */}
             <div className="p-4 mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left bg-zinc-50 border border-zinc-200 rounded-xl">
               <div>
-                <span className="text-xs text-zinc-600 block mb-1">Model Code</span>
+                <span className="text-xs text-zinc-600 block mb-1">Steering / Year</span>
                 <span className="font-mono font-bold text-xs sm:text-sm text-zinc-950 truncate block">
-                  {vehicle.modelCode}
+                  {vehicle.steering}
                 </span>
-                <span className="text-[11px] text-zinc-500 font-mono">{vehicle.steering} • {vehicle.year}</span>
+                <span className="text-[11px] text-zinc-500 font-mono">{vehicle.year}</span>
               </div>
               <div>
                 <span className="text-xs text-zinc-600 block mb-1">Auction Condition</span>
                 <span className="font-semibold text-sm text-zinc-950">Grade {vehicle.auctionGrade}</span>
-                <span className="text-[11px] text-zinc-500 block">{vehicle.auctionHall}</span>
+                {/* Auction hall hidden - not applicable to most listings */}
               </div>
-              <div>
-                <span className="text-xs text-zinc-600 block mb-1">M3 Freight Volume</span>
-                <span className="font-mono font-bold text-sm text-zinc-950">{vehicle.m3 || '14.5 m³'}</span>
-                <span className="text-[11px] text-zinc-500 block">SBT Shipping Spec</span>
-              </div>
+              {/* M3 freight volume hidden - not applicable to most listings */}
               <div>
                 <span className="text-xs text-zinc-600 block mb-1">Delivered Price</span>
                 <span className="font-mono font-bold text-sm text-zinc-950">KES {vehicle.priceKes.toLocaleString()}</span>
@@ -397,17 +393,14 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   <span className="text-zinc-600">Make</span>
                   <span className="font-bold text-zinc-950">TOYOTA</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-zinc-200">
-                  <span className="text-zinc-600">Model</span>
-                  <span className="font-bold text-zinc-950">{vehicle.modelCode}</span>
-                </div>
+                {/* Model code hidden - not applicable to most listings */}
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Grade / Edition</span>
                   <span className="font-semibold text-zinc-950">{vehicle.sbtGrade || vehicle.auctionGrade}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Engine Size & Code</span>
-                  <span className="font-semibold text-zinc-950">{vehicle.engine} ({vehicle.engineCode})</span>
+                  <span className="font-semibold text-zinc-950">{vehicle.engine}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Year / Month (Reg.)</span>
@@ -466,9 +459,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                     <span className="text-[11px] text-zinc-500 uppercase tracking-wider block font-semibold">
                       Total CIF Mombasa Port (SBT Invoice)
                     </span>
-                    <span className="text-2xl font-mono font-bold text-zinc-950">
-                      ${(vehicle.totalCifUsd || 14046).toLocaleString()} USD
-                    </span>
+                    {/* Total CIF hidden - not applicable to most listings */}
                     <span className="text-xs text-zinc-600 block mt-0.5">
                       Showroom Location: <strong className="text-zinc-950">{vehicle.inventoryLocation || 'Ganjoni Showroom, Mombasa'}</strong>
                     </span>
@@ -487,30 +478,12 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs">
-                  <div className="flex justify-between py-2 border-b border-zinc-200">
-                    <span className="text-zinc-600 font-medium">Vehicle Price (FOB Japan)</span>
-                    <span className="font-mono font-bold text-zinc-950">${(vehicle.priceUsd || 11690).toLocaleString()} USD</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-zinc-200">
-                    <span className="text-zinc-600 font-medium">Freight Amount (RoRo to Mombasa)</span>
-                    <span className="font-mono font-bold text-zinc-950">${(vehicle.freightUsd || 1900).toLocaleString()} USD</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-zinc-200">
-                    <span className="text-zinc-600 font-medium">Vanning Amount</span>
-                    <span className="font-mono font-bold text-zinc-950">${(vehicle.vanningUsd || 0).toLocaleString()} USD</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-zinc-200">
-                    <span className="text-zinc-600 font-medium">Inspection Amount (QISJ / JEVIC)</span>
-                    <span className="font-mono font-bold text-zinc-950">${(vehicle.inspectionUsd || 250).toLocaleString()} USD</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-zinc-200">
-                    <span className="text-zinc-600 font-medium">Insurance Amount (Marine Transit)</span>
-                    <span className="font-mono font-bold text-zinc-950">${(vehicle.insuranceUsd || 206).toLocaleString()} USD</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-zinc-200">
-                    <span className="text-zinc-600 font-medium">M3 Freight Shipping Volume</span>
-                    <span className="font-mono font-bold text-zinc-950">{vehicle.m3}</span>
-                  </div>
+                  {/* Vehicle Price (FOB Japan) hidden - not applicable to most listings */}
+                  {/* Freight Amount (RoRo to Mombasa) hidden - not applicable to most listings */}
+                  {/* Vanning Amount hidden - not applicable to most listings */}
+                  {/* Inspection Amount (QISJ / JEVIC) hidden - not applicable to most listings */}
+                  {/* Insurance Amount (Marine Transit) hidden - not applicable to most listings */}
+                  {/* M3 Freight Shipping Volume hidden - not applicable to most listings */}
                 </div>
 
                 <div className="p-3 bg-zinc-100/70 rounded-lg border border-zinc-200 text-xs text-zinc-600 space-y-1">
@@ -523,17 +496,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             {/* Tab 2: Dimensions & M3 Shipping Specifications */}
             {specTab === 'dimensions' && (
               <div className="space-y-4">
-                <div className="p-3 bg-white rounded-lg border border-zinc-200 flex items-center justify-between">
-                  <div>
-                    <span className="text-xs text-zinc-600 font-semibold uppercase tracking-wider block">
-                      SBT Japan Shipping Volume
-                    </span>
-                    <span className="text-xl font-bold font-mono text-zinc-950">{vehicle.m3}</span>
-                  </div>
-                  <span className="text-xs text-zinc-500 max-w-[280px] text-right">
-                    Official cubic meter rating used for RoRo freight booking from Yokohama/Nagoya to Mombasa.
-                  </span>
-                </div>
+                {/* SBT shipping volume hidden - not applicable to most listings */}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs">
                   <div className="flex justify-between py-1.5 border-b border-zinc-200">
@@ -735,7 +698,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </button>
 
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
+                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full w-full sm:w-auto inline-flex items-center justify-center shadow-sm transition-all hover:scale-105 active:scale-95"
@@ -768,20 +731,17 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </span>
             </div>
             <h3 className="text-lg font-bold text-zinc-950 mb-1">
-              {vehicle.auctionHall} Auction Sheet & SBT Inspection
+              Auction Sheet & SBT Inspection
             </h3>
             <p className="text-xs text-zinc-600 mb-5 font-mono">
               Grade: {vehicle.auctionGrade} • Interior: {vehicle.interiorGrade}
             </p>
 
             <div className="bg-zinc-50 p-4 rounded-lg text-xs font-mono space-y-2 border border-zinc-200">
+              {/* Auction hall hidden - not applicable to most listings */}
               <div className="flex justify-between border-b border-zinc-200 pb-1.5">
-                <span className="text-zinc-600">Auction Hall:</span>
-                <span className="text-zinc-950 font-bold">{vehicle.auctionHall} (Japan)</span>
-              </div>
-              <div className="flex justify-between border-b border-zinc-200 pb-1.5">
-                <span className="text-zinc-600">Stock No / SBT Ref:</span>
-                <span className="text-zinc-950 font-bold">{vehicle.stockNo} / {vehicle.sbtStockId || `SBT-${vehicle.stockNo}`}</span>
+                <span className="text-zinc-600">Stock ID:</span>
+                <span className="text-zinc-950 font-bold">{vehicle.sbtStockId || vehicle.stockNo}</span>
               </div>
               <div className="flex justify-between border-b border-zinc-200 pb-1.5">
                 <span className="text-zinc-600">Auction Score:</span>
@@ -803,7 +763,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
 
             <div className="mt-5 flex justify-end">
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Motors,%20please%20send%20the%20original%20scanned%20Japanese%20auction%20sheet%20PDF%20for%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo}).`}
+                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Motors,%20please%20send%20the%20original%20scanned%20Japanese%20auction%20sheet%20PDF%20for%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo}).`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full transition-all inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 cursor-pointer"

@@ -1,5 +1,5 @@
 import React from 'react';
-import MinimalistAlberka from './ui/minimalist-alberka'
+import EliasAlberka from './ui/elias-alberka'
 import {
   ArrowRight,
   Banknote,
@@ -42,7 +42,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
 }) => {
   return (
     <section className="w-full bg-white text-[#222222]">
-      <MinimalistAlberka />
+      <EliasAlberka />
 
       {/* 2. Quiet White Gallery Wall Letter */}
       <div id="ceo-message" className="max-w-[1040px] mx-auto py-12 sm:py-16 px-5 sm:px-8 scroll-mt-24">

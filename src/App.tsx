@@ -842,8 +842,6 @@ export function App() {
         onNavigate={handleNavigate}
         onBackToInventory={() => handleNavigate('inventory')}
         onBackToJournal={() => handleNavigate('blog')}
-        favoritesCount={favorites.length}
-        onOpenFavorites={() => setFavoritesModalOpen(true)}
         onOpenWhispers={() => {
           setWhispersVehicleId(selectedVehicle?.id);
           setWhispersDrawerOpen(true);

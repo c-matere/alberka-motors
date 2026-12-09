@@ -7,8 +7,8 @@
   "engineCode": "FB20 (2.0L DOHC 16-Valve Boxer Petrol)",
   "name": "Subaru XV 2019 Black",
   "moniker": "Symmetrical AWD Adventure Crossover with EyeSight",
-  "essenceQuote": "🚘 SUBARU XV – 2019 MODEL 🚘\n✨ Sporty • AWD Confidence • Adventure-Ready ✨\n🔹 Model: 2019 Subaru XV\n🔹 Mileage: 102,000 km\n🔹 Engine Capacity: 1990cc Petrol Engine\n🔹 Color: Sleek Black\n🔹 Condition: Super Clean, Mechanically Sound – Ready for the Road\n📍 Available at Alberka Enterprises Ltd – Mombasa\n📞 Contact us today for viewing, pricing, and booking.",
-  "kicker": "2019 Model · GT7 Symmetrical AWD · 102,000 KM · Mombasa Stock",
+  "essenceQuote": "🚘 SUBARU XV – 2019 MODEL 🚘\n✨ Sporty • AWD Confidence • Adventure-Ready ✨\n🔹 Model: 2019 Subaru XV\n🔹 Mileage: 102,225 km\n🔹 Engine Capacity: 1990cc Petrol Engine\n🔹 Color: Sleek Black\n🔹 Condition: Super Clean, Mechanically Sound – Ready for the Road\n📍 Available at Alberka Enterprises Ltd – Mombasa\n📞 Contact us today for viewing, pricing, and booking.",
+  "kicker": "2019 Model · GT7 Symmetrical AWD · 102,225 KM · Mombasa Stock",
   "tagline": "Subaru XV 2019 · 2.0i-L EyeSight Symmetrical AWD · Crystal Black Silica · Lineartronic CVT",
   "priceKes": 3150000,
   "originalPriceKes": 3450000,
@@ -25,7 +25,7 @@
   "year": 2019,
   "registrationMonth": "07",
   "manufactureYearMonth": "2019 / 07",
-  "mileageKm": 102000,
+  "mileageKm": 102225,
   "steering": "RHD",
   "category": "suv",
   "bodyType": "SUV / Crossover",
@@ -282,7 +282,7 @@
         },
         {
           "label": "Mileage",
-          "value": "102,000 KM"
+          "value": "102,225 KM"
         }
       ]
     }

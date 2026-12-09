@@ -31,7 +31,7 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({
     const msg = encodeURIComponent(
       `Hello Alberka Enterprises, my name is ${testDriveData.name} (${testDriveData.phone}). I would like to book a private test drive for the ${testDriveData.carName} at your showroom next to Ganjoni Primary School, Mombasa on ${testDriveData.preferredDate || 'the earliest available date'} (${testDriveData.timeSlot}).`
     );
-    window.open(`https://wa.me/254180423075?text=${msg}`, '_blank');
+    window.open(`https://wa.me/254790890856?text=${msg}`, '_blank');
     setBookingSuccess(true);
   };
 
@@ -70,7 +70,7 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({
                   <h2 className="text-2xl sm:text-4xl font-bold text-[#222222] tracking-tight">Main Showroom & Inspection Bay</h2>
                 </div>
                 <span className="font-mono text-xs bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] px-3 py-1 rounded-full font-bold self-start sm:self-center">
-                  EST. 2000 · DIRECT IMPORTER
+                  EST. 2008 · DIRECT IMPORTER
                 </span>
               </div>
 
@@ -96,8 +96,8 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({
                     <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
                     <span>ENQUIRY HELPLINE</span>
                   </div>
-                  <a href="tel:0180423075" className="font-mono text-base font-bold text-[#222222] hover:text-[#DC2626] block transition-colors">
-                    0180 423 075
+                  <a href="tel:0786000040" className="font-mono text-base font-bold text-[#222222] hover:text-[#DC2626] block transition-colors">
+                    0786 000040
                   </a>
                   <span className="text-[11px] text-[#6a6a6a] block">WhatsApp & Calls 24/7</span>
                 </div>
@@ -165,7 +165,7 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({
                   </a>
                 </div>
                 <a
-                  href={`https://wa.me/254180423075?text=${encodeURIComponent('Hello Alberka Enterprises, I would like directions to visit your showroom next to Ganjoni Primary School, Mombasa.')}`}
+                  href={`https://wa.me/254790890856?text=${encodeURIComponent('Hello Alberka Enterprises, I would like directions to visit your showroom next to Ganjoni Primary School, Mombasa.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 text-xs sm:text-sm rounded-xl shadow-md transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"

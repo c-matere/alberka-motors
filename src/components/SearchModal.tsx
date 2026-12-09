@@ -61,7 +61,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       v.drivetrain.toLowerCase().includes(q) ||
       v.fuelType.toLowerCase().includes(q) ||
       v.bodyType.toLowerCase().includes(q) ||
-      v.auctionHall.toLowerCase().includes(q) ||
       v.year.toString().includes(q)
     );
   });

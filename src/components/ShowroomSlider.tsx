@@ -334,9 +334,7 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
                   </span>
                 </div>
 
-                <div className="text-xs text-[#6a6a6a] font-mono">
-                  Auction: <span className="text-[#222222] font-bold">{activeVehicle.auctionHall}</span>
-                </div>
+                {/* Auction hall hidden - not applicable to most listings */}
               </div>
 
               {/* Model Name & Tagline */}
@@ -402,7 +400,7 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
                   </button>
 
                   <a
-                    href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(activeVehicle.name)}%20(${activeVehicle.stockNo})%20priced%20at%20KES%20${activeVehicle.priceKes.toLocaleString()}.`}
+                    href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(activeVehicle.name)}%20(${activeVehicle.stockNo})%20priced%20at%20KES%20${activeVehicle.priceKes.toLocaleString()}.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-2.5 px-5 text-xs rounded-full w-full sm:w-auto inline-flex items-center justify-center font-semibold bg-white border border-[#ebebeb] hover:bg-[#f7f7f7] text-[#222222] transition-colors"
@@ -505,7 +503,7 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
               </span>
               <span className="text-zinc-600 hidden sm:inline">|</span>
               <span className="text-xs text-zinc-300 font-mono hidden md:inline truncate">
-                Grade {activeVehicle.auctionGrade} · {activeVehicle.auctionHall}
+                Grade {activeVehicle.auctionGrade}
               </span>
             </div>
 
@@ -585,7 +583,7 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
 
               <div className="flex items-center gap-2">
                 <a
-                  href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(activeVehicle.name)}%20(${activeVehicle.stockNo})%20priced%20at%20KES%20${activeVehicle.priceKes.toLocaleString()}.`}
+                  href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(activeVehicle.name)}%20(${activeVehicle.stockNo})%20priced%20at%20KES%20${activeVehicle.priceKes.toLocaleString()}.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost !py-2 !px-3.5 text-xs font-medium"

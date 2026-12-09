@@ -30,9 +30,9 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
     <button
       type="button"
       onClick={handleClick}
-      aria-label={isOpen ? 'Close live chat' : 'Chat live with Alberka Motors'}
+      aria-label={isOpen ? 'Close chat' : 'Chat with us'}
       aria-expanded={isOpen}
-      title="Chat live with Alberka Enterprises (0180 423 075)"
+      title="Chat with us - AI help, or talk to our Mombasa team"
       className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:bottom-8 right-3.5 sm:right-6 z-40 bg-[#222222] hover:bg-black text-white font-medium px-4 py-2.5 rounded-full shadow-[0_6px_20px_rgba(0,0,0,0.28)] border border-white/10 flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer text-xs group"
     >
       <div className="relative flex items-center justify-center">
@@ -50,7 +50,7 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
         )}
       </div>
       <span className="text-xs font-semibold tracking-tight text-white drop-shadow-sm">
-        {isOpen ? 'Close Chat' : 'Chat Live'}
+        {isOpen ? 'Close Chat' : 'ChatUs'}
       </span>
       {!isOpen && unreadCount > 0 && (
         <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-bold leading-none">

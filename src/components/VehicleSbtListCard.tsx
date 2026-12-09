@@ -99,9 +99,9 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
       return;
     }
     const message = encodeURIComponent(
-      `Hello Alberka Enterprises, I am interested in the ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.stockNo}, SBT Ref: ${vehicle.sbtStockId || vehicle.stockNo}) listed for KES ${vehicle.priceKes.toLocaleString()}. Please share more details and availability.`
+      `Hello Alberka Enterprises, I am interested in the ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.stockNo}, Stock ID: ${vehicle.sbtStockId || vehicle.stockNo}) listed for KES ${vehicle.priceKes.toLocaleString()}. Please share more details and availability.`
     );
-    window.open(`https://wa.me/254180423075?text=${message}`, '_blank');
+    window.open(`https://wa.me/254790890856?text=${message}`, '_blank');
   };
 
   // Format engine summary displacement to prevent grid squeezing
@@ -204,14 +204,10 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
             </span>
             {vehicle.sbtStockId && (
               <span className="font-mono text-[11px] font-normal text-[#6a6a6a] bg-[#f7f7f7] border border-[#ebebeb] px-2.5 py-0.5 rounded-full">
-                SBT Ref: {vehicle.sbtStockId}
+                Stock ID: {vehicle.sbtStockId || vehicle.stockNo}
               </span>
             )}
-            {vehicle.modelCode && (
-              <span className="font-mono text-[11px] font-normal text-[#6a6a6a] hidden sm:inline">
-                Code: {vehicle.modelCode}
-              </span>
-            )}
+            {/* Model code hidden - not applicable to most listings */}
             <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#222222] bg-[#f7f7f7] border border-[#ebebeb] px-2.5 py-0.5 rounded-full">
               <CheckCircle2 className="w-3 h-3 text-[#222222]" />
               <span>JEVIC Verified</span>

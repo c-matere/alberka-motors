@@ -64,7 +64,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
     const message = encodeURIComponent(
       `Hello Alberka Enterprises,\n\nI would like to schedule a Private Test Drive:\n• Name: ${testDriveData.name}\n• Phone: ${testDriveData.phone}\n• Vehicle: ${testDriveData.carName}\n• Location: Next to Ganjoni Primary School, Mombasa\n• Preferred Slot: ${testDriveData.timeSlot}`
     );
-    window.open(`https://wa.me/254180423075?text=${message}`, '_blank');
+    window.open(`https://wa.me/254790890856?text=${message}`, '_blank');
     setBookingSuccess(true);
   };
 
@@ -98,7 +98,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
               <h3 className="text-xl sm:text-2xl font-semibold text-[#222222] tracking-tight">Main Showroom & Inspection Bay</h3>
             </div>
             <span className="font-mono text-xs bg-[#f7f7f7] border border-[#ebebeb] text-[#222222] px-3 py-1 rounded-full font-medium self-start sm:self-center">
-              EST. 2000 · DIRECT IMPORTER
+              EST. 2008 · DIRECT IMPORTER
             </span>
           </div>
 
@@ -125,8 +125,8 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
                 <Phone className="w-3.5 h-3.5 text-[#222222]" />
                 <span>ENQUIRY HELPLINE</span>
               </div>
-              <a href={`tel:${(settings?.phone || '+254 180 423 075').replace(/\s+/g, '')}`} className="font-mono text-base font-semibold text-[#222222] hover:underline block transition-colors">
-                {settings?.phone || '+254 180 423 075'}
+              <a href={`tel:${(settings?.phone || '+254 790 890856').replace(/\s+/g, '')}`} className="font-mono text-base font-semibold text-[#222222] hover:underline block transition-colors">
+                {settings?.phone || '+254 790 890856'}
               </a>
               <span className="text-[11px] text-[#6a6a6a] block">WhatsApp & Calls 24/7</span>
             </div>
@@ -226,7 +226,7 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
               </a>
             </div>
             <a
-              href={`https://wa.me/${settings?.whatsappNumber || '254180423075'}?text=${encodeURIComponent('Hello Alberka Enterprises, I would like directions to visit your showroom next to Ganjoni Primary School, Mombasa.')}`}
+              href={`https://wa.me/${settings?.whatsappNumber || '254790890856'}?text=${encodeURIComponent('Hello Alberka Enterprises, I would like directions to visit your showroom next to Ganjoni Primary School, Mombasa.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#222222] hover:bg-black text-white font-medium py-2.5 px-5 text-xs sm:text-sm rounded-full shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"

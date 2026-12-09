@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </button>
 
-          {/* Mobile Quick Search Bar (Airbnb Compact Capsule) */}
+          {/* Mobile Quick Search Bar */}
           <button
             onClick={onOpenSearch}
             className="sm:hidden flex-1 flex items-center gap-2.5 bg-white border border-[#ebebeb] shadow-xs rounded-full px-3.5 py-2 text-left cursor-pointer transition-all ml-1 min-w-0"
@@ -122,10 +122,22 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Search fleet"
           >
             <Search className="w-4 h-4 text-[#DC2626] shrink-0" />
-            <div className="min-w-0 flex-1">
-              <span className="text-[#222222] text-xs font-semibold block truncate">Where to?</span>
-              <span className="text-[#6a6a6a] text-[10px] block truncate">Any car · Verified stock</span>
-            </div>
+            <span className="text-[#222222] text-xs font-semibold truncate">Search</span>
+          </button>
+
+          {/* Mobile Saved Vehicles */}
+          <button
+            onClick={onOpenFavorites}
+            className="sm:hidden w-9 h-9 shrink-0 rounded-full bg-white border border-[#ebebeb] shadow-xs flex items-center justify-center relative cursor-pointer transition-all"
+            title="Saved vehicles"
+            aria-label="Saved vehicles"
+          >
+            <Bookmark className="w-4 h-4 text-[#DC2626]" />
+            {favoritesCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-[#DC2626] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                {favoritesCount}
+              </span>
+            )}
           </button>
 
           {/* Center: Airbnb Tab Navigation with 2px Hof (#222222) Active Underline */}

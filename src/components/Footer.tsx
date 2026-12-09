@@ -134,21 +134,30 @@ export const Footer: React.FC<FooterProps> = ({
                 Next to Ganjoni Primary School, Archbishop Makarios Rd, Mombasa, Kenya
               </p>
               <p className="text-[#6a6a6a]">
-                Direct Line / WhatsApp:{' '}
+                WhatsApp:{' '}
                 <a
-                  href={`https://wa.me/${settings?.whatsappNumber || '254180423075'}`}
+                  href={`https://wa.me/${settings?.whatsappNumber || '254790890856'}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#222222] font-semibold hover:underline"
                 >
-                  0180 423 075
+                  +254 790 890856
+                </a>
+              </p>
+              <p className="text-[#6a6a6a]">
+                Direct Line:{' '}
+                <a
+                  href="tel:0786000040"
+                  className="text-[#222222] font-semibold hover:underline"
+                >
+                  0786 000040
                 </a>
               </p>
 
               {/* Minimal Clean Social Icons */}
               <div className="pt-2 flex items-center gap-2">
                 <a
-                  href={`https://wa.me/${settings?.whatsappNumber || '254180423075'}`}
+                  href={`https://wa.me/${settings?.whatsappNumber || '254790890856'}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 rounded-full bg-white hover:bg-[#222222] hover:text-white border border-[#ebebeb] text-[#222222] flex items-center justify-center transition-all cursor-pointer shadow-2xs"

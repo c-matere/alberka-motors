@@ -1,63 +1,70 @@
-import { VEHICLES, Vehicle } from '../data/vehicles';
+import { Vehicle } from '../data/vehicles';
 
 const PAYLOAD_API_URL = import.meta.env.VITE_PAYLOAD_API_URL || '/api';
 
-const CMS_VEHICLES_QUERY = '/vehicles?limit=100&depth=1';
+const CMS_VEHICLES_QUERY = '/vehicles?limit=200&depth=1';
 
+/**
+ * The CMS is the single source of truth. Every visible vehicle comes from a
+ * Payload document with `publishToSite` enabled; there is no local catalogue.
+ */
 function mapPayloadVehicle(doc: any): Vehicle {
   return {
-    id: doc.slug || doc.id,
-    stockNo: doc.stockNo,
-    sbtStockId: doc.sbtStockId || `SBT-${doc.stockNo}`,
+    id: doc.slug || String(doc.id),
+    stockNo: doc.stockNo || '',
+    sbtStockId: doc.sbtStockId || doc.stockNo || '',
     modelCode: doc.modelCode || 'N/A',
     engineCode: doc.engineCode || 'N/A',
-    name: doc.name,
-    moniker: doc.moniker || doc.name,
+    name: doc.name || '',
+    moniker: doc.moniker || doc.name || '',
     essenceQuote: doc.essenceQuote || '',
     kicker: doc.kicker || 'Verified Import',
     tagline: doc.tagline || '',
     priceKes: doc.priceKes,
+    originalPriceKes: doc.originalPriceKes,
+    discountPercent: doc.discountPercent,
+    hubId: doc.hubId,
     priceUsd: doc.priceUsd,
     freightUsd: doc.freightUsd,
     vanningUsd: doc.vanningUsd,
     inspectionUsd: doc.inspectionUsd,
     insuranceUsd: doc.insuranceUsd,
     totalCifUsd: doc.totalCifUsd,
-    inventoryLocation: doc.inventoryLocation,
-    sbtGrade: doc.sbtGrade,
+    inventoryLocation: doc.inventoryLocation || '',
+    sbtGrade: doc.sbtGrade || '',
     year: doc.year,
     registrationMonth: doc.registrationMonth || '01',
     manufactureYearMonth: doc.manufactureYearMonth || `${doc.year} / 01`,
     mileageKm: doc.mileageKm,
     steering: doc.steering || 'RHD',
-    transmission: doc.transmission,
-    drivetrain: doc.drivetrain,
-    engine: doc.engine,
+    category: doc.category || 'suv',
+    bodyType: doc.bodyType || 'SUV',
+    fuelType: doc.fuelType || 'Petrol',
+    transmission: doc.transmission || 'Automatic',
+    drivetrain: doc.drivetrain || '2WD',
+    engine: doc.engine || 'Factory Standard',
     power: doc.power || 'Factory Standard',
     torque: doc.torque || 'Factory Standard',
     fuelEconomy: doc.fuelEconomy || 'Factory Verified',
-    category: doc.category || 'suv',
-    bodyType: doc.bodyType || 'SUV',
-    fuelType: doc.fuelType || 'Hybrid',
     exteriorColor: doc.exteriorColor || 'Pearl White',
     colorCode: doc.colorCode || '070',
-    interiorColor: doc.interiorColor || 'Standard Leather',
+    interiorColor: doc.interiorColor || 'Standard Interior',
     doors: doc.doors || 5,
     seats: doc.seats || 5,
-    locationYard: doc.locationYard || 'Mombasa Port',
+    locationYard: doc.locationYard || 'Mombasa Showroom',
     dimensions: doc.dimensions || 'Standard',
-    m3: doc.m3 || '14.5 m³',
+    m3: doc.m3 || '',
     wheelbase: doc.wheelbase || '2,690 mm',
     groundClearance: doc.groundClearance || '195 mm',
     curbWeight: doc.curbWeight || '1,650 kg',
     grossWeight: doc.grossWeight || '1,950 kg',
-    maxLoadingCapacity: doc.maxLoadingCapacity,
+    maxLoadingCapacity: doc.maxLoadingCapacity || '',
     fuelTankCapacity: doc.fuelTankCapacity || '55 L',
     auctionGrade: doc.auctionGrade || '4.5',
     interiorGrade: doc.interiorGrade || 'A',
     exteriorGrade: doc.exteriorGrade || 'A',
-    auctionHall: doc.auctionHall || 'USS Tokyo',
-    inspectionStatus: doc.inspectionStatus || 'QISJ Certified & JEVIC Inspected',
+    auctionHall: doc.auctionHall || '',
+    inspectionStatus: doc.inspectionStatus || '',
     options: {
       pushStart: Boolean(doc.optPushStart),
       smartKey: Boolean(doc.optSmartKey),
@@ -93,68 +100,11 @@ function mapPayloadVehicle(doc: any): Vehicle {
     gallery: doc.gallery || [],
     specifications: doc.specifications || [],
     workshopProtocol: doc.workshopProtocol || [],
+    equipmentChecklist: doc.equipmentChecklist || [],
+    equipmentRemarks: doc.equipmentRemarks || '',
   };
 }
 
-function hasValue(value: unknown): boolean {
-  if (value === undefined || value === null || value === '') return false;
-  if (Array.isArray(value)) return value.length > 0;
-  return true;
-}
-
-/**
- * The CMS owns operational fields (price, status, mileage, grades) while the
- * curated local catalogue owns the long-form story content. Restore the local
- * editorial layer wherever the CMS document has no real value for it, so a
- * CMS connection can never render a half-empty vehicle page.
- */
-function mergeWithLocal(mapped: Vehicle, local: Vehicle, doc: any): Vehicle {
-  const result: Vehicle = { ...mapped };
-  const keepLocal = <K extends keyof Vehicle>(key: K, cmsHasValue: boolean) => {
-    if (!cmsHasValue) (result as any)[key] = local[key];
-  };
-
-  keepLocal('essenceQuote', hasValue(doc.essenceQuote));
-  keepLocal('kicker', hasValue(doc.kicker));
-  keepLocal('tagline', hasValue(doc.tagline));
-  keepLocal('originalPriceKes', hasValue(doc.originalPriceKes));
-  keepLocal('discountPercent', hasValue(doc.discountPercent));
-  keepLocal('hubId', hasValue(doc.hubId));
-  keepLocal('power', hasValue(doc.power));
-  keepLocal('torque', hasValue(doc.torque));
-  keepLocal('fuelEconomy', hasValue(doc.fuelEconomy));
-  keepLocal('inspectionStatus', hasValue(doc.inspectionStatus));
-  keepLocal('exteriorGrade', hasValue(doc.exteriorGrade));
-  keepLocal('maxLoadingCapacity', hasValue(doc.maxLoadingCapacity));
-  // Curated catalogue vehicles use their local heroImage cover; WhatsApp bot vehicles keep their uploaded photo
-  if (local.heroImage && doc.listingSource !== 'whatsapp-bot') {
-    result.heroImage = local.heroImage;
-  } else {
-    keepLocal('heroImage', hasValue(doc.heroImage));
-  }
-  keepLocal('heroVideo', hasValue(doc.heroVideo));
-  keepLocal('colors', hasValue(doc.colors));
-  keepLocal('closerLookPoints', hasValue(doc.closerLookPoints));
-  keepLocal('editorialFeatures', hasValue(doc.editorialFeatures));
-  keepLocal('chapters', hasValue(doc.chapters));
-  keepLocal('gallery', hasValue(doc.gallery));
-  keepLocal('specifications', hasValue(doc.specifications));
-  keepLocal('workshopProtocol', hasValue(doc.workshopProtocol));
-  keepLocal('equipmentChecklist', hasValue(doc.equipmentChecklist));
-  keepLocal('equipmentRemarks', hasValue(doc.equipmentRemarks));
-
-  const hasCmsOption = Object.keys(doc || {}).some(
-    (key) => key.startsWith('opt') && typeof doc[key] === 'boolean',
-  );
-  if (!hasCmsOption) result.options = local.options;
-
-  return result;
-}
-
-/**
- * Returns the full curated catalogue with CMS values layered on top, or null
- * when the CMS cannot be reached (the caller then uses the static catalogue).
- */
 export async function fetchVehiclesFromPayload(): Promise<Vehicle[] | null> {
   try {
     const controller = new AbortController();
@@ -172,44 +122,19 @@ export async function fetchVehiclesFromPayload(): Promise<Vehicle[] | null> {
     if (!contentType.toLowerCase().includes('application/json')) return null;
 
     const data = await res.json();
-    if (!data || !Array.isArray(data.docs) || data.docs.length === 0) return null;
+    if (!data || !Array.isArray(data.docs)) return null;
 
-    const docsBySlug = new Map<string, any>();
-    data.docs.forEach((doc: any) => {
-      const slug = doc.slug || doc.id;
-      if (slug) docsBySlug.set(String(slug), doc);
-    });
+    const vehicles: Vehicle[] = data.docs
+      .filter(
+        (doc: any) =>
+          doc?.publishToSite === true && doc?.name && doc?.year && doc?.priceKes,
+      )
+      .map(mapPayloadVehicle);
 
-    const vehicles = VEHICLES.map((local) => {
-      const doc = docsBySlug.get(local.id);
-      if (!doc) return local;
-      docsBySlug.delete(local.id);
-      return mergeWithLocal(mapPayloadVehicle(doc), local, doc);
-    });
-
-    // CMS-only records are ignored unless an editor or the WhatsApp bot has
-    // explicitly opted them into the public site with publishToSite. This keeps
-    // stale test records out while allowing bot-created listings to go live
-    // without a frontend rebuild.
-    const publishedFromCms: Vehicle[] = [];
-    docsBySlug.forEach((doc, slug) => {
-      if (doc?.publishToSite !== true) return;
-      if (!doc?.name || !doc?.year || !doc?.priceKes) return;
-      publishedFromCms.push(mapPayloadVehicle(doc));
-    });
-
-    if (docsBySlug.size > publishedFromCms.length) {
-      console.info(
-        `Payload CMS has ${docsBySlug.size - publishedFromCms.length} vehicle(s) not published to the site; ignoring.`,
-      );
-    }
-    if (publishedFromCms.length > 0) {
-      console.info(`Payload CMS published ${publishedFromCms.length} bot/editor vehicle(s) to the site.`);
-    }
-
-    return [...vehicles, ...publishedFromCms];
+    console.info(`Payload CMS is the source of truth: ${vehicles.length} published vehicle(s).`);
+    return vehicles;
   } catch (error) {
-    console.info('Payload CMS offline or unreachable, using verified local SBT vehicle data.');
+    console.info('Payload CMS unreachable; there is no local catalogue fallback.');
     return null;
   }
 }

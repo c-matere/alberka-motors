@@ -7,8 +7,8 @@
   "engineCode": "M20A-FKS (2.0L Dynamic Force Petrol)",
   "name": "Toyota Harrier 2020 Grey",
   "moniker": "80-Series Dynamic Force Luxury Crossover",
-  "essenceQuote": "🚘 TOYOTA HARRIER 2020 – FOR SALE! 🔥\n✨ Premium Style • Comfort • Performance ✨\n📅 Year: 2020 Model | 🎨 Colour: Grey | 🛣️ Mileage: 74,000 KM\n⛽ Engine: 2.0L Dynamic Force Petrol (M20A-FKS)\n✅ Elegant & Stylish SUV | Spacious & Comfortable Interior\n✅ Premium Exterior Design | Ideal for Family & Business Use | Excellent Road Presence\n🏢 ALBERKA ENTERPRISES LTD — Your Trusted Car Partner, 15 Years in Kenya\n📍 Mombasa, Kenya 🇰🇪 | 📞 Call/WhatsApp: 0786000040",
-  "kicker": "2020 Model · 80-Series New Shape · 74,000 KM · Mombasa Stock",
+  "essenceQuote": "🚘 TOYOTA HARRIER 2020 – FOR SALE! 🔥\n✨ Premium Style • Comfort • Performance ✨\n📅 Year: 2020 Model | 🎨 Colour: Grey | 🛣️ Mileage: 76,045 KM\n⛽ Engine: 2.0L Dynamic Force Petrol (M20A-FKS)\n✅ Elegant & Stylish SUV | Spacious & Comfortable Interior\n✅ Premium Exterior Design | Ideal for Family & Business Use | Excellent Road Presence\n🏢 ALBERKA ENTERPRISES LTD — Your Trusted Car Partner, 15 Years in Kenya\n📍 Mombasa, Kenya 🇰🇪 | 📞 Call/WhatsApp: 0786000040",
+  "kicker": "2020 Model · 80-Series New Shape · 76,045 KM · Mombasa Stock",
   "tagline": "Toyota Harrier 2020 · 2.0L Dynamic Force Petrol · Slate Grey Metallic · High Spec G Package",
   "priceKes": 4950000,
   "originalPriceKes": 5350000,
@@ -25,7 +25,7 @@
   "year": 2020,
   "registrationMonth": "08",
   "manufactureYearMonth": "2020 / 08",
-  "mileageKm": 74000,
+  "mileageKm": 76045,
   "steering": "RHD",
   "category": "suv",
   "bodyType": "SUV",
@@ -165,7 +165,7 @@
     },
     {
       "id": "verified-cluster",
-      "title": "JEVIC Verified 74,000 KM Odometer",
+      "title": "JEVIC Verified 76,045 KM Odometer",
       "subtitle": "Complete Tokyo Maintenance History",
       "description": "Digital instrument panel verifying authentic 76,045 km Japanese export mileage with zero odometer tampering.",
       "imageUrl": "/vehicles/toyota-harrier-2020-grey/digital-odometer-cluster.jpg",
@@ -246,7 +246,7 @@
       "highlights": [
         { "label": "Year", "value": "2020 Model" },
         { "label": "Color", "value": "Slate Grey" },
-        { "label": "Mileage", "value": "74,000 KM" }
+        { "label": "Mileage", "value": "76,045 KM" }
       ]
     }
   ],

@@ -318,7 +318,7 @@ const EditorialFeatureSection: React.FC<{
 
             <div className="pt-2">
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20have%20questions%20regarding%20the%20${encodeURIComponent(feature.title)}%20on%20the%20${encodeURIComponent(vehicleName)}%20(${stockNo}).`}
+                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20have%20questions%20regarding%20the%20${encodeURIComponent(feature.title)}%20on%20the%20${encodeURIComponent(vehicleName)}%20(${stockNo}).`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer pt-2 group"
@@ -489,7 +489,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
       title: `${vehicle.name} — Front Stance`,
       category: 'exterior' as const,
       tag: 'Front Stance',
-      description: `Original Japanese auction condition. Chrome styling and clean bodywork from ${vehicle.auctionHall}.`,
+      description: 'Original Japanese auction condition. Chrome styling and clean bodywork.',
       url: vehicle.heroImage,
     },
     ...vehicle.colors.map((c, idx) => ({
@@ -830,7 +830,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               onClick={() => setShowAuctionModal(true)}
               className="underline text-[#222222] hover:text-[#DC2626] font-medium transition-colors cursor-pointer"
             >
-              {vehicle.auctionHall || 'USS Tokyo'} Verified
+              Auction Verified
             </button>
             <span>·</span>
             <span>Stock #{vehicle.sbtStockId || vehicle.stockNo}</span>
@@ -994,7 +994,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                     Verified Japanese Auction Grade {vehicle.auctionGrade || '4.5'}
                   </h3>
                   <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                    Authenticated {vehicle.auctionHall || 'USS Tokyo'} inspection sheet confirming pristine panels and zero undisclosed chassis repair.
+                    Authenticated auction inspection sheet confirming pristine panels and zero undisclosed chassis repair.
                   </p>
                 </div>
               </div>
@@ -1055,7 +1055,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                 <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
                   <span className="text-[10px] text-[#6a6a6a] uppercase block font-medium">Auction Grade</span>
                   <p className="text-sm font-semibold text-[#222222]">Grade {vehicle.auctionGrade || '4.5'}</p>
-                  <p className="text-[11px] text-[#6a6a6a] truncate">{vehicle.auctionHall || 'USS Tokyo'}</p>
+                  <p className="text-[11px] text-[#6a6a6a] truncate">Direct Japanese Import</p>
                 </div>
 
                 <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
@@ -1152,13 +1152,13 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   <div className="flex items-center justify-between py-1">
                     <div>
                       <p className="font-medium text-[#222222]">Japan Orders Desk</p>
-                      <span className="text-[11px] text-[#6a6a6a]">0180 423 075</span>
+                      <span className="text-[11px] text-[#6a6a6a]">0786 000040</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <a href="tel:+254180423075" className="w-7 h-7 rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] border border-[#ebebeb] text-[#222222] flex items-center justify-center">
+                      <a href="tel:+254790890856" className="w-7 h-7 rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] border border-[#ebebeb] text-[#222222] flex items-center justify-center">
                         <Phone className="w-3 h-3" />
                       </a>
-                      <a href={`https://wa.me/254180423075?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+                      <a href={`https://wa.me/254790890856?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
                         <MessageCircle className="w-3.5 h-3.5 fill-white text-white" />
                       </a>
                     </div>
@@ -1315,7 +1315,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   </div>
                   <div className="flex items-center gap-2 text-[#222222] font-medium">
                     <Phone className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-                    <span>Direct Helpline: 0180 423 075 (WhatsApp & Calls)</span>
+                    <span>Direct Helpline: 0786 000040 (WhatsApp & Calls)</span>
                   </div>
                   <div className="flex items-center gap-2 text-[#222222] font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
@@ -1335,7 +1335,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   <span>Get Google Maps Directions</span>
                 </a>
                 <a
-                  href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20at%20your%20showroom%20next%20to%20Ganjoni%20Primary%20School,%20Mombasa.`}
+                  href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20at%20your%20showroom%20next%20to%20Ganjoni%20Primary%20School,%20Mombasa.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-white hover:bg-[#f7f7f7] border border-[#ebebeb] text-[#222222] font-medium py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
@@ -1471,7 +1471,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   {vehicle.name} · Stock {vehicle.stockNo}
                 </p>
                 <p className="text-xs text-[#575047] leading-relaxed max-w-lg">
-                  Direct from {vehicle.auctionHall || 'CAA Tokyo / Direct Japanese Import'}. Third-party verification recorded before shipment to Mombasa.
+                  Direct from a verified Japanese auction. Third-party verification recorded before shipment to Mombasa.
                 </p>
               </div>
 
@@ -1515,7 +1515,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0F7F2] border border-[#CFE6D6] text-[9.5px] font-mono font-bold text-[#15803D] uppercase tracking-wider">
                 <CheckCircle2 className="w-3 h-3" />
-                {vehicle.auctionHall?.split(' / ')[0] || 'Japanese Auction'} Verified
+                Japanese Auction Verified
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0F7F2] border border-[#CFE6D6] text-[9.5px] font-mono font-bold text-[#15803D] uppercase tracking-wider">
                 <CheckCircle2 className="w-3 h-3" />
@@ -1591,7 +1591,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               </span>
 
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20please%20send%20me%20the%20original%20Japanese%20auction%20sheet%20PDF%20for%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20from%20${encodeURIComponent(vehicle.auctionHall || 'Direct Japanese Import')}.`}
+                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20please%20send%20me%20the%20original%20Japanese%20auction%20sheet%20PDF%20for%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20from%20${encodeURIComponent('a verified Japanese auction')}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#DC2626] hover:bg-[#B91C1C] text-white w-full sm:w-auto text-center font-semibold px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01] active:scale-98 transition-all text-sm"
@@ -1707,7 +1707,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               </div>
 
               <a
-                href={`https://wa.me/254180423075?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
+                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#222222] hover:bg-black text-white !py-2.5 !px-5 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 transition-all"

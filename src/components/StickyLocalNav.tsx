@@ -45,7 +45,7 @@ export const StickyLocalNav: React.FC<StickyLocalNavProps> = ({
               </span>
             </div>
             <a
-              href={`https://wa.me/254180423075?text=${encodeURIComponent(
+              href={`https://wa.me/254790890856?text=${encodeURIComponent(
                 `Hello Alberka Enterprises, I would like to view the ${vehicleDisplayName(selectedVehicle.year, selectedVehicle.name)} (Stock ID: ${selectedVehicle.sbtStockId || selectedVehicle.stockNo}) priced at KES ${selectedVehicle.priceKes.toLocaleString()} at your showroom next to Ganjoni Primary School, Mombasa.`
               )}`}
               target="_blank"

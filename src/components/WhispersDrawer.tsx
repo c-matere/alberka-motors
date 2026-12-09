@@ -77,7 +77,7 @@ export const WhispersDrawer: React.FC<WhispersDrawerProps> = ({
     }
 
     // 3. Open WhatsApp and transition drawer state
-    window.open(`https://wa.me/254180423075?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/254790890856?text=${encodeURIComponent(message)}`, '_blank');
     setIsSubmitted(true);
   };
 
@@ -276,7 +276,7 @@ export const WhispersDrawer: React.FC<WhispersDrawerProps> = ({
         <div className="p-6 border-t border-[#ebebeb] bg-[#f7f7f7] space-y-2 text-xs text-[#6a6a6a]">
           <div className="flex items-center justify-between">
             <span>Direct WhatsApp Helpline:</span>
-            <a href="tel:0180423075" className="text-[#222222] font-semibold font-mono hover:underline">0180 423 075</a>
+            <a href="tel:0786000040" className="text-[#222222] font-semibold font-mono hover:underline">0786 000040</a>
           </div>
           <div className="flex items-center justify-between">
             <span>Showroom Desk:</span>

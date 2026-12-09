@@ -70,7 +70,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
     const text = encodeURIComponent(
       `Hello Alberka Enterprises, I am inquiring about the ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock ID: ${vehicle.sbtStockId || vehicle.stockNo}), priced at KES ${vehicle.priceKes.toLocaleString()} at your showroom next to Ganjoni Primary School, Mombasa. Please share viewing details.`
     );
-    window.open(`https://wa.me/254180423075?text=${text}`, '_blank');
+    window.open(`https://wa.me/254790890856?text=${text}`, '_blank');
   };
 
   return (

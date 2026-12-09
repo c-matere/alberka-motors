@@ -7,8 +7,8 @@
   "engineCode": "8AR-FTS / 3ZR-FAE (2.0L Petrol)",
   "name": "Toyota Harrier GR Sport 2019",
   "moniker": "Sporty Luxury Performance Crossover",
-  "essenceQuote": "🚘 TOYOTA HARRIER GR SPORT – 2019 MODEL 🚘\n✨ Sporty • Luxury • Performance ✨\n🔹 Model: 2019 GR Sport | Mileage: Very Low Mileage\n🔹 Powerful & Fuel Efficient Petrol Engine | Push Start / Smart Key\n🔹 Sporty GR Body Kit | Premium Alloy Rims 🛞\n🔹 LED Headlights & Fog Lights 💡 | Luxurious Leather Interior\n🔹 Multi-Function Steering Wheel | Reverse Camera 📷 | Cruise Control | Dual-Zone Climate Control ❄️\n🔹 Excellent Condition – Well Maintained\n💯 A premium SUV that combines luxury, comfort, and sporty performance.\n📍 Available at Alberka Enterprises Ltd – Mombasa",
-  "kicker": "2019 Model · GR Sport Edition · Very Low Mileage · Mombasa Stock",
+  "essenceQuote": "🚘 TOYOTA HARRIER GR SPORT – 2019 MODEL 🚘\n✨ Sporty • Luxury • Performance ✨\n🔹 Model: 2019 GR Sport | Mileage: 85,000 KM\n🔹 Powerful & Fuel Efficient Petrol Engine | Push Start / Smart Key\n🔹 Sporty GR Body Kit | Premium Alloy Rims 🛞\n🔹 LED Headlights & Fog Lights 💡 | Luxurious Leather Interior\n🔹 Multi-Function Steering Wheel | Reverse Camera 📷 | Cruise Control | Dual-Zone Climate Control ❄️\n🔹 Excellent Condition – Well Maintained\n💯 A premium SUV that combines luxury, comfort, and sporty performance.\n📍 Available at Alberka Enterprises Ltd – Mombasa",
+  "kicker": "2019 Model · GR Sport Edition · 85,000 KM · Mombasa Stock",
   "tagline": "Toyota Harrier GR Sport · 2.0L Petrol · Factory Gazoo Racing Styling & Performance",
   "priceKes": 4850000,
   "originalPriceKes": 5300000,
@@ -25,7 +25,7 @@
   "year": 2019,
   "registrationMonth": "07",
   "manufactureYearMonth": "2019 / 07",
-  "mileageKm": 38000,
+  "mileageKm": 85000,
   "steering": "RHD",
   "category": "suv",
   "bodyType": "SUV",
@@ -279,7 +279,7 @@
       "imageUrl": "/vehicles/toyota-harrier-gr-sport-2019/front-direct.jpg",
       "highlights": [
         { "label": "Model Year", "value": "2019" },
-        { "label": "Condition", "value": "Very Low Mileage · Pristine" },
+        { "label": "Condition", "value": "85,000 KM · Pristine" },
         { "label": "Location", "value": "Ganjoni Showroom, Mombasa" }
       ]
     }

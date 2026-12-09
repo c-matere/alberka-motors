@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { VEHICLES, Vehicle } from '../data/vehicles';
+import { Vehicle } from '../data/vehicles';
 import { fetchVehiclesFromPayload } from '../services/payloadApi';
 
 export function useVehicles() {
-  const [vehicles, setVehicles] = useState<Vehicle[]>(VEHICLES);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [isCmsConnected, setIsCmsConnected] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
 
