@@ -2870,14 +2870,33 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     /* The portrait keeps its place against MONROE (which is set from the right edge), never nearer than 221px */
     --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
-    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
     /* The name's two lines: ELIAS's cap top, then MONROE's, then MONROE's baseline */
     --ea-last-top: calc(var(--ea-top) + 250 * var(--ea-u));
     --ea-last-base: calc(var(--ea-top) + 375 * var(--ea-u));
+
+    /* Centre the composition in a frame so it stays cohesive on very wide screens */
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: min(100%, 1560px);
+    transform: translateX(-50%);
     display: block;
     container-type: size;
+
+    /**
+     * Portrait-led composition: the cut-out stands on the left of the frame and the copy becomes a
+     * right-hand column. The column starts a fixed 96px right of the coat (the cut-out's body ends at
+     * 85% of its width), so the gap never drifts as the screen grows, and it inherits the frame's
+     * remaining width up to a readable 560px. The name is placed from the middle so name + introduction
+     * stay optically centred as one block (the introduction's height is fixed on desktop, see below).
+     */
+    --ea-portrait-h: min(86cqh, calc((52cqw - 40px) / 0.85));
+    --ea-col-x: calc(0.85 * var(--ea-portrait-h) + 96px);
+    --ea-col-w: min(560px, calc(100% - var(--ea-col-x)));
+    --ea-name-size: clamp(40px, 5.2vw, 84px);
+    /* 2.2em is the two lines as they sit (1em + the signature's 1.2em); 174px is the intro's height */
+    --ea-name-top: calc(50% - 1.1 * var(--ea-name-size) - 97px);
   }
 
   .ea-figure {
@@ -2944,18 +2963,24 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     white-space: nowrap;
   }
 
+  /**
+   * Both lines start on the column's left edge and stack tightly; the size follows the screen down to a
+   * floor that keeps the surname (the longest word) inside the column on a small desktop.
+   */
   .ea-name-first {
-    top: calc(var(--ea-top) - 0.136em + 32 * var(--ea-u));
-    left: -0.039em;
-    margin: 0;
-    font-size: calc(200 * var(--ea-u));
+    top: var(--ea-name-top);
+    left: var(--ea-col-x);
+    margin: 0 0 0 -0.039em;
+    font-size: var(--ea-name-size);
+    line-height: 1;
   }
 
   .ea-name-last {
-    top: calc(var(--ea-last-top) - 0.136em - 52 * var(--ea-u));
-    right: calc(60 * var(--ea-u));
+    top: calc(var(--ea-name-top) + var(--ea-name-size));
+    right: auto;
+    left: var(--ea-col-x);
     margin: 0;
-    font-size: calc(175 * var(--ea-u));
+    font-size: var(--ea-name-size);
   }
 
   .ea-figure::after {
@@ -3018,46 +3043,48 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   /**
-   * Stands on the bottom edge with the top of its head 55px under the top of ELIAS. Its left edge stays put as
-   * it grows, never nearer than 221px, so the coat clears the social links and leaves MONROE's M readable
+   * Stands on the canvas bottom at its left edge, tall enough to anchor the composition but never so wide
+   * that the cut-out's coat (which runs to 85% of its width) reaches the text column
    */
   .ea-portrait {
     z-index: 2;
-    top: calc(100% - var(--ea-portrait-h));
-    left: var(--ea-portrait-left);
+    top: auto;
+    bottom: 0;
+    left: 0;
     height: var(--ea-portrait-h);
   }
 
+  /* The right-hand column: name, then roles, rule, description and the action, centred as one block */
   .ea-intro {
     position: absolute;
     z-index: 3;
-    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
-    left: 0;
-    width: calc(250 * var(--ea-u));
+    top: calc(var(--ea-name-top) + 2.2 * var(--ea-name-size) + 20px);
+    left: var(--ea-col-x);
+    width: var(--ea-col-w);
   }
 
-  /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
+  /* Fixed sizes here keep the introduction's height stable, so the name + intro block stays centred */
   .ea-intro-roles {
     gap: 0.4em 0.55em;
-    font-size: max(10px, 10 * var(--ea-u));
+    font-size: 11px;
     letter-spacing: 0.12em;
-    margin-bottom: calc(18 * var(--ea-u));
+    margin-bottom: 18px;
   }
 
   .ea-intro-headline {
-    font-size: max(18px, 20 * var(--ea-u));
+    font-size: 20px;
     line-height: 1.12;
-    margin-bottom: calc(26 * var(--ea-u));
+    margin-bottom: 26px;
   }
 
   .ea-intro-rule {
-    width: calc(52 * var(--ea-u));
-    margin-bottom: calc(26 * var(--ea-u));
+    width: 52px;
+    margin-bottom: 26px;
   }
 
   .ea-intro-description {
-    max-width: calc(240 * var(--ea-u));
-    font-size: max(13px, 13 * var(--ea-u));
+    max-width: 320px;
+    font-size: 13px;
     line-height: 1.6;
     text-wrap: pretty;
   }
