@@ -132,7 +132,7 @@ export interface EliasProps {
   /** The two giant name lines: the first in the accent colour, the second in ink. Default: empty */
   name?: { first: string; last: string }
   /** Roles, the hand-broken headline lines and the description under them. Default: empty */
-  intro?: { roles: string[]; headline: string[]; description: string }
+  intro?: { roles: string[]; headline: string[]; description: string; action?: { label: string; href: string } }
   /** The cut-out portrait (transparent, cropped at the waist); omit to render without one */
   portrait?: { src: string; alt: string; width: number; height: number }
   /** Books shown one at a time in the book card; omit to hide the card. Default: none */
@@ -193,7 +193,7 @@ interface EliasContextValue {
   NAV_CTA: { label: string; href: string } | undefined
   NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
-  INTRO: { roles: string[]; headline: string[]; description: string }
+  INTRO: { roles: string[]; headline: string[]; description: string; action?: { label: string; href: string } }
   IMAGES: { portrait: { src: string; alt: string; width: number; height: number } | undefined }
   BOOKS: EliasBook[]
   BOOK_CARD: { href: string; open: string; close: string; folio: string }
@@ -730,13 +730,13 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
   return (
     <m.div
       aria-hidden
-      className='ea-splash bg-ea-page fixed top-0 left-0 z-50 flex h-svh w-full flex-col'
+      className='ea-splash bg-ea-ink fixed top-0 left-0 z-50 flex h-svh w-full flex-col'
       style={{ maskImage, WebkitMaskImage: maskImage }}
       onPointerDown={open}
     >
       <div className='ea-wrap flex h-19 shrink-0 items-center'>
         <m.p
-          className='text-ea-ink/70 flex gap-[0.6em] text-[11px] font-medium tracking-[0.2em] uppercase'
+          className='text-ea-page/70 flex gap-[0.6em] text-[11px] font-medium tracking-[0.2em] uppercase'
           initial={{ opacity: 0 }}
           animate={tracing ? { opacity: 1 } : undefined}
           transition={{ delay: 0.2, duration: 0.8 }}
@@ -786,7 +786,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
             <text x={500} y={255} fontSize={300} letterSpacing='-0.035em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='-0.035em' fill='var(--color-ea-ink)'>
+            <text x={500} y={424} fontSize={196} letterSpacing='-0.035em' fill='var(--color-ea-page)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -795,7 +795,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
             <text x={500} y={255} fontSize={300} letterSpacing='-0.035em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='-0.035em' fill='var(--color-ea-ink)'>
+            <text x={500} y={424} fontSize={196} letterSpacing='-0.035em' fill='var(--color-ea-page)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -984,6 +984,19 @@ const AuthorIntro = () => {
       >
         {INTRO.description}
       </m.p>
+
+      {INTRO.action && (
+        <m.a
+          href={INTRO.action.href}
+          className='ea-intro-action'
+          initial={{ opacity: 0, transform: 'translateY(10px)' }}
+          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+          transition={reveal(reduceMotion, start + 0.7, 0.8)}
+        >
+          <span>{INTRO.action.label}</span>
+          <ArrowRightIcon aria-hidden size={15} strokeWidth={1.8} />
+        </m.a>
+      )}
     </div>
   )
 }
@@ -1744,7 +1757,7 @@ const HeroSection = () => {
                   <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
                     <MaskedWord text={NAME.first} delay={delays.first} from='below' />
                   </m.span>
-                  <m.span className='ea-name-last text-ea-ink' style={{ x: lastX, y: lastY }}>
+                  <m.span className='ea-name-last ea-signature text-ea-ink' style={{ x: lastX, y: lastY }}>
                     <MaskedWord text={NAME.last} delay={delays.last} from='above' reverse />
                   </m.span>
                 </h1>
@@ -1756,7 +1769,7 @@ const HeroSection = () => {
                     <m.span className='ea-name-first ea-ink-first' style={{ x: firstX, y: firstY }}>
                       {NAME.first}
                     </m.span>
-                    <m.span className='ea-name-last ea-ink-last' style={{ x: lastX, y: lastY }}>
+                    <m.span className='ea-name-last ea-signature ea-ink-last' style={{ x: lastX, y: lastY }}>
                       {NAME.last}
                     </m.span>
                   </div>
@@ -1822,11 +1835,11 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the component */
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #09090b;
+  --color-ea-page: #ffffff;
   --color-ea-accent: #DC2626;
-  --color-ea-ink: #f4f4f5;
-  --color-ea-muted: #a1a1aa;
-  --color-ea-paper: #18181b;
+  --color-ea-ink: #222222;
+  --color-ea-muted: #6a6a6a;
+  --color-ea-paper: #f7f7f7;
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-ea-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -1885,7 +1898,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   --ea-gutter: 16px;
   --ea-nav-h: 84px;
   --ea-w: calc(100cqw - 2 * var(--ea-gutter));
-  --ea-grid: rgba(255, 255, 255, 0.07);
+  --ea-grid: rgba(34, 34, 34, 0.055);
   container-type: inline-size;
   min-height: 100svh;
   overflow: clip;
@@ -2143,7 +2156,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   height: 40px;
   padding-inline: 18px 5px;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.35);
+  border: 1px solid rgb(23 20 18 / 0.4);
   border-radius: 999px;
   color: var(--color-ea-ink);
   font-size: 13px;
@@ -2181,7 +2194,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   overflow: hidden;
   border-radius: 50%;
   background: var(--color-ea-accent);
-  color: #ffffff;
+  color: var(--color-ea-page);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2320,25 +2333,41 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  */
 
 .ea-name-first {
+  position: relative;
+  top: 4cqw;
   font-size: 20cqw;
   margin-left: -0.039em;
 }
 
 .ea-name-last {
+  position: relative;
+  top: -4cqw;
   align-self: flex-end;
-  font-size: 16.5cqw;
-  margin-right: -0.05em;
+  font-size: 19.5cqw;
+  margin-right: 4cqw;
+}
+
+.ea-name .ea-signature {
+  /* The italic face has taller ascenders and descenders than the original capitals. */
+  --ea-mask-top: -0.12em;
+  --ea-mask-bottom: -0.24em;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-transform: none;
 }
 
 /* The paper the portrait stands on, where the composition's desk sits on a wide screen */
 .ea-figure::after {
+  /* Retain the mobile composition's staging height without a visible paper panel. */
   content: '';
   display: block;
   width: 64cqw;
   height: 60cqw;
   margin: 3cqw 0 0 auto;
-  border-radius: 10px 10px 0 0;
-  background: var(--color-ea-paper);
+  background: transparent;
 }
 
 .ea-portrait {
@@ -2383,6 +2412,31 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   line-height: 1.43;
 }
 
+.ea-intro-action {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--color-ea-ink);
+  color: var(--color-ea-page);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.ea-intro-action:hover {
+  transform: translateY(-2px);
+  background: var(--color-ea-accent);
+}
+
+.ea-intro-action:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+}
+
 .ea-book {
   grid-area: book;
 }
@@ -2419,6 +2473,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
+@media (max-width: 639px) {
+  /* Keep the signature beside the cutout's face so its first letter isn't hidden behind Waqas. */
+  .ea-name-last {
+    margin-right: -2cqw;
+    font-size: 16.5cqw;
+  }
+}
+
 /**
  * The letter to tomorrow. The area holds one view at a time: the letter sheet, the sealed envelope, the sent note,
  * the waiting envelope, or the opened letter. The sheet is the paper, tipped slightly as if just set down.
@@ -2446,8 +2508,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-letter-sheet {
   padding: 24px 22px 18px;
   border-radius: 4px;
-  background: #18181b;
-  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  background: #fbf9f5;
+  box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45);
 }
 
 .ea-letter-eyebrow {
@@ -2591,7 +2653,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   width: min(100%, 320px);
   aspect-ratio: 1.62;
   border-radius: 6px;
-  background: #18181b;
+  background: #e6dccb;
   box-shadow:
     0 22px 40px -22px rgb(23 20 18 / 0.55),
     0 2px 6px -2px rgb(23 20 18 / 0.18);
@@ -2609,16 +2671,16 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   height: 86%;
   border-radius: 3px;
   background:
-    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(255 255 255 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
+    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(23 20 18 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
       no-repeat,
-    #27272a;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+    #fbf9f5;
+  box-shadow: 0 2px 6px rgb(23 20 18 / 0.15);
 }
 
 .ea-envelope-side {
   inset: 0;
   border-radius: 6px;
-  background: #27272a;
+  background: #ece3d4;
 }
 
 .ea-envelope-left {
@@ -2632,7 +2694,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-envelope-bottom {
   inset: 0;
   border-radius: 6px;
-  background: #3f3f46;
+  background: #f4eee4;
   clip-path: polygon(0 100%, 50% 47%, 100% 100%);
 }
 
@@ -2648,7 +2710,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   position: absolute;
   inset: 0;
   border-radius: 6px 6px 0 0;
-  background: linear-gradient(to bottom, #27272a, #3f3f46);
+  background: linear-gradient(to bottom, #ddd0bb, #e3d7c4);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -2831,17 +2893,17 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-name-first {
-    top: calc(var(--ea-top) - 0.136em);
+    top: calc(var(--ea-top) - 0.136em + 32 * var(--ea-u));
     left: -0.039em;
     margin: 0;
     font-size: calc(200 * var(--ea-u));
   }
 
   .ea-name-last {
-    top: calc(var(--ea-last-top) - 0.136em);
-    right: -0.05em;
+    top: calc(var(--ea-last-top) - 0.136em - 52 * var(--ea-u));
+    right: calc(60 * var(--ea-u));
     margin: 0;
-    font-size: calc(150 * var(--ea-u));
+    font-size: calc(175 * var(--ea-u));
   }
 
   .ea-figure::after {
@@ -3118,7 +3180,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   right: 0;
   width: var(--ea-book-depth);
   height: 96%;
-  background: repeating-linear-gradient(to right, #27272a 0 1.5px, #3f3f46 1.5px 2.5px);
+  background: repeating-linear-gradient(to right, #f3eee6 0 1.5px, #ddd5c8 1.5px 2.5px);
   transform: translateX(50%) rotateY(90deg);
 }
 
@@ -3151,7 +3213,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   justify-content: center;
   gap: 2.5cqh;
   padding: 0 10% 0 14%;
-  background: linear-gradient(to right, rgb(255 255 255 / 0.08), transparent 14%), #18181b;
+  background: linear-gradient(to right, rgb(23 20 18 / 0.12), transparent 14%), #fbf9f5;
   transform: translateZ(calc(var(--ea-book-depth) / 2 - 2px));
 }
 
@@ -3164,7 +3226,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-book-page-text {
-  color: #e4e4e7;
+  color: #2a2522;
   font-size: 3.4cqh;
   line-height: 1.5;
 }
@@ -3218,7 +3280,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   gap: 2.5cqh;
   padding: 0 12%;
   border-radius: 5px 2px 2px 5px;
-  background: linear-gradient(to left, rgb(255 255 255 / 0.08), transparent 14%), #18181b;
+  background: linear-gradient(to left, rgb(23 20 18 / 0.12), transparent 14%), #fbf9f5;
   transform: rotateY(180deg);
 }
 

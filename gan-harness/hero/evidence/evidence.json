@@ -1,0 +1,32 @@
+{
+  "contract": "../spec.md",
+  "targetViewports": ["1440x1000", "390x844"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "The Read the CEO message anchor has href #ceo-message, keyboard focus matches :focus-visible with a solid outline, the target exists exactly once, portrait alt text is present, and the existing reveal path respects reduced-motion preferences."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered and inspected desktop and mobile captures. The full name and CEO CTA remain visible; the mobile surname is sized and shifted clear of the face, and the portrait remains prominent without a visible backing card."
+  },
+  "contentStates": {
+    "loading": { "status": "not-applicable", "reason": "This founder hero is static presentation content and has no loading state of its own." },
+    "empty": { "status": "not-applicable", "reason": "The hero has no user-generated collection or empty result state." },
+    "error": { "status": "not-applicable", "reason": "The hero has no error-prone user action or data request; its copy and portrait are local/static." },
+    "partial": { "status": "not-applicable", "reason": "The hero does not progressively display a partial dataset." },
+    "success": { "status": "not-applicable", "reason": "The hero has no submit or completion action; its CTA navigates to the CEO message." },
+    "permission": { "status": "not-applicable", "reason": "The hero does not request or depend on permissions." }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x1000",
+      "artifact": "live-hero-1440x1000-settled.png",
+      "observation": "Founder name and portrait dominate the frame; supporting CEO and Est. 2008 copy is legible, the book and letter preview are absent, and the CEO-message CTA is visible."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "live-hero-390x844.png",
+      "observation": "Portrait remains prominent; the complete Waqas Rafique name is legible without the portrait covering its first surname letter; supporting copy and CTA fit above the persistent mobile navigation."
+    }
+  ]
+}

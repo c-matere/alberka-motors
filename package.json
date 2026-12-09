@@ -19,6 +19,7 @@
     "d3-geo": "^3.1.2",
     "dynaura": "^0.2.2",
     "framer-motion": "^14.14.0",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.70.0",
     "motion": "^15.0.1",
     "react": "^19.3.1",

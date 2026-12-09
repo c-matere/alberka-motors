@@ -14,7 +14,7 @@ export function MinimalistAlberka() {
       ]}
       mainText="Leading Alberka Enterprises Ltd in Mombasa since 2008 — connecting Kenyan drivers to quality vehicles from Japan, the United Kingdom, Germany and Thailand."
       readMoreLink="#ceo-message"
-      imageSrc="/team/waqas-rafique.webp"
+      imageSrc="/team/waqas-facing-forward.webp"
       imageAlt="Waqas Rafique — Chief Executive Officer, Alberka Enterprises Ltd"
       imageClassName="minimalist-portrait"
       overlayText={{ part1: 'Driven by', part2: 'trust.' }}

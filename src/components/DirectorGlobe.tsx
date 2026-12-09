@@ -10,11 +10,12 @@ import { getCargoShipBinary } from '../services/heavyAssetCache';
 type LandFeature = ReturnType<typeof feature>;
 const LAND = feature(landTopology as Parameters<typeof feature>[0], 'land') as LandFeature;
 
-const ROUTES = [
-  { route: [[139.64, 35.45], [103.82, 1.35], [79.86, 6.93], [39.66, -4.04]] as [number, number][], phase: 0.06 }, // Japan via Singapore and Colombo
-  { route: [[-1.4, 50.9], [-5.35, 36.14], [32.5, 29.96], [43, 12], [39.66, -4.04]] as [number, number][], phase: 0.34 }, // United Kingdom via Gibraltar and Suez
-  { route: [[9.99, 53.55], [-5.35, 36.14], [32.5, 29.96], [43, 12], [39.66, -4.04]] as [number, number][], phase: 0.61 }, // Germany via Gibraltar and Suez
-  { route: [[100.88, 13.1], [103.82, 1.35], [79.86, 6.93], [39.66, -4.04]] as [number, number][], phase: 0.83 }, // Thailand via Singapore and Colombo
+const MOMBASA: [number, number] = [39.66, -4.04];
+const SOURCE_MARKETS = [
+  { origin: [139.64, 35.45] as [number, number], phase: 0.06 },
+  { origin: [-1.4, 50.9] as [number, number], phase: 0.34 },
+  { origin: [9.99, 53.55] as [number, number], phase: 0.61 },
+  { origin: [100.88, 13.1] as [number, number], phase: 0.83 },
 ];
 
 function surfacePoint(lonLat: [number, number], radius: number) {
@@ -28,15 +29,13 @@ function surfacePoint(lonLat: [number, number], radius: number) {
   );
 }
 
-function makeRoute(waypoints: [number, number][]) {
+function makeRoute(origin: [number, number]) {
   const points: THREE.Vector3[] = [];
-  for (let leg = 0; leg < waypoints.length - 1; leg++) {
-    const interpolate = geoInterpolate(waypoints[leg], waypoints[leg + 1]);
-    for (let i = leg === 0 ? 0 : 1; i <= 28; i++) {
-      const t = i / 28;
-      const point = surfacePoint(interpolate(t) as [number, number], 1.225 + Math.sin(Math.PI * t) * 0.065);
-      points.push(point);
-    }
+  const interpolate = geoInterpolate(origin, MOMBASA);
+  for (let i = 0; i <= 64; i++) {
+    const t = i / 64;
+    const point = surfacePoint(interpolate(t) as [number, number], 1.225 + Math.sin(Math.PI * t) * 0.065);
+    points.push(point);
   }
   return new THREE.CatmullRomCurve3(points, false, 'centripetal');
 }
@@ -71,7 +70,7 @@ function makeShipPlaceholder() {
   return ship;
 }
 
-/** Black globe with real land dots, red trade lanes, and the supplied cargo ship model. */
+/** Schematic globe connecting the four sourcing markets to Mombasa. */
 export function DirectorGlobe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<THREE.Group | null>(null);
@@ -149,8 +148,8 @@ export function DirectorGlobe() {
     );
     globe.add(landDots);
 
-    const lanes = ROUTES.map((route) => {
-      const curve = makeRoute(route.route);
+    const lanes = SOURCE_MARKETS.map((market) => {
+      const curve = makeRoute(market.origin);
       const geometry = new THREE.TubeGeometry(curve, 100, 0.0048, 5, false);
       const glow = new THREE.Mesh(
         new THREE.TubeGeometry(curve, 100, 0.013, 5, false),
@@ -161,7 +160,7 @@ export function DirectorGlobe() {
         new THREE.MeshBasicMaterial({ color: 0xff343f, transparent: true, opacity: 0.95 }),
       );
       globe.add(glow, line);
-      for (const endpoint of [route.route[0], route.route[route.route.length - 1]]) {
+      for (const endpoint of [market.origin, MOMBASA]) {
         const marker = new THREE.Mesh(
           new THREE.SphereGeometry(0.018, 12, 10),
           new THREE.MeshBasicMaterial({ color: 0xff343f }),
@@ -169,7 +168,7 @@ export function DirectorGlobe() {
         marker.position.copy(surfacePoint(endpoint, 1.233));
         globe.add(marker);
       }
-      return { curve, phase: route.phase };
+      return { curve, phase: market.phase };
     });
 
     const shipGroup = new THREE.Group();
@@ -302,7 +301,7 @@ export function DirectorGlobe() {
     <canvas
       ref={canvasRef}
       role="group"
-      aria-label="Interactive black globe with cargo ships following red trade routes. Drag to rotate, or use the arrow keys."
+      aria-label="Interactive globe showing the sourcing network to Mombasa, Kenya. Drag to rotate, or use the arrow keys."
       tabIndex={0}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
