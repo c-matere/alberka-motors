@@ -41,7 +41,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
   onOpenCompanyProfile,
 }) => {
   return (
-    <section className="w-full bg-white text-[#222222]">
+    <section className="w-full bg-[#09090b] text-[#f4f4f5]">
       <EliasAlberka />
 
       {/* 2. Quiet White Gallery Wall Letter */}
@@ -49,17 +49,17 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Right Column: Quiet White Gallery Wall Editorial Content */}
           <div className="lg:col-span-12 space-y-8 text-left">
-            <div className="space-y-2 pb-6 border-b border-[#ebebeb]">
+            <div className="space-y-2 pb-6 border-b border-[#27272a]">
               <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#DC2626] block">
                 A Message From Our CEO
               </span>
-              <h2 className="text-[26px] sm:text-[32px] font-bold tracking-[-0.025em] text-[#222222] leading-[1.18]">
+              <h2 className="text-[26px] sm:text-[32px] font-bold tracking-[-0.025em] text-[#f4f4f5] leading-[1.18]">
                 More Than Cars. A Commitment to Excellence.
               </h2>
             </div>
 
             {/* Clean Geometric Sans Letter */}
-            <div className="space-y-4 text-[15px] text-[#222222] leading-[1.75]">
+            <div className="space-y-4 text-[15px] text-[#f4f4f5] leading-[1.75]">
               <p>
                 At Alberka Enterprises Ltd, our journey has always been about more than selling cars. It has been about building trust, creating opportunities and delivering value to every customer we serve.
               </p>
@@ -84,8 +84,8 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
             </div>
 
             {/* Airbnb-Style Icon Highlight Rows */}
-            <div className="pt-8 border-t border-[#ebebeb] space-y-5">
-              <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#222222]">
+            <div className="pt-8 border-t border-[#27272a] space-y-5">
+              <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#f4f4f5]">
                 Our commitment to every buyer
               </h3>
               <div className="space-y-5">
@@ -93,12 +93,12 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                   const Icon = item.icon;
                   return (
                     <div key={item.title} className="flex items-start gap-4">
-                      <Icon className="w-6 h-6 text-[#222222] shrink-0 mt-0.5" strokeWidth={1.6} />
+                      <Icon className="w-6 h-6 text-[#f4f4f5] shrink-0 mt-0.5" strokeWidth={1.6} />
                       <div className="space-y-0.5">
-                        <h4 className="text-[15px] font-semibold text-[#222222] leading-snug">
+                        <h4 className="text-[15px] font-semibold text-[#f4f4f5] leading-snug">
                           {item.title}
                         </h4>
-                        <p className="text-[14px] text-[#6a6a6a] leading-relaxed">
+                        <p className="text-[14px] text-[#a1a1aa] leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
@@ -109,21 +109,21 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
             </div>
 
             {/* Closing Note & Signature */}
-            <div className="pt-8 border-t border-[#ebebeb] space-y-6">
-              <p className="text-[15px] font-medium text-[#222222] leading-relaxed bg-[#f7f7f7] rounded-[16px] p-5">
+            <div className="pt-8 border-t border-[#27272a] space-y-6">
+              <p className="text-[15px] font-medium text-[#f4f4f5] leading-relaxed bg-[#18181b] rounded-[16px] p-5">
                 Thank you for being part of our journey. Your trust inspires us, your satisfaction motivates us, and your support drives us forward.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="space-y-0.5">
-                  <span className="text-[13px] text-[#6a6a6a] block">Warm regards,</span>
-                  <p className="text-[18px] font-bold text-[#222222] tracking-tight">
+                  <span className="text-[13px] text-[#a1a1aa] block">Warm regards,</span>
+                  <p className="text-[18px] font-bold text-[#f4f4f5] tracking-tight">
                     Waqas Rafique
                   </p>
-                  <p className="text-[13px] text-[#6a6a6a]">
+                  <p className="text-[13px] text-[#a1a1aa]">
                     Chief Executive Officer · Alberka Enterprises Ltd
                   </p>
-                  <p className="text-[12px] text-[#6a6a6a] italic">
+                  <p className="text-[12px] text-[#a1a1aa] italic">
                     Your Trusted Car Partner Since 2008.
                   </p>
                 </div>
@@ -132,14 +132,14 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({
                   <button
                     type="button"
                     onClick={onOpenCompanyProfile}
-                    className="px-5 py-2.5 rounded-full border border-[#222222] bg-white hover:bg-[#f7f7f7] text-[#222222] text-[13px] font-semibold transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-full border border-[#3f3f46] bg-[#18181b] hover:bg-[#27272a] text-[#f4f4f5] text-[13px] font-semibold transition-colors cursor-pointer"
                   >
                     Company Profile
                   </button>
                   <button
                     type="button"
                     onClick={onExploreFleet}
-                    className="px-5 py-2.5 rounded-full bg-[#222222] hover:bg-black text-white text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Explore Fleet</span>
                     <ArrowRight className="w-4 h-4" />
