@@ -1017,9 +1017,6 @@ const SocialLinks = () => {
   // Vars
   const enter = (step: number) => reveal(reduceMotion, MOTION.delays.socials + step * 0.07, 0.8)
 
-  // Nothing to show: skip the empty labelled list (and its gap in the composition)
-  if (SOCIAL_LINKS.length === 0) return null
-
   return (
     <ul
       aria-label='Social links'
@@ -1906,54 +1903,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * full viewport width (--ea-w); the design scales with it at every width.
  */
 .ea-hero {
-  /* Director hero: deep oxblood canvas with a warm gradient and micro-grain */
-  --color-ea-accent: #ffb3a0;
-  --color-ea-muted: #f0cfc9;
   --ea-gutter: 16px;
   --ea-nav-h: 84px;
   --ea-w: calc(100cqw - 2 * var(--ea-gutter));
-  --ea-grid: rgba(255, 255, 255, 0.09);
+  --ea-grid: rgba(34, 34, 34, 0.055);
   container-type: inline-size;
   min-height: 100svh;
   overflow: clip;
-  isolation: isolate;
-  background-color: #8a1418;
-  background-image:
-    linear-gradient(180deg, rgb(58 9 10 / 0) 46%, rgb(58 9 10 / 0.42) 100%),
-    radial-gradient(120% 90% at 50% -14%, rgb(239 68 68 / 0.45) 0%, rgb(138 20 24 / 0) 60%),
-    radial-gradient(95% 90% at 88% 114%, rgb(69 10 10 / 0.6) 0%, rgb(69 10 10 / 0) 62%),
-    radial-gradient(75% 70% at 4% 106%, rgb(185 28 28 / 0.35) 0%, rgb(138 20 24 / 0) 56%);
-}
-
-/* Light type over the red canvas; the reversed ink splash keeps its dark background and light copy */
-.ea-hero .text-ea-ink {
-  color: #f7f3f2;
-}
-
-.ea-hero .text-ea-page {
-  color: #8a1418;
-}
-
-/* The cursor-reveal duplicate of the surname: keep it legible over red instead of near-black ink */
-.ea-hero .ea-ink-last {
-  color: #ffd9cf;
-}
-
-.ea-hero .ea-intro-action:hover {
-  color: #8a1418;
-}
-
-/* Fine film grain over the red canvas — reads as material, not noise; also defeats banding */
-.ea-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.18;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='eaGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.28' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23eaGrain)'/%3E%3C/svg%3E");
-  background-size: 300px 300px;
+  background-color: var(--color-ea-page);
 }
 
 /* Clean white hero background (no grid/grain). */
@@ -2301,7 +2258,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * the introduction, the writing pad, the book and the social links follow it
  */
 .ea-stage {
-  padding-block: 24px 40px;
+  padding-block: 24px 48px;
 }
 
 .ea-canvas {
@@ -2313,10 +2270,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     'pad'
     'book'
     'socials';
-
-  /* Space rows with margins on the blocks that actually render: an omitted pad/book/socials
-     row must not leave an empty 48px gap behind it */
-  row-gap: 0;
+  row-gap: 48px;
 }
 
 .ea-figure {
@@ -2420,7 +2374,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-intro {
   grid-area: intro;
-  margin-top: 48px;
 }
 
 .ea-intro-roles {
@@ -2430,7 +2383,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   font-size: 11px;
   letter-spacing: 0.12em;
   margin-bottom: 14px;
-  text-wrap: balance;
 }
 
 .ea-intro-headline {
@@ -2450,16 +2402,15 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   max-width: 260px;
   font-size: 13px;
   line-height: 1.43;
-  text-wrap: pretty;
 }
 
 .ea-intro-action {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 42px;
   align-items: center;
   gap: 12px;
   margin-top: 18px;
-  padding: 0 18px;
+  padding: 0 16px;
   border-radius: 999px;
   background: var(--color-ea-ink);
   color: var(--color-ea-page);
@@ -2480,7 +2431,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-book {
   grid-area: book;
-  margin-top: 48px;
 }
 
 .ea-book-frame {
@@ -2497,7 +2447,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-socials {
   grid-area: socials;
-  margin-top: 48px;
 }
 
 @media (min-width: 640px) {
@@ -2531,7 +2480,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-pad {
   grid-area: pad;
   position: relative;
-  margin-top: 48px;
 }
 
 .ea-pad-inner {
@@ -2862,33 +2810,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     /* The portrait keeps its place against MONROE (which is set from the right edge), never nearer than 221px */
     --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
+    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
     /* The name's two lines: ELIAS's cap top, then MONROE's, then MONROE's baseline */
     --ea-last-top: calc(var(--ea-top) + 250 * var(--ea-u));
     --ea-last-base: calc(var(--ea-top) + 375 * var(--ea-u));
-
-    /* Centre the composition in a frame so it stays cohesive on very wide screens */
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: min(100%, 1560px);
-    transform: translateX(-50%);
+    inset: 0;
     display: block;
     container-type: size;
-
-    /**
-     * Portrait-led composition: the cut-out stands on the left of the frame and the copy becomes a
-     * right-hand column. The column starts a fixed 96px right of the coat (the cut-out's body ends at
-     * 85% of its width), so the gap never drifts as the screen grows, and it inherits the frame's
-     * remaining width up to a readable 560px. The name is placed from the middle so name + introduction
-     * stay optically centred as one block (the introduction's height is fixed on desktop, see below).
-     */
-    --ea-portrait-h: min(86cqh, calc((52cqw - 40px) / 0.85));
-    --ea-col-x: calc(0.85 * var(--ea-portrait-h) + 96px);
-    --ea-col-w: min(560px, calc(100% - var(--ea-col-x)));
-    --ea-name-size: clamp(40px, 5.2vw, 84px);
-    /* 2.2em is the two lines as they sit (1em + the signature's 1.2em); 174px is the intro's height */
-    --ea-name-top: calc(50% - 1.1 * var(--ea-name-size) - 97px);
   }
 
   .ea-figure {
@@ -2955,24 +2884,18 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     white-space: nowrap;
   }
 
-  /**
-   * Both lines start on the column's left edge and stack tightly; the size follows the screen down to a
-   * floor that keeps the surname (the longest word) inside the column on a small desktop.
-   */
   .ea-name-first {
-    top: var(--ea-name-top);
-    left: var(--ea-col-x);
-    margin: 0 0 0 -0.039em;
-    font-size: var(--ea-name-size);
-    line-height: 1;
+    top: calc(var(--ea-top) - 0.136em + 32 * var(--ea-u));
+    left: -0.039em;
+    margin: 0;
+    font-size: calc(200 * var(--ea-u));
   }
 
   .ea-name-last {
-    top: calc(var(--ea-name-top) + var(--ea-name-size));
-    right: auto;
-    left: var(--ea-col-x);
+    top: calc(var(--ea-last-top) - 0.136em - 52 * var(--ea-u));
+    right: calc(60 * var(--ea-u));
     margin: 0;
-    font-size: var(--ea-name-size);
+    font-size: calc(175 * var(--ea-u));
   }
 
   .ea-figure::after {
@@ -3035,48 +2958,46 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   /**
-   * Stands on the canvas bottom at its left edge, tall enough to anchor the composition but never so wide
-   * that the cut-out's coat (which runs to 85% of its width) reaches the text column
+   * Stands on the bottom edge with the top of its head 55px under the top of ELIAS. Its left edge stays put as
+   * it grows, never nearer than 221px, so the coat clears the social links and leaves MONROE's M readable
    */
   .ea-portrait {
     z-index: 2;
-    top: auto;
-    bottom: 0;
-    left: 0;
+    top: calc(100% - var(--ea-portrait-h));
+    left: var(--ea-portrait-left);
     height: var(--ea-portrait-h);
   }
 
-  /* The right-hand column: name, then roles, rule, description and the action, centred as one block */
   .ea-intro {
     position: absolute;
     z-index: 3;
-    top: calc(var(--ea-name-top) + 2.2 * var(--ea-name-size) + 20px);
-    left: var(--ea-col-x);
-    width: var(--ea-col-w);
+    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
+    left: 0;
+    width: calc(250 * var(--ea-u));
   }
 
-  /* Fixed sizes here keep the introduction's height stable, so the name + intro block stays centred */
+  /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
   .ea-intro-roles {
     gap: 0.4em 0.55em;
-    font-size: 11px;
+    font-size: max(10px, 10 * var(--ea-u));
     letter-spacing: 0.12em;
-    margin-bottom: 18px;
+    margin-bottom: calc(18 * var(--ea-u));
   }
 
   .ea-intro-headline {
-    font-size: 20px;
+    font-size: max(18px, 20 * var(--ea-u));
     line-height: 1.12;
-    margin-bottom: 26px;
+    margin-bottom: calc(26 * var(--ea-u));
   }
 
   .ea-intro-rule {
-    width: 52px;
-    margin-bottom: 26px;
+    width: calc(52 * var(--ea-u));
+    margin-bottom: calc(26 * var(--ea-u));
   }
 
   .ea-intro-description {
-    max-width: 320px;
-    font-size: 13px;
+    max-width: calc(240 * var(--ea-u));
+    font-size: max(13px, 13 * var(--ea-u));
     line-height: 1.6;
     text-wrap: pretty;
   }
@@ -3121,14 +3042,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
     left: 0;
   }
-
-  /* The stacked composition spaces rows with margins; desktop items are placed absolutely */
-  .ea-intro,
-  .ea-book,
-  .ea-pad,
-  .ea-socials {
-    margin-top: 0;
-  }
 }
 
 /**
@@ -3137,12 +3050,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  */
 .ea-link {
   position: relative;
-}
-
-.ea-link:focus-visible {
-  outline: 2px solid var(--color-ea-accent);
-  outline-offset: 3px;
-  border-radius: 2px;
 }
 
 /**
