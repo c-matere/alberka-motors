@@ -1750,22 +1750,30 @@ const HeroSection = () => {
           <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
             <div className='ea-figure'>
               <div className='ea-layer ea-layer-name ea-layer-base'>
-                <h1 className='ea-name font-ea-display font-bold uppercase'>
+                <h1 className='ea-name'>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
 
-                  {/* ELIAS is set letter by letter from below; MONROE drops in from above, right to left */}
+                  {/* Name reveals as whole words so script fonts keep their natural connections. */}
                   <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
-                    <MaskedWord text={NAME.first} delay={delays.first} from='below' />
+                    <span className='ea-letter-mask inline-block'>
+                      <m.span className='inline-block' initial={{ transform: 'translateY(110%)' }} animate={started ? { transform: 'translateY(0%)' } : undefined} transition={reveal(reduceMotion, delays.first, 1.05)}>
+                        {NAME.first}
+                      </m.span>
+                    </span>
                   </m.span>
                   <m.span className='ea-name-last ea-signature text-ea-ink' style={{ x: lastX, y: lastY }}>
-                    <MaskedWord text={NAME.last} delay={delays.last} from='above' reverse />
+                    <span className='ea-letter-mask inline-block'>
+                      <m.span className='inline-block' initial={{ transform: 'translateY(-110%)' }} animate={started ? { transform: 'translateY(0%)' } : undefined} transition={reveal(reduceMotion, delays.last, 1.05)}>
+                        {NAME.last}
+                      </m.span>
+                    </span>
                   </m.span>
                 </h1>
               </div>
 
               {spotActive && (
                 <div aria-hidden className='ea-layer ea-layer-name ea-layer-ink'>
-                  <div className='ea-name font-ea-display font-bold uppercase'>
+                  <div className='ea-name'>
                     <m.span className='ea-name-first ea-ink-first' style={{ x: firstX, y: firstY }}>
                       {NAME.first}
                     </m.span>
@@ -1905,19 +1913,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   background-color: var(--color-ea-page);
 }
 
-/* The grid is feathered: strongest in the centre, fading to the page colour at the edges */
+/* Clean white hero background (no grid/grain). */
 .ea-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--ea-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ea-grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 48%, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 68% at 50% 48%, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%);
+  content: none;
 }
 
 @media (min-width: 640px) {
@@ -2305,57 +2303,51 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   position: relative;
   display: flex;
   flex-direction: column;
-  line-height: 0.8;
+  line-height: 0.9;
+  font-family: 'Hurricane', cursive;
+  font-weight: 400;
+  text-transform: none;
+  --ea-mask-top: -0.12em;
+  --ea-mask-bottom: -0.2em;
 }
 
 /* Set on each line, not the heading, so the em resolves against the giant size rather than 16px */
 .ea-name-first,
 .ea-name-last {
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 /**
  * Each letter of the name is revealed inside a mask that hugs the capitals (overshoot included) rather than the
  * line box, so a letter in motion only ever shows within its own line and never crosses the other one
  */
-.ea-name {
-  --ea-mask-top: 0.015em;
-  --ea-mask-bottom: 0.015em;
-}
-
 .ea-letter-mask {
   clip-path: inset(var(--ea-mask-top) -0.25em var(--ea-mask-bottom) -0.25em);
 }
 
-/**
- * Inter's capitals start 0.039em inside their box and MONROE's box ends 0.05em past its last stroke (its
- * trailing letter-spacing included), so the margins put the ink itself on the container edges
- */
-
 .ea-name-first {
   position: relative;
   top: 4cqw;
-  font-size: 20cqw;
-  margin-left: -0.039em;
+  font-size: 24cqw;
+  margin-left: -0.01em;
 }
 
 .ea-name-last {
   position: relative;
-  top: -4cqw;
+  top: -2cqw;
   align-self: flex-end;
-  font-size: 19.5cqw;
-  margin-right: 4cqw;
+  font-size: 22cqw;
+  margin-right: 2cqw;
 }
 
 .ea-name .ea-signature {
-  /* The italic face has taller ascenders and descenders than the original capitals. */
   --ea-mask-top: -0.12em;
   --ea-mask-bottom: -0.24em;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: 'Hurricane', cursive;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   text-transform: none;
 }
 
