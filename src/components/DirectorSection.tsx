@@ -73,79 +73,9 @@ const CHAPTERS = [
   },
 ] as const;
 
-const LAND = feature(landTopology as Parameters<typeof feature>[0], 'land');
-const MAP_WIDTH = 720;
-const MAP_HEIGHT = 360;
-const MAP_PROJECTION = geoNaturalEarth1().fitExtent([[14, 14], [MAP_WIDTH - 14, MAP_HEIGHT - 14]], LAND);
-const MAP_PATH = geoPath(MAP_PROJECTION);
-const MOMBASA: [number, number] = [39.66, -4.04];
-const MARKETS = [
-  { name: 'Japan', position: [139.64, 35.45] as [number, number] },
-  { name: 'United Kingdom', position: [-1.4, 50.9] as [number, number] },
-  { name: 'Germany', position: [9.99, 53.55] as [number, number] },
-  { name: 'Thailand', position: [100.88, 13.1] as [number, number] },
-];
-
-function ChapterMedia({
-  poster,
-  video,
-  className,
-  alt,
-}: {
-  poster: string;
-  video: string;
-  className: string;
-  alt: string;
-}) {
-  return (
-    <video
-      className={className}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={poster}
-      aria-label={alt}
-    >
-      {/* Prefer a transparent WebM (alpha) when available; fall back to MP4. */}
-      <source src={video.replace(/\.mp4$/i, '.webm')} type="video/webm" />
-      <source src={video} type="video/mp4" />
-    </video>
-  );
-}
-
-function SourcingMap() {
-  const destination = MAP_PROJECTION(MOMBASA);
-  if (!destination) return null;
-
-  return (
-    <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className="w-full" role="img" aria-label="Japan, the United Kingdom, Germany and Thailand connected to Mombasa, Kenya">
-      <path d={MAP_PATH(LAND) ?? undefined} fill="#e7e5e4" stroke="#a8a29e" strokeWidth="0.7" />
-      {MARKETS.map((market) => {
-        const origin = MAP_PROJECTION(market.position);
-        if (!origin) return null;
-        const interpolate = geoInterpolate(market.position, MOMBASA);
-        const coordinates = Array.from({ length: 41 }, (_, index) => interpolate(index / 40));
-        const route = MAP_PATH({ type: 'LineString', coordinates });
-        return (
-          <g key={market.name}>
-            <path d={route ?? undefined} pathLength={1} className={`source-route source-route-${MARKETS.indexOf(market) + 1}`} fill="none" stroke="#dc2626" strokeOpacity="0.9" strokeWidth="1.6" strokeDasharray="1" strokeDashoffset="1" />
-            <circle className={`source-origin source-origin-${MARKETS.indexOf(market) + 1}`} cx={origin[0]} cy={origin[1]} r="4.8" fill="#dc2626" />
-            <text x={origin[0]} y={origin[1] - 12} textAnchor="middle" fill="#18181b" fontSize="13" fontWeight="700" fontFamily="Arial, sans-serif">{MARKETS.indexOf(market) + 1}</text>
-          </g>
-        );
-      })}
-      <circle className="source-destination-halo" cx={destination[0]} cy={destination[1]} r="7" fill="#dc2626" fillOpacity="0.35" />
-      <circle cx={destination[0]} cy={destination[1]} r="4.5" fill="#7f1d1d" />
-      <text x={destination[0] + 12} y={destination[1] + 5} fill="#18181b" fontSize="14" fontWeight="700" fontFamily="Arial, sans-serif">Mombasa</text>
-    </svg>
-  );
-}
-
 function FoundationVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#f7f4ec] [perspective:1400px]">
+    <div className="relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden [perspective:1400px]">
       <ChapterMedia
         poster={poster}
         video={video}
@@ -160,7 +90,7 @@ function FoundationVisual({ poster, video }: { poster: string; video: string }) 
         <p className="mt-1.5 font-mono text-[7px] uppercase tracking-[0.13em] text-[#52525b] sm:text-[8px]">The standard</p>
         <p className="mt-1 text-[clamp(16px,1.8vw,19px)] leading-[0.88] text-[#18181b]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>Quality.<br /><span className="text-[#3f3f46]">Integrity.</span><br /><span className="italic text-[#7f1d1d]">Trust.</span></p>
       </div>
-      <div className="absolute bottom-[7%] right-[5%] z-[1] bg-[#f7f4ec]/90 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.13em] text-[#3f3f46]">Mombasa, Kenya</div>
+      <div className="absolute bottom-[7%] right-[5%] z-[1] px-2 py-1 font-mono text-[7px] uppercase tracking-[0.13em] text-[#3f3f46]">Mombasa, Kenya</div>
       <div className="story-cover absolute inset-y-0 left-0 z-10 w-[62%] origin-left border-r border-[#d6caba] bg-[#fbf9f5] p-[7%] shadow-[18px_0_44px_rgba(23,20,18,0.3)] [transform-style:preserve-3d] motion-reduce:!transform-none">
         <div aria-hidden="true" className="absolute inset-3 border border-[#dc2626]/40 sm:inset-5" />
         <div className="relative flex h-full flex-col justify-between">
@@ -175,14 +105,13 @@ function FoundationVisual({ poster, video }: { poster: string; video: string }) 
 
 function DecisionVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="decision-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#131315]">
+    <div className="decision-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
       <ChapterMedia
         poster={poster}
         video={video}
         alt="A family considering a vehicle together, drawn in graphite and ink"
         className="chapter-art decision-car absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#f7f4ec]/95 via-[#f7f4ec]/65 to-transparent" />
       <div className="absolute inset-y-0 left-0 flex w-[54%] flex-col justify-center p-[7%]">
         <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#7f1d1d] sm:text-[10px]">Every journey is different</p>
         <div className="mt-4 border-l border-[#7f1d1d]/80 pl-4 sm:pl-5">
@@ -196,51 +125,44 @@ function DecisionVisual({ poster, video }: { poster: string; video: string }) {
 
 function SourcingVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="sourcing-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#111113]">
+    <div className="sourcing-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
       <ChapterMedia
         poster={poster}
         video={video}
         alt="A hand-drawn cargo ship carrying vehicles across the ocean"
         className="chapter-art sourcing-container absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-[#f7f4ec]/80" />
       <div className="absolute left-[6%] right-[6%] top-[7%] flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.15em] text-[#18181b] sm:text-[9px]"><span>From our sourcing markets</span><span className="text-[#7f1d1d]">To Kenya</span></div>
-      <div className="absolute inset-x-[5%] bottom-[7%] border border-black/10 bg-[#fbf9f5]/95 p-3 text-[#18181b] shadow-[0_8px_24px_rgba(23,20,18,0.15)] backdrop-blur-sm sm:p-4">
-        <SourcingMap />
-        <div className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-[7px] uppercase tracking-[0.12em] text-[#a1a1aa] sm:grid-cols-4 sm:text-[8px]">{MARKETS.map((market, index) => <span key={market.name}><span className="mr-1 text-[#dc2626]">0{index + 1}</span>{market.name}</span>)}</div>
-      </div>
     </div>
   );
 }
 
 function FinanceVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="finance-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#141416]">
+    <div className="finance-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
       <ChapterMedia
         poster={poster}
         video={video}
         alt="A hand-drawn key reached by three paths, illustrating flexible purchase choices"
         className="chapter-art finance-art absolute inset-0 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#f7f4ec]/95 via-transparent to-white/10" />
       <div className="absolute bottom-[5%] left-[5%] right-[5%] grid grid-cols-3 divide-x divide-black/20 border-t border-black/25 pt-2 text-center text-[8px] font-medium text-[#18181b] sm:text-[11px]">
         {['Cash payment', 'Bank financing', 'Hire purchase'].map((option, index) => <div key={option} className={`finance-option finance-option-${index + 1} px-1`}><span className="mb-1 block font-mono text-[7px] text-[#7f1d1d] sm:text-[8px]">0{index + 1}</span>{option}</div>)}
       </div>
-      <span className="absolute right-[5%] top-[5%] rounded-full border border-[#7f1d1d]/35 bg-[#f7f4ec]/90 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-[#27272a]">Illustrative · Not a quote</span>
+      <span className="absolute right-[5%] top-[5%] rounded-full border border-[#7f1d1d]/35 bg-white/90 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-[#27272a]">Illustrative note</span>
     </div>
   );
 }
 
 function FutureVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="future-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#101012]">
+    <div className="future-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
       <ChapterMedia
         poster={poster}
         video={video}
         alt="A hand-drawn car following a coastal road toward the horizon"
         className="chapter-art future-car absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#f7f4ec]/90 via-transparent to-white/10" />
       <div className="absolute bottom-[7%] left-[7%] right-[7%] flex items-end justify-between gap-4"><p className="max-w-[310px] text-[clamp(24px,4vw,44px)] italic leading-[0.95] text-[#18181b]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>The journey<br />continues.</p><span className="future-arrival grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#7f1d1d]/60 text-[#7f1d1d]"><ArrowRight size={17} /></span></div>
     </div>
   );
