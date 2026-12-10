@@ -223,7 +223,7 @@ function FutureVisual({ poster, video }: { poster: string; video: string }) {
       <ChapterMedia
         poster={poster}
         video={video}
-        alt="A hand-drawn car following a coastal road toward the horizon"
+        alt="A hand-drawn lighthouse on the Kenyan coast, its red beam sweeping across the sea at dawn"
         className="chapter-art future-car absolute inset-0 h-full w-full object-cover object-center"
       />
       <div className="absolute bottom-[7%] right-[7%]"><span className="future-arrival grid h-10 w-10 place-items-center rounded-full border border-[#7f1d1d]/60 text-[#7f1d1d]"><ArrowRight size={17} /></span></div>
