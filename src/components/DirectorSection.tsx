@@ -277,9 +277,9 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
                   <div className="mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.17em] sm:text-[10px]"><span className="text-[#7f1d1d]">{chapter.number}</span><span className="h-px w-6 bg-[#d6caba]" /><span className="text-[#6a6a6a]">{chapter.eyebrow}</span></div>
                   <h3 className="director-chapter-title max-w-[550px] text-[32px] font-medium leading-[1.04] tracking-[-0.035em] text-[#222222] sm:text-[42px] lg:text-[52px]">{chapter.title.split(/\s+/).map((word, wordIndex, allWords) => <React.Fragment key={`${wordIndex}-${word}`}><span className="director-title-word">{word}</span>{wordIndex < allWords.length - 1 ? ' ' : ''}</React.Fragment>)}</h3>
                   <blockquote className="ceo-message-quote relative mt-6 space-y-4 border-l border-[#7f1d1d] pl-7 pr-7 text-[34px] leading-[1.25] text-[#3f3f46] sm:text-[42px] sm:leading-[1.25]" style={{ fontFamily: "'Tangerine', cursive" }}>
-                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-open">?</span>
+                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-open">{'“'}</span>
                     {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-close">?</span>
+                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-close">{'”'}</span>
                   </blockquote>
                 </div>
               </article>
@@ -290,7 +290,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
             <div>
               <p className="text-[12px] text-[#6a6a6a]">Warm regards,</p>
               <p className="mt-1 text-[54px] leading-[0.9] text-[#222222] sm:text-[64px]" style={{ fontFamily: "'Hurricane', cursive", fontWeight: 400 }}>Waqas Rafique</p>
-              <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#6a6a6a] sm:text-[11px]">Chief Executive Officer <span className="px-1 text-[#7f1d1d]">?</span> Alberka Enterprises Ltd</p>
+              <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#6a6a6a] sm:text-[11px]">Chief Executive Officer <span className="px-1 text-[#7f1d1d]">{'·'}</span> Alberka Enterprises Ltd</p>
               <p className="mt-2 text-[12px] italic text-[#6a6a6a]">Your Trusted Car Partner Since 2008.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
