@@ -23,6 +23,8 @@ const CHAPTERS = [
       'Over the years, we have grown through the confidence of our customers, the dedication of our team and our commitment to doing business with honesty and transparency. Every milestone we have achieved reflects the relationships we have built and the trust our customers have placed in us.',
     ],
     visual: 'foundation',
+    poster: '/images/ceo-story/foundation.webp',
+    video: '/images/ceo-story/foundation.mp4',
   },
   {
     number: '02',
@@ -32,6 +34,8 @@ const CHAPTERS = [
       'We understand that purchasing a vehicle is an important decision. Whether it is your first car, a family vehicle, a luxury automobile or a commercial investment, our responsibility is to make your experience smooth, transparent and rewarding.',
     ],
     visual: 'decision',
+    poster: '/images/ceo-story/decision.webp',
+    video: '/images/ceo-story/decision.mp4',
   },
   {
     number: '03',
@@ -41,6 +45,8 @@ const CHAPTERS = [
       'Through our international sourcing network across Japan, the United Kingdom, Germany and Thailand, we continue to bring quality vehicles closer to our customers in Kenya.',
     ],
     visual: 'sourcing',
+    poster: '/images/ceo-story/sourcing.webp',
+    video: '/images/ceo-story/sourcing.mp4',
   },
   {
     number: '04',
@@ -50,6 +56,8 @@ const CHAPTERS = [
       'We also recognise that every customer has different financial needs. That is why we offer flexible purchasing solutions through cash payments, bank financing and hire purchase arrangements.',
     ],
     visual: 'finance',
+    poster: '/images/ceo-story/finance.webp',
+    video: '/images/ceo-story/finance.mp4',
   },
   {
     number: '05',
@@ -60,6 +68,8 @@ const CHAPTERS = [
       'Thank you for being part of our journey. Your trust inspires us, your satisfaction motivates us, and your support drives us forward.',
     ],
     visual: 'future',
+    poster: '/images/ceo-story/future.webp',
+    video: '/images/ceo-story/future.mp4',
   },
 ] as const;
 
@@ -75,6 +85,35 @@ const MARKETS = [
   { name: 'Germany', position: [9.99, 53.55] as [number, number] },
   { name: 'Thailand', position: [100.88, 13.1] as [number, number] },
 ];
+
+function ChapterMedia({
+  poster,
+  video,
+  className,
+  alt,
+}: {
+  poster: string;
+  video: string;
+  className: string;
+  alt: string;
+}) {
+  return (
+    <video
+      className={className}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster={poster}
+      aria-label={alt}
+    >
+      {/* Prefer a WebM alpha source when available (e.g. keyed/transparent export). */}
+      <source src={video.replace(/\.mp4$/i, '.webm')} type="video/webm" />
+      <source src={video} type="video/mp4" />
+    </video>
+  );
+}
 
 function SourcingMap() {
   const destination = MAP_PROJECTION(MOMBASA);
@@ -104,10 +143,15 @@ function SourcingMap() {
   );
 }
 
-function FoundationVisual() {
+function FoundationVisual({ poster, video }: { poster: string; video: string }) {
   return (
     <div className="relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#f7f4ec] [perspective:1400px]">
-      <img src="/images/ceo-story/foundation.webp" alt="A hand-drawn coastal Kenyan town, the beginning of a journey" className="chapter-art foundation-art absolute inset-y-0 left-[42%] h-full w-[58%] object-cover object-left" />
+      <ChapterMedia
+        poster={poster}
+        video={video}
+        alt="A hand-drawn coastal Kenyan town, the beginning of a journey"
+        className="chapter-art foundation-art absolute inset-y-0 left-[42%] h-full w-[58%] object-cover object-left"
+      />
       <div className="absolute left-[6%] top-[9%] z-[1] w-[34%] text-left">
         <span className="font-mono text-[7px] uppercase tracking-[0.14em] text-[#7f1d1d] sm:text-[8px]">The beginning</span>
         <p className="mt-1 text-[clamp(38px,5vw,52px)] font-semibold leading-[0.78] tracking-[-0.07em] text-[#18181b]">2008</p>
@@ -129,10 +173,15 @@ function FoundationVisual() {
   );
 }
 
-function DecisionVisual() {
+function DecisionVisual({ poster, video }: { poster: string; video: string }) {
   return (
     <div className="decision-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#131315]">
-      <img src="/images/ceo-story/decision.webp" alt="A family considering a vehicle together, drawn in graphite and ink" className="chapter-art decision-car absolute inset-0 h-full w-full object-cover object-center" />
+      <ChapterMedia
+        poster={poster}
+        video={video}
+        alt="A family considering a vehicle together, drawn in graphite and ink"
+        className="chapter-art decision-car absolute inset-0 h-full w-full object-cover object-center"
+      />
       <div className="absolute inset-0 bg-gradient-to-r from-[#f7f4ec]/95 via-[#f7f4ec]/65 to-transparent" />
       <div className="absolute inset-y-0 left-0 flex w-[54%] flex-col justify-center p-[7%]">
         <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#7f1d1d] sm:text-[10px]">Every journey is different</p>
@@ -145,10 +194,15 @@ function DecisionVisual() {
   );
 }
 
-function SourcingVisual() {
+function SourcingVisual({ poster, video }: { poster: string; video: string }) {
   return (
     <div className="sourcing-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#111113]">
-      <img src="/images/ceo-story/sourcing.webp" alt="A hand-drawn cargo ship carrying vehicles across the ocean" className="chapter-art sourcing-container absolute inset-0 h-full w-full object-cover object-center" />
+      <ChapterMedia
+        poster={poster}
+        video={video}
+        alt="A hand-drawn cargo ship carrying vehicles across the ocean"
+        className="chapter-art sourcing-container absolute inset-0 h-full w-full object-cover object-center"
+      />
       <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-[#f7f4ec]/80" />
       <div className="absolute left-[6%] right-[6%] top-[7%] flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.15em] text-[#18181b] sm:text-[9px]"><span>From our sourcing markets</span><span className="text-[#7f1d1d]">To Kenya</span></div>
       <div className="absolute inset-x-[5%] bottom-[7%] border border-black/10 bg-[#fbf9f5]/95 p-3 text-[#18181b] shadow-[0_8px_24px_rgba(23,20,18,0.15)] backdrop-blur-sm sm:p-4">
@@ -159,10 +213,15 @@ function SourcingVisual() {
   );
 }
 
-function FinanceVisual() {
+function FinanceVisual({ poster, video }: { poster: string; video: string }) {
   return (
     <div className="finance-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#141416]">
-      <img src="/images/ceo-story/finance.webp" alt="A hand-drawn key reached by three paths, illustrating flexible purchase choices" className="chapter-art finance-art absolute inset-0 h-full w-full object-cover" />
+      <ChapterMedia
+        poster={poster}
+        video={video}
+        alt="A hand-drawn key reached by three paths, illustrating flexible purchase choices"
+        className="chapter-art finance-art absolute inset-0 h-full w-full object-cover"
+      />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#f7f4ec]/95 via-transparent to-white/10" />
       <div className="absolute bottom-[5%] left-[5%] right-[5%] grid grid-cols-3 divide-x divide-black/20 border-t border-black/25 pt-2 text-center text-[8px] font-medium text-[#18181b] sm:text-[11px]">
         {['Cash payment', 'Bank financing', 'Hire purchase'].map((option, index) => <div key={option} className={`finance-option finance-option-${index + 1} px-1`}><span className="mb-1 block font-mono text-[7px] text-[#7f1d1d] sm:text-[8px]">0{index + 1}</span>{option}</div>)}
@@ -172,22 +231,28 @@ function FinanceVisual() {
   );
 }
 
-function FutureVisual() {
+function FutureVisual({ poster, video }: { poster: string; video: string }) {
   return (
     <div className="future-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#101012]">
-      <img src="/images/ceo-story/future.webp" alt="A hand-drawn car following a coastal road toward the horizon" className="chapter-art future-car absolute inset-0 h-full w-full object-cover object-center" />
+      <ChapterMedia
+        poster={poster}
+        video={video}
+        alt="A hand-drawn car following a coastal road toward the horizon"
+        className="chapter-art future-car absolute inset-0 h-full w-full object-cover object-center"
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-[#f7f4ec]/90 via-transparent to-white/10" />
       <div className="absolute bottom-[7%] left-[7%] right-[7%] flex items-end justify-between gap-4"><p className="max-w-[310px] text-[clamp(24px,4vw,44px)] italic leading-[0.95] text-[#18181b]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>The journey<br />continues.</p><span className="future-arrival grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#7f1d1d]/60 text-[#7f1d1d]"><ArrowRight size={17} /></span></div>
     </div>
   );
 }
 
-function ChapterVisual({ visual }: { visual: typeof CHAPTERS[number]['visual'] }) {
-  if (visual === 'foundation') return <FoundationVisual />;
-  if (visual === 'decision') return <DecisionVisual />;
-  if (visual === 'sourcing') return <SourcingVisual />;
-  if (visual === 'finance') return <FinanceVisual />;
-  return <FutureVisual />;
+function ChapterVisual({ chapter }: { chapter: typeof CHAPTERS[number] }) {
+  const media = { poster: chapter.poster, video: chapter.video };
+  if (chapter.visual === 'foundation') return <FoundationVisual {...media} />;
+  if (chapter.visual === 'decision') return <DecisionVisual {...media} />;
+  if (chapter.visual === 'sourcing') return <SourcingVisual {...media} />;
+  if (chapter.visual === 'finance') return <FinanceVisual {...media} />;
+  return <FutureVisual {...media} />;
 }
 
 export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet, onOpenCompanyProfile }) => {
@@ -262,7 +327,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
             {CHAPTERS.map((chapter, index) => (
               <article key={chapter.number} data-story-chapter="" className="group grid items-center gap-8 py-12 opacity-0 transition-opacity duration-700 ease-out data-[visible=true]:opacity-100 sm:gap-12 sm:py-16 lg:min-h-[74svh] lg:grid-cols-2 lg:gap-16 lg:py-20 motion-reduce:!transition-none">
                 <div className={`chapter-visual ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <ChapterVisual visual={chapter.visual} />
+                  <ChapterVisual chapter={chapter} />
                 </div>
                 <div className={`chapter-copy ${index % 2 === 1 ? 'lg:order-1' : ''} max-w-[580px]`}>
                   <div className="mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.17em] sm:text-[10px]"><span className="text-[#7f1d1d]">{chapter.number}</span><span className="h-px w-6 bg-[#d6caba]" /><span className="text-[#6a6a6a]">{chapter.eyebrow}</span></div>
