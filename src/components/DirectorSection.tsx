@@ -141,13 +141,6 @@ function DecisionVisual({ poster, video }: { poster: string; video: string }) {
         alt="A family considering a vehicle together, drawn in graphite and ink"
         className="chapter-art decision-car absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-y-0 left-0 flex w-[54%] flex-col justify-center p-[7%]">
-        <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#7f1d1d] sm:text-[10px]">Every journey is different</p>
-        <div className="mt-4 border-l border-[#7f1d1d]/80 pl-4 sm:pl-5">
-          {['Your first car', 'A family vehicle', 'A luxury automobile', 'A commercial investment'].map((item, index) => <div key={item} className={`decision-row decision-row-${index + 1} py-1.5 text-[clamp(10px,1.25vw,13px)] font-medium text-[#18181b]`}><span className="mr-2 font-mono text-[8px] text-[#7f1d1d]">0{index + 1}</span>{item}</div>)}
-        </div>
-      </div>
-      <div className="absolute bottom-[7%] right-[6%] font-mono text-[8px] uppercase tracking-[0.15em] text-[#27272a]/75">Choose with confidence</div>
     </div>
   );
 }
@@ -297,7 +290,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
             <div>
               <p className="text-[12px] text-[#6a6a6a]">Warm regards,</p>
               <p className="mt-1 text-[54px] leading-[0.9] text-[#222222] sm:text-[64px]" style={{ fontFamily: "'Hurricane', cursive", fontWeight: 400 }}>Waqas Rafique</p>
-              <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#6a6a6a] sm:text-[11px]">Chief Executive Officer <span className="px-1 text-[#7f1d1d]">·</span> Alberka Enterprises Ltd</p>
+              <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#6a6a6a] sm:text-[11px]">Chief Executive Officer <span className="px-1 text-[#7f1d1d]">?</span> Alberka Enterprises Ltd</p>
               <p className="mt-2 text-[12px] italic text-[#6a6a6a]">Your Trusted Car Partner Since 2008.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
