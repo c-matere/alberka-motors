@@ -17,7 +17,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useId, use
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowDownIcon, ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array< string | false | null | undefined >) => classes.filter(Boolean).join(' ')
@@ -994,7 +994,14 @@ const AuthorIntro = () => {
           transition={reveal(reduceMotion, start + 0.7, 0.8)}
         >
           <span>{INTRO.action.label}</span>
-          <ArrowRightIcon aria-hidden size={15} strokeWidth={1.8} />
+          <m.span
+            aria-hidden
+            className='ea-intro-action-arrow'
+            animate={reduceMotion ? undefined : { y: [0, 3, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <ArrowDownIcon size={15} strokeWidth={1.8} />
+          </m.span>
         </m.a>
       )}
     </div>
@@ -1016,6 +1023,9 @@ const SocialLinks = () => {
 
   // Vars
   const enter = (step: number) => reveal(reduceMotion, MOTION.delays.socials + step * 0.07, 0.8)
+
+  // Nothing to show: skip the empty labelled list (and its gap in the composition)
+  if (SOCIAL_LINKS.length === 0) return null
 
   return (
     <ul
@@ -1753,17 +1763,28 @@ const HeroSection = () => {
                 <h1 className='ea-name'>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
 
-                  {/* Name reveals as whole words so script fonts keep their natural connections. */}
+                  {/* A script face keeps its connections, so each name reveals as one word from below; the
+                      surname drops in from above, right to left */}
                   <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
                     <span className='ea-letter-mask inline-block'>
-                      <m.span className='inline-block' initial={{ transform: 'translateY(110%)' }} animate={started ? { transform: 'translateY(0%)' } : undefined} transition={reveal(reduceMotion, delays.first, 1.05)}>
+                      <m.span
+                        className='inline-block'
+                        initial={{ transform: 'translateY(110%)' }}
+                        animate={started ? { transform: 'translateY(0%)' } : undefined}
+                        transition={reveal(reduceMotion, delays.first, 1.05)}
+                      >
                         {NAME.first}
                       </m.span>
                     </span>
                   </m.span>
                   <m.span className='ea-name-last ea-signature text-ea-ink' style={{ x: lastX, y: lastY }}>
                     <span className='ea-letter-mask inline-block'>
-                      <m.span className='inline-block' initial={{ transform: 'translateY(-110%)' }} animate={started ? { transform: 'translateY(0%)' } : undefined} transition={reveal(reduceMotion, delays.last, 1.05)}>
+                      <m.span
+                        className='inline-block'
+                        initial={{ transform: 'translateY(-110%)' }}
+                        animate={started ? { transform: 'translateY(0%)' } : undefined}
+                        transition={reveal(reduceMotion, delays.last, 1.05)}
+                      >
                         {NAME.last}
                       </m.span>
                     </span>
@@ -1783,45 +1804,49 @@ const HeroSection = () => {
                   </div>
                 </div>
               )}
-
-              <div className='ea-layer ea-layer-portrait ea-layer-base'>
-                {/**
-                 * Revealed from its bottom edge upward while settling from a slight scale anchored there. It stays fully
-                 * opaque throughout, so the name never shows through it while it arrives
-                 */}
-                {IMAGES.portrait && (
-                <m.img
-                  src={IMAGES.portrait.src}
-                  alt={IMAGES.portrait.alt}
-                  width={IMAGES.portrait.width}
-                  height={IMAGES.portrait.height}
-                  fetchPriority='high'
-                  decoding='async'
-                  className='ea-portrait origin-bottom'
-                  style={{ x: portraitX }}
-                  initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }}
-                  animate={started ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : undefined}
-                  transition={reveal(reduceMotion, delays.portrait, 1.3)}
-                />
-                )}
-              </div>
-
-              {spotActive && IMAGES.portrait && (
-                <div aria-hidden className='ea-layer ea-layer-portrait ea-layer-ink'>
-                  <m.img
-                    src={IMAGES.portrait.src}
-                    alt=''
-                    width={IMAGES.portrait.width}
-                    height={IMAGES.portrait.height}
-                    decoding='async'
-                    className='ea-portrait ea-ink-portrait'
-                    style={{ x: portraitX }}
-                  />
-                </div>
-              )}
             </div>
 
             <AuthorIntro />
+
+            {/**
+             * The portrait sits after the copy in the DOM so the phone layout reads name, message, button, then the
+             * cut-out. On the wide composition the layer is absolute, so its place in the source has no visual effect.
+             */}
+            <div className='ea-layer ea-layer-portrait ea-layer-base'>
+              {/**
+               * Revealed from its bottom edge upward while settling from a slight scale anchored there. It stays fully
+               * opaque throughout, so the name never shows through it while it arrives
+               */}
+              {IMAGES.portrait && (
+              <m.img
+                src={IMAGES.portrait.src}
+                alt={IMAGES.portrait.alt}
+                width={IMAGES.portrait.width}
+                height={IMAGES.portrait.height}
+                fetchPriority='high'
+                decoding='async'
+                className='ea-portrait origin-bottom'
+                style={{ x: portraitX }}
+                initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }}
+                animate={started ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : undefined}
+                transition={reveal(reduceMotion, delays.portrait, 1.3)}
+              />
+              )}
+            </div>
+
+            {spotActive && IMAGES.portrait && (
+              <div aria-hidden className='ea-layer ea-layer-portrait ea-layer-ink'>
+                <m.img
+                  src={IMAGES.portrait.src}
+                  alt=''
+                  width={IMAGES.portrait.width}
+                  height={IMAGES.portrait.height}
+                  decoding='async'
+                  className='ea-portrait ea-ink-portrait'
+                  style={{ x: portraitX }}
+                />
+              </div>
+            )}
             <OnScreenContext.Provider value={onScreen}>
               {letter.messages.length > 0 && <TomorrowLetter />}
               {BOOKS.length > 0 && <FeaturedBook />}
@@ -1903,18 +1928,20 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * full viewport width (--ea-w); the design scales with it at every width.
  */
 .ea-hero {
+  /* Director hero: clean white canvas so the portrait and the red name lead the composition */
   --ea-gutter: 16px;
   --ea-nav-h: 84px;
   --ea-w: calc(100cqw - 2 * var(--ea-gutter));
-  --ea-grid: rgba(34, 34, 34, 0.055);
   container-type: inline-size;
   min-height: 100svh;
   overflow: clip;
+  isolation: isolate;
   background-color: var(--color-ea-page);
 }
 
-/* Clean white hero background (no grid/grain). */
-.ea-hero::before {
+/* Clean white hero background: no grid, grain or gradient overlays */
+.ea-hero::before,
+.ea-hero::after {
   content: none;
 }
 
@@ -2258,7 +2285,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * the introduction, the writing pad, the book and the social links follow it
  */
 .ea-stage {
-  padding-block: 24px 48px;
+  padding-block: 24px 40px;
 }
 
 .ea-canvas {
@@ -2266,11 +2293,19 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'figure'
-    'intro'
+    'roles'
+    'headline'
+    'rule'
+    'desc'
+    'portrait'
+    'action'
     'pad'
     'book'
     'socials';
-  row-gap: 48px;
+
+  /* Space rows with margins on the blocks that actually render: an omitted pad/book/socials
+     row must not leave an empty 48px gap behind it */
+  row-gap: 0;
 }
 
 .ea-figure {
@@ -2303,10 +2338,12 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   position: relative;
   display: flex;
   flex-direction: column;
-  line-height: 0.9;
   font-family: 'Hurricane', cursive;
   font-weight: 400;
+  line-height: 0.9;
   text-transform: none;
+
+  /* A script's flourishes run past the line box, so the reveal mask opens past it rather than cutting them */
   --ea-mask-top: -0.12em;
   --ea-mask-bottom: -0.2em;
 }
@@ -2317,10 +2354,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   letter-spacing: -0.01em;
 }
 
-/**
- * Each letter of the name is revealed inside a mask that hugs the capitals (overshoot included) rather than the
- * line box, so a letter in motion only ever shows within its own line and never crosses the other one
- */
 .ea-letter-mask {
   clip-path: inset(var(--ea-mask-top) -0.25em var(--ea-mask-bottom) -0.25em);
 }
@@ -2342,7 +2375,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-name .ea-signature {
   --ea-mask-top: -0.12em;
-  --ea-mask-bottom: -0.24em;
+  --ea-mask-bottom: -0.2em;
   font-family: 'Hurricane', cursive;
   font-style: normal;
   font-weight: 400;
@@ -2351,41 +2384,52 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   text-transform: none;
 }
 
-/* The paper the portrait stands on, where the composition's desk sits on a wide screen */
+/* The paper stage of the old overlapping composition: the phone layout now reads copy first, portrait after */
 .ea-figure::after {
-  /* Retain the mobile composition's staging height without a visible paper panel. */
-  content: '';
-  display: block;
-  width: 64cqw;
-  height: 60cqw;
-  margin: 3cqw 0 0 auto;
-  background: transparent;
+  content: none;
 }
 
+/* On phones the cut-out takes its own row under the copy, standing on a soft panel like the leadership cards */
 .ea-portrait {
-  position: absolute;
+  position: relative;
+  grid-area: portrait;
   z-index: 1;
-  top: 9cqw;
-  left: -3cqw;
-  height: calc(100% - 9cqw);
-  width: auto;
-  max-width: none;
+  top: auto;
+  left: auto;
+  justify-self: center;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-top: 28px;
+  padding: 6% 6% 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #f4f2ef 0%, #e9e6e1 100%);
+  object-fit: contain;
+  object-position: bottom;
 }
 
+/* The copy dissolves into the composition's grid so the action can follow the portrait on stacked screens */
 .ea-intro {
-  grid-area: intro;
+  display: contents;
 }
 
 .ea-intro-roles {
+  grid-area: roles;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75em;
+  gap: 0.7em;
+  font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
-  margin-bottom: 14px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  margin-top: 32px;
+  margin-bottom: 16px;
+  text-wrap: balance;
 }
 
 .ea-intro-headline {
+  grid-area: headline;
   font-size: 20px;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -2393,24 +2437,30 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-intro-rule {
+  grid-area: rule;
   width: 52px;
   height: 2px;
   margin-bottom: 22px;
 }
 
 .ea-intro-description {
-  max-width: 260px;
-  font-size: 13px;
-  line-height: 1.43;
+  grid-area: desc;
+  max-width: 34ch;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .ea-intro-action {
+  grid-area: action;
+  justify-self: start;
   display: inline-flex;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   gap: 12px;
   margin-top: 18px;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: 999px;
   background: var(--color-ea-ink);
   color: var(--color-ea-page);
@@ -2429,8 +2479,15 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   outline-offset: 3px;
 }
 
+/* The arrow keeps pointing at the message below, rocking gently inside the pill */
+.ea-intro-action-arrow {
+  display: inline-flex;
+  will-change: transform;
+}
+
 .ea-book {
   grid-area: book;
+  margin-top: 48px;
 }
 
 .ea-book-frame {
@@ -2447,6 +2504,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-socials {
   grid-area: socials;
+  margin-top: 48px;
 }
 
 @media (min-width: 640px) {
@@ -2454,22 +2512,24 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       'figure figure'
-      'intro book'
+      'roles roles'
+      'headline headline'
+      'rule rule'
+      'desc desc'
+      'portrait portrait'
+      'action action'
+      'book book'
       'pad pad'
       'socials socials';
     column-gap: 32px;
   }
-
-  .ea-figure::after {
-    height: 48cqw;
-  }
 }
 
 @media (max-width: 639px) {
-  /* Keep the signature beside the cutout's face so its first letter isn't hidden behind Waqas. */
+  /* The copy leads and the cut-out follows, so the surname can sit flush with the frame's right edge */
   .ea-name-last {
-    margin-right: -2cqw;
-    font-size: 16.5cqw;
+    margin-right: 0;
+    font-size: 20cqw;
   }
 }
 
@@ -2480,6 +2540,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-pad {
   grid-area: pad;
   position: relative;
+  margin-top: 48px;
 }
 
 .ea-pad-inner {
@@ -2810,14 +2871,36 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     /* The portrait keeps its place against MONROE (which is set from the right edge), never nearer than 221px */
     --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
-    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
     /* The name's two lines: ELIAS's cap top, then MONROE's, then MONROE's baseline */
     --ea-last-top: calc(var(--ea-top) + 250 * var(--ea-u));
     --ea-last-base: calc(var(--ea-top) + 375 * var(--ea-u));
+
+    /* Centre the composition in a frame so it stays cohesive on very wide screens */
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: min(100%, 1560px);
+    transform: translateX(-50%);
     display: block;
     container-type: size;
+
+    /**
+     * Portrait-led composition: the cut-out stands on the left of the frame and the copy becomes a
+     * right-hand column. The column starts a fixed 96px right of the coat (the cut-out's body ends at
+     * 85% of its width), so the gap never drifts as the screen grows, and it inherits the frame's
+     * remaining width up to a readable 560px. The name is placed from the middle so name + introduction
+     * stay optically centred as one block (the introduction's height is fixed on desktop, see below).
+     */
+    --ea-portrait-h: min(86cqh, calc((52cqw - 40px) / 0.85));
+    --ea-col-x: calc(0.85 * var(--ea-portrait-h) + 96px);
+    --ea-col-w: min(560px, calc(100% - var(--ea-col-x)));
+    --ea-name-size: clamp(56px, 6.6vw, 108px);
+    /* The script's two lines stack closer than their em boxes; this is the ink-to-ink line advance */
+    --ea-name-line: calc(0.78 * var(--ea-name-size));
+    /* Total height the name occupies, used to centre name + intro as one block (174px is the intro) */
+    --ea-name-h: calc(var(--ea-name-line) + 1.05 * var(--ea-name-size));
+    --ea-name-top: calc(50% - var(--ea-name-h) / 2 - 97px);
   }
 
   .ea-figure {
@@ -2865,18 +2948,18 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     -webkit-mask-image: var(--ea-spot);
   }
 
-  /* At a line height of 1 the capitals sit 0.124em below the box top and end 0.124em above its bottom */
+  /* A script's ink does not sit inside a line-height 1 box, so the reveal mask opens past the em box */
   .ea-name {
-    --ea-mask-top: 0.115em;
-    --ea-mask-bottom: 0.115em;
+    --ea-mask-top: -0.12em;
+    --ea-mask-bottom: -0.2em;
     position: static;
     display: block;
-    line-height: 1;
+    line-height: 0.9;
   }
 
   /**
-   * Placed by their cap tops (0.136em is the gap Inter leaves above a capital at a line height of 1): ELIAS
-   * 220px tall and 881px wide, MONROE 164px tall and 1008px wide, with the ink on the container edges
+   * Placed by their tops with the script's own offsets: the pair is set flush on the column's left edge and
+   * the surname sits under the given name, sharing that edge so the lockup reads as one signature block.
    */
   .ea-name-first,
   .ea-name-last {
@@ -2885,17 +2968,20 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-name-first {
-    top: calc(var(--ea-top) - 0.136em + 32 * var(--ea-u));
-    left: -0.039em;
+    top: var(--ea-name-top);
+    left: var(--ea-col-x);
     margin: 0;
-    font-size: calc(200 * var(--ea-u));
+    font-size: var(--ea-name-size);
+    line-height: 0.9;
   }
 
   .ea-name-last {
-    top: calc(var(--ea-last-top) - 0.136em - 52 * var(--ea-u));
-    right: calc(60 * var(--ea-u));
+    top: calc(var(--ea-name-top) + var(--ea-name-line));
+    right: auto;
+    left: var(--ea-col-x);
     margin: 0;
-    font-size: calc(175 * var(--ea-u));
+    font-size: var(--ea-name-size);
+    line-height: 0.9;
   }
 
   .ea-figure::after {
@@ -2958,47 +3044,61 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   /**
-   * Stands on the bottom edge with the top of its head 55px under the top of ELIAS. Its left edge stays put as
-   * it grows, never nearer than 221px, so the coat clears the social links and leaves MONROE's M readable
+   * Stands on the canvas bottom at its left edge, tall enough to anchor the composition but never so wide
+   * that the cut-out's coat (which runs to 85% of its width) reaches the text column
    */
   .ea-portrait {
     z-index: 2;
-    top: calc(100% - var(--ea-portrait-h));
-    left: var(--ea-portrait-left);
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
     height: var(--ea-portrait-h);
+    aspect-ratio: auto;
+    margin-top: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    object-fit: fill;
+    object-position: 50% 50%;
   }
 
+  /* The right-hand column: name, then roles, rule, description and the action, centred as one block */
   .ea-intro {
+    display: block;
     position: absolute;
     z-index: 3;
-    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
-    left: 0;
-    width: calc(250 * var(--ea-u));
+    top: calc(var(--ea-name-top) + var(--ea-name-h) + 20px);
+    left: var(--ea-col-x);
+    width: var(--ea-col-w);
   }
 
-  /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
+  /* Fixed sizes here keep the introduction's height stable, so the name + intro block stays centred */
   .ea-intro-roles {
     gap: 0.4em 0.55em;
-    font-size: max(10px, 10 * var(--ea-u));
-    letter-spacing: 0.12em;
-    margin-bottom: calc(18 * var(--ea-u));
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    margin-top: 0;
+    margin-bottom: 18px;
   }
 
   .ea-intro-headline {
-    font-size: max(18px, 20 * var(--ea-u));
+    font-size: 20px;
     line-height: 1.12;
-    margin-bottom: calc(26 * var(--ea-u));
+    margin-bottom: 26px;
   }
 
   .ea-intro-rule {
-    width: calc(52 * var(--ea-u));
-    margin-bottom: calc(26 * var(--ea-u));
+    width: 52px;
+    margin-bottom: 26px;
   }
 
   .ea-intro-description {
-    max-width: calc(240 * var(--ea-u));
-    font-size: max(13px, 13 * var(--ea-u));
-    line-height: 1.6;
+    max-width: 34ch;
+    font-size: 14px;
+    line-height: 1.65;
     text-wrap: pretty;
   }
 
@@ -3042,6 +3142,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
     left: 0;
   }
+
+  /* The stacked composition spaces rows with margins; desktop items are placed absolutely */
+  .ea-intro,
+  .ea-book,
+  .ea-pad,
+  .ea-socials {
+    margin-top: 0;
+  }
 }
 
 /**
@@ -3050,6 +3158,12 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  */
 .ea-link {
   position: relative;
+}
+
+.ea-link:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 /**
@@ -3093,6 +3207,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   max-height: 70%;
   height: auto;
   overflow: visible;
+}
+
+/* The opening scene is the one dark surface left in the hero, so it keeps the lighter accent for its light copy */
+.ea-splash {
+  --color-ea-accent: #ffb3a0;
 }
 
 /* With reduced motion the splash never shows, even for the moment before the script decides to skip it */

@@ -345,7 +345,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
           <footer className="flex flex-col gap-8 py-12 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-[12px] text-[#6a6a6a]">Warm regards,</p>
-              <p className="mt-1 text-[42px] italic leading-none text-[#222222] sm:text-[50px]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>Waqas Rafique</p>
+              <p className="mt-1 text-[54px] leading-[0.9] text-[#222222] sm:text-[64px]" style={{ fontFamily: "'Hurricane', cursive", fontWeight: 400 }}>Waqas Rafique</p>
               <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#6a6a6a] sm:text-[11px]">Chief Executive Officer <span className="px-1 text-[#7f1d1d]">·</span> Alberka Enterprises Ltd</p>
               <p className="mt-2 text-[12px] italic text-[#6a6a6a]">Your Trusted Car Partner Since 2008.</p>
             </div>
