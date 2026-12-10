@@ -264,35 +264,57 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
     gsap.registerPlugin(ScrollTrigger);
     const desktopPin = window.matchMedia('(min-width: 1024px)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const context = gsap.context(() => {
-      chapters.forEach((chapter) => {
-        const words = chapter.querySelectorAll<HTMLElement>('.director-title-word');
-        if (!words.length) return;
-        if (reducedMotion) {
-          gsap.set(words, { color: '#18181b' });
-          return;
-        }
+    let context: ReturnType<typeof gsap.context> | null = null;
+    let cancelled = false;
 
-        gsap.set(words, { color: '#737373' });
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: desktopPin ? chapter : chapter.querySelector('.director-chapter-title'),
-            start: desktopPin ? 'top 112px' : 'top 84%',
-            end: desktopPin ? '+=75%' : 'top 28%',
-            scrub: true,
-            pin: desktopPin ? chapter : false,
-            pinSpacing: desktopPin,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        }).to(words, { color: '#18181b', stagger: 0.055, ease: 'none' });
-      });
-    }, section);
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    /**
+     * A pinned chapter is fixed under the 5rem navbar, so anything taller than the remaining
+     * viewport never comes fully into view while it is pinned. Only pin chapters that fit;
+     * taller ones reveal their full message through normal scrolling instead.
+     */
+    const buildScroll = () => {
+      if (cancelled) return;
+      const available = window.innerHeight - 112;
+      context?.revert();
+      context = gsap.context(() => {
+        chapters.forEach((chapter) => {
+          const words = chapter.querySelectorAll<HTMLElement>('.director-title-word');
+          if (!words.length) return;
+          if (reducedMotion) {
+            gsap.set(words, { color: '#18181b' });
+            return;
+          }
+
+          const pin = desktopPin && chapter.offsetHeight <= available;
+          gsap.set(words, { color: '#737373' });
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: pin ? chapter : chapter.querySelector('.director-chapter-title'),
+              start: pin ? 'top 112px' : 'top 84%',
+              end: pin ? '+=75%' : 'top 28%',
+              scrub: true,
+              pin,
+              pinSpacing: pin,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          }).to(words, { color: '#18181b', stagger: 0.055, ease: 'none' });
+        });
+      }, section);
+      ScrollTrigger.refresh();
+    };
+
+    // Measure after the webfonts settle, otherwise the script quote's height is estimated wrong
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(buildScroll);
+    } else {
+      buildScroll();
+    }
 
     return () => {
+      cancelled = true;
       observer?.disconnect();
-      context.revert();
+      context?.revert();
     };
   }, []);
 
@@ -304,7 +326,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
         <div className="relative mx-auto max-w-[1320px] px-5 pt-16 sm:px-8 sm:pt-24 lg:px-12">
           <header className="max-w-[920px] pb-10 sm:pb-14">
             <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7f1d1d] sm:text-[11px]"><span className="h-px w-8 bg-[#7f1d1d]" /> A message from our CEO <span className="text-[#a1a1aa]">/</span> Mombasa, Kenya</p>
-            <h2 className="text-[40px] font-semibold leading-[0.98] tracking-[-0.04em] text-[#222222] sm:text-[62px] lg:text-[78px]">More than cars.<br /><span className="font-normal italic text-[#52525b]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>A commitment to excellence.</span></h2>
+            <h2 className="text-[40px] font-semibold leading-[0.98] tracking-[-0.04em] text-[#222222] sm:text-[62px] lg:text-[78px]">More than cars.<br /><span className="block font-normal text-[60px] leading-[0.8] tracking-[-0.01em] text-[#52525b] sm:text-[88px] lg:text-[112px]" style={{ fontFamily: "'Tangerine', cursive" }}>A commitment to excellence.</span></h2>
             <div className="mt-7 flex items-center gap-3 font-mono text-[8px] uppercase tracking-[0.16em] text-[#6a6a6a] sm:text-[9px]"><span>Five chapters</span><span className="h-px w-8 bg-[#d4d4d8]" /><span>One continuing journey</span><ArrowDown size={12} className="ml-auto text-[#7f1d1d]" /></div>
           </header>
 
