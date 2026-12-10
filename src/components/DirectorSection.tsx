@@ -73,6 +73,35 @@ const CHAPTERS = [
   },
 ] as const;
 
+function ChapterMedia({
+  poster,
+  video,
+  className,
+  alt,
+}: {
+  poster: string;
+  video: string;
+  className: string;
+  alt: string;
+}) {
+  return (
+    <video
+      className={className}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster={poster}
+      aria-label={alt}
+    >
+      {/* Prefer a transparent WebM (alpha) when available; fall back to MP4. */}
+      <source src={video.replace(/\.mp4$/i, '.webm')} type="video/webm" />
+      <source src={video} type="video/mp4" />
+    </video>
+  );
+}
+
 function FoundationVisual({ poster, video }: { poster: string; video: string }) {
   return (
     <div className="relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden [perspective:1400px]">
@@ -254,10 +283,10 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
                 <div className={`chapter-copy ${index % 2 === 1 ? 'lg:order-1' : ''} max-w-[580px]`}>
                   <div className="mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.17em] sm:text-[10px]"><span className="text-[#7f1d1d]">{chapter.number}</span><span className="h-px w-6 bg-[#d6caba]" /><span className="text-[#6a6a6a]">{chapter.eyebrow}</span></div>
                   <h3 className="director-chapter-title max-w-[550px] text-[32px] font-medium leading-[1.04] tracking-[-0.035em] text-[#222222] sm:text-[42px] lg:text-[52px]">{chapter.title.split(/\s+/).map((word, wordIndex, allWords) => <React.Fragment key={`${wordIndex}-${word}`}><span className="director-title-word">{word}</span>{wordIndex < allWords.length - 1 ? ' ' : ''}</React.Fragment>)}</h3>
-                  <blockquote className="ceo-message-quote relative mt-6 space-y-4 border-l border-[#7f1d1d] pl-7 pr-7 text-[19px] leading-[1.55] text-[#3f3f46] sm:text-[22px] sm:leading-[1.55]">
-                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-open">“</span>
+                  <blockquote className="ceo-message-quote relative mt-6 space-y-4 border-l border-[#7f1d1d] pl-7 pr-7 text-[34px] leading-[1.25] text-[#3f3f46] sm:text-[42px] sm:leading-[1.25]" style={{ fontFamily: "'Tangerine', cursive" }}>
+                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-open">?</span>
                     {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-close">”</span>
+                    <span aria-hidden="true" className="ceo-quote-mark ceo-quote-close">?</span>
                   </blockquote>
                 </div>
               </article>
