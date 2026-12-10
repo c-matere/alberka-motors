@@ -73,6 +73,47 @@ const CHAPTERS = [
   },
 ] as const;
 
+const LAND = feature(landTopology as Parameters<typeof feature>[0], 'land');
+const MAP_WIDTH = 720;
+const MAP_HEIGHT = 360;
+const MAP_PROJECTION = geoNaturalEarth1().fitExtent([[14, 14], [MAP_WIDTH - 14, MAP_HEIGHT - 14]], LAND);
+const MAP_PATH = geoPath(MAP_PROJECTION);
+const MOMBASA: [number, number] = [39.66, -4.04];
+const MARKETS = [
+  { name: 'Japan', position: [139.64, 35.45] as [number, number] },
+  { name: 'United Kingdom', position: [-1.4, 50.9] as [number, number] },
+  { name: 'Germany', position: [9.99, 53.55] as [number, number] },
+  { name: 'Thailand', position: [100.88, 13.1] as [number, number] },
+];
+
+function SourcingMap() {
+  const destination = MAP_PROJECTION(MOMBASA);
+  if (!destination) return null;
+
+  return (
+    <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className="h-full w-full" role="img" aria-label="Japan, the United Kingdom, Germany and Thailand connected to Mombasa, Kenya">
+      <path d={MAP_PATH(LAND) ?? undefined} fill="#e7e5e4" stroke="#a8a29e" strokeWidth="0.7" />
+      {MARKETS.map((market) => {
+        const origin = MAP_PROJECTION(market.position);
+        if (!origin) return null;
+        const interpolate = geoInterpolate(market.position, MOMBASA);
+        const coordinates = Array.from({ length: 41 }, (_, index) => interpolate(index / 40));
+        const route = MAP_PATH({ type: 'LineString', coordinates });
+        return (
+          <g key={market.name}>
+            <path d={route ?? undefined} pathLength={1} className={`source-route source-route-${MARKETS.indexOf(market) + 1}`} fill="none" stroke="#dc2626" strokeOpacity="0.9" strokeWidth="1.6" strokeDasharray="1" strokeDashoffset="1" />
+            <circle className={`source-origin source-origin-${MARKETS.indexOf(market) + 1}`} cx={origin[0]} cy={origin[1]} r="4.8" fill="#dc2626" />
+            <text x={origin[0]} y={origin[1] - 12} textAnchor="middle" fill="#18181b" fontSize="13" fontWeight="700" fontFamily="Arial, sans-serif">{MARKETS.indexOf(market) + 1}</text>
+          </g>
+        );
+      })}
+      <circle className="source-destination-halo" cx={destination[0]} cy={destination[1]} r="7" fill="#dc2626" fillOpacity="0.35" />
+      <circle cx={destination[0]} cy={destination[1]} r="4.5" fill="#7f1d1d" />
+      <text x={destination[0] + 12} y={destination[1] + 5} fill="#18181b" fontSize="14" fontWeight="700" fontFamily="Arial, sans-serif">Mombasa</text>
+    </svg>
+  );
+}
+
 function ChapterMedia({
   poster,
   video,
@@ -145,16 +186,16 @@ function DecisionVisual({ poster, video }: { poster: string; video: string }) {
   );
 }
 
-function SourcingVisual({ poster, video }: { poster: string; video: string }) {
+function SourcingVisual() {
   return (
-    <div className="sourcing-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
-      <ChapterMedia
-        poster={poster}
-        video={video}
-        alt="A hand-drawn cargo ship carrying vehicles across the ocean"
-        className="chapter-art sourcing-container absolute inset-0 h-full w-full object-cover object-center"
-      />
-      <div className="absolute left-[6%] right-[6%] top-[7%] flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.15em] text-[#18181b] sm:text-[9px]"><span>From our sourcing markets</span><span className="text-[#7f1d1d]">To Kenya</span></div>
+    <div className="sourcing-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden border border-black/10 bg-[#f7f4ec]">
+      <div className="absolute left-[6%] right-[6%] top-[7%] z-[1] flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.15em] text-[#18181b] sm:text-[9px]"><span>From our sourcing markets</span><span className="text-[#7f1d1d]">To Kenya</span></div>
+      <div className="absolute inset-x-[4%] bottom-[14%] top-[16%] flex items-center">
+        <SourcingMap />
+      </div>
+      <div className="absolute bottom-[5%] left-[6%] right-[6%] grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-[7px] uppercase tracking-[0.12em] text-[#52525b] sm:grid-cols-4 sm:text-[8px]">
+        {MARKETS.map((market, index) => <span key={market.name}><span className="mr-1 text-[#dc2626]">0{index + 1}</span>{market.name}</span>)}
+      </div>
     </div>
   );
 }
@@ -185,7 +226,7 @@ function FutureVisual({ poster, video }: { poster: string; video: string }) {
         alt="A hand-drawn car following a coastal road toward the horizon"
         className="chapter-art future-car absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute bottom-[7%] left-[7%] right-[7%] flex items-end justify-between gap-4"><p className="max-w-[310px] text-[clamp(24px,4vw,44px)] italic leading-[0.95] text-[#18181b]" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>The journey<br />continues.</p><span className="future-arrival grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#7f1d1d]/60 text-[#7f1d1d]"><ArrowRight size={17} /></span></div>
+      <div className="absolute bottom-[7%] right-[7%]"><span className="future-arrival grid h-10 w-10 place-items-center rounded-full border border-[#7f1d1d]/60 text-[#7f1d1d]"><ArrowRight size={17} /></span></div>
     </div>
   );
 }
@@ -194,7 +235,7 @@ function ChapterVisual({ chapter }: { chapter: typeof CHAPTERS[number] }) {
   const media = { poster: chapter.poster, video: chapter.video };
   if (chapter.visual === 'foundation') return <FoundationVisual {...media} />;
   if (chapter.visual === 'decision') return <DecisionVisual {...media} />;
-  if (chapter.visual === 'sourcing') return <SourcingVisual {...media} />;
+  if (chapter.visual === 'sourcing') return <SourcingVisual />;
   if (chapter.visual === 'finance') return <FinanceVisual {...media} />;
   return <FutureVisual {...media} />;
 }
