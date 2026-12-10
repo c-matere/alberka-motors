@@ -108,7 +108,7 @@ function ChapterMedia({
       poster={poster}
       aria-label={alt}
     >
-      {/* Prefer a WebM alpha source when available (e.g. keyed/transparent export). */}
+      {/* Prefer a transparent WebM (alpha) when available; fall back to MP4. */}
       <source src={video.replace(/\.mp4$/i, '.webm')} type="video/webm" />
       <source src={video} type="video/mp4" />
     </video>
