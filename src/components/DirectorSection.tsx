@@ -29,7 +29,7 @@ const CHAPTERS = [
   {
     number: '02',
     eyebrow: 'The decision',
-    title: 'A vehicle is a meaningful choice.',
+    title: 'A vehicle is a meaningful decision.',
     paragraphs: [
       'We understand that purchasing a vehicle is an important decision. Whether it is your first car, a family vehicle, a luxury automobile or a commercial investment, our responsibility is to make your experience smooth, transparent and rewarding.',
     ],
