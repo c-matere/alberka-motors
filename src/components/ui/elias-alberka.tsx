@@ -14,10 +14,10 @@ export function EliasAlberka() {
         action: { label: 'Read the CEO message', href: '#ceo-message' },
       }}
       portrait={{
-        src: '/team/waqas-hero.webp',
+        src: '/team/waqas-facing-forward.webp',
         alt: 'Waqas Rafique, Chief Executive Officer of Alberka Enterprises Ltd',
-        width: 1200,
-        height: 1200,
+        width: 2048,
+        height: 2048,
       }}
     />
   )
