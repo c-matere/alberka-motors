@@ -39,8 +39,24 @@ import {
   Share2,
   Download,
   FileCheck2,
-  Search
+  Search,
+  DoorOpen,
+  KeyRound,
+  Snowflake,
+  Blinds,
+  Sun,
+  Lightbulb,
+  Camera,
+  Radar,
+  Monitor,
+  Eye,
+  Package,
+  Disc3,
+  CircleGauge,
+  Fuel,
+  Cog
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Vehicle, EditorialFeature, FeatureSlide, vehicleDisplayName } from '../data/vehicles';
 import { SkeletonImage } from './SkeletonImage';
 import { SectionGradientFade } from './SectionGradientFade';
@@ -79,6 +95,60 @@ const isSupplied = (value?: string | null): value is string => {
   const clean = (value ?? '').trim();
   if (!clean) return false;
   return !/^(not supplied|n\/?a|unknown|pending|documentation pending verification|—|-)$/i.test(clean);
+};
+
+/**
+ * Feature taglines are comma/middot separated lists in the CMS. Long prose
+ * taglines are kept as a lead paragraph instead of being cut into fake rows.
+ */
+const parseFeatureList = (value?: string | null): string[] => {
+  const raw = (value ?? '').trim();
+  if (!raw) return [];
+  const parts = raw
+    .split(/\s*[,·]\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length < 2) return [];
+  if (parts.some((part) => part.length > 52)) return [];
+  return Array.from(new Set(parts)).slice(0, 10);
+};
+
+/** Map an amenity label to a quiet line icon; fall back to a neutral check. */
+const FEATURE_ICON_RULES: Array<[RegExp, LucideIcon]> = [
+  [/steering/, CircleGauge],
+  [/awd|4wd|all.?wheel.?drive|drivetrain/, Cpu],
+  [/wheel|alloy|rim|tyre|tire/, Disc3],
+  [/sliding|door/, DoorOpen],
+  [/seat|captain/, Armchair],
+  [/push.?to.?start|push.?button|smart key|keyless/, KeyRound],
+  [/climate|air condition|aircon|air vent|a\/c/, Snowflake],
+  [/sunroof|moon roof|panorama/, Sun],
+  [/wiper|window/, Blinds],
+  [/camera|dash ?cam|reverse/, Camera],
+  [/mirror/, Eye],
+  [/sensor|radar|cruise|parking/, Radar],
+  [/airbag|abs|brake|locking|safety/, ShieldCheck],
+  [/headlight|fog|light|drl|projector/, Lightbulb],
+  [/transmission|gearbox|automatic|manual/, Cog],
+  [/infotainment|touch ?screen|multimedia|display|screen/, Monitor],
+  [/radio|cd player|am\/fm|speaker|audio|sound|jbl|harman/, Volume2],
+  [/hybrid|e.?power|electric|battery/, Zap],
+  [/engine|vvt|diesel|skyactiv|turbo|drive|petrol|v6|v8/, Cpu],
+  [/cargo|boot|trunk|cup holder|storage|seater/, Package],
+  [/leather|fabric|trim|interior|piping|two.?tone|wood/, Layers],
+  [/body kit|grille|spoiler|chrome|bumper|styling/, Sparkles],
+  [/edition|package/, Award],
+  [/paint|finish|colour|color|pearl|metallic|black|white|silver|grey|gray/, Palette],
+  [/fuel|econom/, Fuel],
+  [/mileage|km|cc/, Gauge],
+];
+
+const featureIcon = (feature: string): LucideIcon => {
+  const label = feature.toLowerCase();
+  for (const [pattern, icon] of FEATURE_ICON_RULES) {
+    if (pattern.test(label)) return icon;
+  }
+  return CheckCircle2;
 };
 
 /** Compute the showroom state in Kenya time, never a hardcoded "Open now". */
@@ -423,6 +493,10 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
   const drivetrain = isSupplied(vehicle.drivetrain) ? vehicle.drivetrain : null;
   const enginePower = isSupplied(vehicle.power) ? vehicle.power : null;
   const inspectionStatus = isSupplied(vehicle.inspectionStatus) ? vehicle.inspectionStatus : null;
+
+  const featureList = parseFeatureList(vehicle.tagline);
+  const taglineProse = featureList.length === 0 ? (vehicle.tagline || '').trim() : '';
+  const proseLead = taglineProse && !/[.!?]$/.test(taglineProse) ? `${taglineProse}.` : taglineProse;
 
   const make = vehicle.name.split(' ')[0] || 'TOYOTA';
   const bodyTypeUpper = (vehicle.bodyType || 'SUV').toUpperCase();
@@ -1094,9 +1168,35 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222]">
                 About this vehicle
               </h2>
+              {proseLead ? (
+                <p className="max-w-[62ch] text-[14px] font-normal leading-relaxed text-[#222222]">
+                  {proseLead}
+                </p>
+              ) : null}
               <p className="max-w-[62ch] text-[14px] font-normal leading-relaxed text-[#222222]">
-                {vehicle.tagline || vehicle.moniker}. This {vehicleDisplayName(vehicle.year, vehicle.name)} has been hand-selected from Japanese wholesale auctions for mechanical durability and resale retention on Kenyan roads.
+                This {vehicleDisplayName(vehicle.year, vehicle.name)} has been hand-selected from Japanese wholesale auctions for mechanical durability and resale retention on Kenyan roads.
               </p>
+
+              {featureList.length > 0 ? (
+                <ul className="mt-1 grid grid-cols-1 auto-rows-fr gap-x-8 border-t border-[#ebebeb] sm:grid-cols-2">
+                  {featureList.map((feature) => {
+                    const FeatureIcon = featureIcon(feature);
+                    return (
+                      <li
+                        key={feature}
+                        className="flex items-center gap-3 border-b border-[#ebebeb] py-2.5 text-[13px] leading-snug text-[#222222]"
+                      >
+                        <FeatureIcon
+                          className="h-4 w-4 shrink-0 text-[#222222]"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>{feature}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
             </div>
 
             {/* Key specs as one quiet matrix */}

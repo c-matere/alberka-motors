@@ -102,3 +102,23 @@ Craft 0.25, Functionality 0.10. Pass threshold 7.5.
    the 44px comfort target on touch.
 3. The reviews header elsewhere on the site still shows "4.8 · 124 reviews on
    Google" without a verified source; unresolved from the earlier pass.
+
+## Cycle 2 — feature iconography (About this vehicle)
+
+The About block previously printed the CMS feature string as one comma run-on.
+It now renders as an Airbnb-style amenity grid: a keyword-mapped lucide icon
+plus label per feature, one hairline row per item, two columns at `sm` and one
+on mobile. Prose taglines (no comma/middot list) stay as a lead paragraph, so
+future CMS entries degrade gracefully. Labels remain real text; icons are
+`aria-hidden`.
+
+Evidence: `after-vehicle-1440-about.png`, `after-vehicle-390-about.png`.
+
+- Noah: 8 rows, all with icons — sparkles (body kit), door-open (sliding doors),
+  armchair (captain seats), key-round (push start), snowflake (dual-zone
+  climate), circle-gauge (steering wheel), disc-3 (alloys), lightbulb (fog
+  lights).
+- Volvo XC40 (middot list): 5 rows, engines → cpu, audio → volume, colour →
+  palette; the first name-like entry falls back to a neutral check.
+- 0px overflow at 1440/390; rows 39px tall with aligned hairlines.
+- Design quality 8.2, originality 8.0, craft 7.9, functionality 9.0 → **8.2**.
