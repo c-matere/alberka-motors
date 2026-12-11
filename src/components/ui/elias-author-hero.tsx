@@ -1620,7 +1620,7 @@ const HeroSection = () => {
   const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
 
   // States
-  const [opened, setOpened] = useState(false)
+  const [opened, setOpened] = useState(true)
   const [spotReady, setSpotReady] = useState(false)
   const [onScreen, setOnScreen] = useState(true)
 
@@ -1751,7 +1751,6 @@ const HeroSection = () => {
     >
       <AuthorInkFilters />
       {cursorActive && <InkCursor />}
-      {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
         <HeroNavbar />
