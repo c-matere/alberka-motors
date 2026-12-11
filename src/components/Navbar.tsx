@@ -1,6 +1,31 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Bookmark, Menu, X, MessageCircle, ArrowRight, ChevronDown, Building2, UserCheck, Users, MapPin } from 'lucide-react';
+import {
+  Search,
+  Bookmark,
+  Menu,
+  X,
+  MessageCircle,
+  ArrowRight,
+  ChevronDown,
+  Building2,
+  UserCheck,
+  Users,
+  MapPin,
+  Car,
+  Tags,
+  Fuel,
+  Ship,
+  Route,
+  FileText,
+  BookOpen,
+} from 'lucide-react';
 import alberkaLogo from '../assets/alberka-logo.png';
+import { type Vehicle } from '../data/vehicles';
+import { type BlogPost } from '../data/blogs';
+import {
+  MegaMenuPanel,
+  type NavMenuDefinition,
+} from './NavMegaMenu';
 
 interface NavbarProps {
   currentView: string;
@@ -9,6 +34,10 @@ interface NavbarProps {
   onOpenSearch: () => void;
   onOpenFavorites: () => void;
   onOpenWhispers?: () => void;
+  vehicles?: Vehicle[];
+  posts?: BlogPost[];
+  onOpenVehicle?: (vehicle: Vehicle) => void;
+  onOpenPost?: (post: BlogPost) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -18,12 +47,40 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenSearch,
   onOpenFavorites,
   onOpenWhispers,
+  vehicles = [],
+  posts = [],
+  onOpenVehicle,
+  onOpenPost,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
-  const aboutDropdownRef = useRef<HTMLDivElement>(null);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const navCenterRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const hoverTimer = useRef<number | null>(null);
 
-  // Editorial navigation links with descriptive subtext for mobile menu
+  const clearHoverTimer = () => {
+    if (hoverTimer.current !== null) {
+      window.clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+  };
+
+  // Small hover-intent delay so sweeping the cursor across the bar doesn't flash menus.
+  const handleMenuEnter = (menuId: string) => {
+    clearHoverTimer();
+    if (openMenu) {
+      setOpenMenu(menuId);
+      return;
+    }
+    hoverTimer.current = window.setTimeout(() => setOpenMenu(menuId), 80);
+  };
+
+  const handleMenuLeave = (menuId: string) => {
+    clearHoverTimer();
+    setOpenMenu((prev) => (prev === menuId ? null : prev));
+  };
+
+  // Editorial navigation links with descriptive subtext for the mobile drawer
   const navLinks = [
     { id: 'inventory', index: '01', label: 'Showroom', desc: 'Verified Tokyo stock & Japanese imports' },
     { id: 'workshop', index: '02', label: 'Import Process', desc: 'Direct Tokyo auction bidding, shipping & Mombasa port clearing' },
@@ -31,22 +88,294 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'about', index: '04', label: 'About Us', desc: 'Est. 2008 · Company profile & CEO Waqas Rafique' },
   ];
 
-  const aboutSubLinks = [
-    { id: 'about', label: 'Company Profile', desc: 'Est. 2008 · Sourcing & purchase plans', icon: Building2 },
-    { id: 'director', label: "Director's Page", desc: 'Message from CEO Waqas Rafique', icon: UserCheck },
-    { id: 'team', label: 'Our Team & Desks', desc: 'Four specialist desks in Mombasa', icon: Users },
-    { id: 'about#about-showroom-location', label: 'Mombasa Showroom', desc: 'Next to Ganjoni Primary School', icon: MapPin },
+  // Live inventory counts keep the Showroom menu factual rather than decorative.
+  const inventoryCount = vehicles.length;
+  const budgetCount = vehicles.filter((v) => v.priceKes < 2500000).length;
+  const hybridCount = vehicles.filter((v) =>
+    `${v.fuelType ?? ''} ${v.engine ?? ''}`.toLowerCase().includes('hybrid')
+  ).length;
+  const mpvCount = vehicles.filter(
+    (v) => (v.seats ?? 0) >= 7 || (v.bodyType ?? '').toLowerCase().includes('van')
+  ).length;
+
+  const featuredVehicle = vehicles[0];
+  const featuredPost = posts.find((p) => p.featured) ?? posts[0];
+  const auctionGuide = posts.find((p) => p.slug === 'uss-tokyo-auction-sheet-guide');
+
+  const go = (id: string) => handleLinkClick(id);
+  const openSearch = () => {
+    setOpenMenu(null);
+    setMobileMenuOpen(false);
+    onOpenSearch();
+  };
+  const openFavorites = () => {
+    setOpenMenu(null);
+    setMobileMenuOpen(false);
+    onOpenFavorites();
+  };
+  const openVehicle = (vehicle: Vehicle) => {
+    setOpenMenu(null);
+    setMobileMenuOpen(false);
+    if (onOpenVehicle) onOpenVehicle(vehicle);
+    else onNavigate('inventory');
+  };
+  const openPost = (post: BlogPost) => {
+    setOpenMenu(null);
+    setMobileMenuOpen(false);
+    if (onOpenPost) onOpenPost(post);
+    else onNavigate('blog');
+  };
+
+  const navMenus: NavMenuDefinition[] = [
+    {
+      id: 'inventory',
+      label: 'Showroom',
+      groups: [
+        {
+          title: 'Shop the fleet',
+          items: [
+            {
+              label: 'All stock',
+              desc: inventoryCount > 0 ? `${inventoryCount} verified units, duty-paid in Mombasa` : 'Verified units, duty-paid in Mombasa',
+              icon: Car,
+              count: inventoryCount,
+              onSelect: () => go('inventory'),
+            },
+            {
+              label: 'Under KES 2.5M',
+              desc: budgetCount > 0 ? `${budgetCount} units inside this budget` : 'Units inside this budget',
+              icon: Tags,
+              count: budgetCount,
+              onSelect: () => go('inventory'),
+            },
+            {
+              label: 'Hybrid & fuel savers',
+              desc: hybridCount > 0 ? `${hybridCount} hybrid or efficient petrol units` : 'Hybrid and efficient petrol units',
+              icon: Fuel,
+              count: hybridCount,
+              onSelect: () => go('inventory'),
+            },
+            {
+              label: '7–8 seat MPVs',
+              desc: mpvCount > 0 ? `${mpvCount} three-row family units` : 'Three-row family units',
+              icon: Users,
+              count: mpvCount,
+              onSelect: () => go('inventory'),
+            },
+          ],
+        },
+        {
+          title: 'Buying tools',
+          items: [
+            {
+              label: 'Search the fleet',
+              desc: 'Filter by model, year, body type and budget',
+              icon: Search,
+              onSelect: openSearch,
+            },
+            {
+              label: 'Saved vehicles',
+              desc: favoritesCount > 0 ? `${favoritesCount} kept for later` : 'Keep a shortlist while you browse',
+              icon: Bookmark,
+              count: favoritesCount,
+              onSelect: openFavorites,
+            },
+          ],
+        },
+      ],
+      feature: featuredVehicle
+        ? {
+            eyebrow: 'In the showroom',
+            title: featuredVehicle.name,
+            desc: `${featuredVehicle.year} · ${featuredVehicle.mileageKm.toLocaleString()} km · KES ${featuredVehicle.priceKes.toLocaleString()}`,
+            cta: 'View this unit',
+            image: featuredVehicle.heroImage,
+            onSelect: () => openVehicle(featuredVehicle),
+          }
+        : {
+            eyebrow: 'Ganjoni, Mombasa',
+            title: 'Visit the showroom',
+            desc: 'Walk the yard next to Ganjoni Primary School and check the stock in person.',
+            cta: 'Showroom details',
+            image: '/vehicles/hero-alberka-showroom.jpg',
+            onSelect: () => go('about#about-showroom-location'),
+          },
+    },
+    {
+      id: 'workshop',
+      label: 'Import Process',
+      groups: [
+        {
+          title: 'The process',
+          items: [
+            {
+              label: '6-stage import timeline',
+              desc: 'Sourcing → JEVIC/QISJ → RoRo → KRA → NTSA → handover',
+              icon: Route,
+              onSelect: () => go('workshop#import-timeline'),
+            },
+            {
+              label: 'How Alberka imports',
+              desc: 'Direct Tokyo bidding, no broker in between',
+              icon: Ship,
+              onSelect: () => go('workshop'),
+            },
+            {
+              label: 'Custom Tokyo import',
+              desc: 'Specify model, grade, colour and budget',
+              icon: FileText,
+              onSelect: () => go('workshop#custom-import-form'),
+            },
+          ],
+        },
+        {
+          title: 'Before you bid',
+          items: [
+            {
+              label: 'Auction sheet guide',
+              desc: 'Decode USS grades, panels and interior marks',
+              icon: BookOpen,
+              onSelect: () => (auctionGuide ? openPost(auctionGuide) : go('blog')),
+            },
+          ],
+        },
+      ],
+      feature: {
+        eyebrow: 'Stage 06 of 06',
+        title: '100-point overhaul & nationwide delivery',
+        desc: 'Every unit is overhauled at our Mombasa facility, then registered and delivered.',
+        cta: 'Walk the timeline',
+        tone: 'dark',
+        onSelect: () => go('workshop#import-timeline'),
+      },
+    },
+    {
+      id: 'blog',
+      label: 'Journal',
+      align: 'right',
+      groups: [
+        {
+          title: 'Latest articles',
+          items:
+            posts.length > 0
+              ? posts
+                  .filter((p) => p.id !== featuredPost?.id)
+                  .slice(0, 3)
+                  .map((post) => ({
+                    label: post.title,
+                    desc: `${post.category} · ${post.readTime}`,
+                    icon: BookOpen,
+                    onSelect: () => openPost(post),
+                  }))
+              : [
+                  {
+                    label: 'All articles',
+                    desc: 'Technical guides and Kenyan market research',
+                    icon: BookOpen,
+                    onSelect: () => go('blog'),
+                  },
+                ],
+        },
+        {
+          title: 'More',
+          items: [
+            {
+              label: 'All articles & guides',
+              desc: 'Provenance, engineering, market guides and ownership',
+              icon: BookOpen,
+              onSelect: () => go('blog'),
+            },
+          ],
+        },
+      ],
+      feature: featuredPost
+        ? {
+            eyebrow: `${featuredPost.category} · ${featuredPost.readTime}`,
+            title: featuredPost.title,
+            desc: featuredPost.excerpt,
+            cta: 'Read the article',
+            image: featuredPost.coverImage,
+            onSelect: () => openPost(featuredPost),
+          }
+        : undefined,
+    },
+    {
+      id: 'about',
+      label: 'About Us',
+      align: 'right',
+      groups: [
+        {
+          title: 'The company',
+          items: [
+            {
+              label: 'Company profile',
+              desc: 'Est. 2008 · sourcing and purchase plans',
+              icon: Building2,
+              onSelect: () => go('about'),
+            },
+            {
+              label: "Director's page",
+              desc: 'Message from CEO Waqas Rafique',
+              icon: UserCheck,
+              onSelect: () => go('director'),
+            },
+            {
+              label: 'Our team & desks',
+              desc: 'Four specialist desks in Mombasa',
+              icon: Users,
+              onSelect: () => go('team'),
+            },
+            {
+              label: 'Mombasa showroom',
+              desc: 'Next to Ganjoni Primary School',
+              icon: MapPin,
+              onSelect: () => go('about#about-showroom-location'),
+            },
+            {
+              label: 'Talk to the desk',
+              desc: 'Ask about a unit, a Tokyo order or clearance',
+              icon: MessageCircle,
+              onSelect: () => {
+                setOpenMenu(null);
+                setMobileMenuOpen(false);
+                handleContactClick();
+              },
+            },
+          ],
+        },
+      ],
+      feature: {
+        eyebrow: 'Ganjoni, Mombasa',
+        title: 'Inspect before you commit',
+        desc: 'Walk the yard, read the auction sheet and book a viewing with the desk.',
+        cta: 'Showroom details',
+        image: '/vehicles/hero-alberka-showroom.jpg',
+        onSelect: () => go('about#about-showroom-location'),
+      },
+    },
   ];
 
+  const menuActive: Record<string, boolean> = {
+    inventory: currentView === 'inventory' || currentView === 'hub',
+    workshop: currentView === 'workshop',
+    blog: currentView === 'blog',
+    about: currentView === 'about' || currentView === 'team' || currentView === 'director' || currentView === 'locations',
+  };
+
+  // Close the mega menu on outside click or Escape, restoring focus to its trigger.
   useEffect(() => {
-    if (!aboutDropdownOpen) return;
+    if (!openMenu) return;
+    const activeMenu = openMenu;
     const handlePointerDown = (e: MouseEvent) => {
-      if (aboutDropdownRef.current && !aboutDropdownRef.current.contains(e.target as Node)) {
-        setAboutDropdownOpen(false);
+      if (navCenterRef.current && !navCenterRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setAboutDropdownOpen(false);
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        triggerRefs.current[activeMenu]?.focus();
+      }
     };
     document.addEventListener('mousedown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
@@ -54,7 +383,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [aboutDropdownOpen]);
+  }, [openMenu]);
+
+  useEffect(() => () => clearHoverTimer(), []);
 
   // Prevent background body scroll when mobile menu is open
   useEffect(() => {
@@ -69,7 +400,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const handleLinkClick = (id: string) => {
     onNavigate(id);
-    setAboutDropdownOpen(false);
+    setOpenMenu(null);
     setMobileMenuOpen(false);
     if (!id.includes('#')) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -88,6 +419,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
+  const handleTriggerKeyOpen = (menuId: string, fromKeyboard: boolean) => {
+    if (!fromKeyboard) return;
+    requestAnimationFrame(() => {
+      const panel = document.getElementById(`mega-${menuId}`);
+      panel?.querySelector<HTMLButtonElement>('button')?.focus();
+    });
+  };
+
   return (
     <>
       <nav className="w-full bg-white border-b border-[#ebebeb] h-20 flex items-center justify-center px-4 sm:px-8 sticky top-0 z-50 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
@@ -96,6 +435,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Left: Brand Logo & Typography */}
           <button
             onClick={() => handleLinkClick('overview')}
+            onMouseEnter={() => {
+              clearHoverTimer();
+              setOpenMenu(null);
+            }}
             className="flex items-center gap-3 hover:opacity-90 transition-opacity cursor-pointer shrink-0"
             aria-label="Alberka Enterprises Home"
           >
@@ -140,113 +483,74 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
 
-          {/* Center: Airbnb Tab Navigation with 2px Hof (#222222) Active Underline */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => {
-              if (link.id === 'about') {
-                const isAboutActive =
-                  currentView === 'about' ||
-                  currentView === 'team' ||
-                  currentView === 'director' ||
-                  currentView === 'locations';
-                return (
-                  <div
-                    key={link.id}
-                    ref={aboutDropdownRef}
-                    className="relative"
-                    onMouseEnter={() => setAboutDropdownOpen(true)}
-                    onMouseLeave={() => setAboutDropdownOpen(false)}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setAboutDropdownOpen((v) => !v)}
-                      aria-expanded={aboutDropdownOpen}
-                      aria-haspopup="menu"
-                      className={`relative py-6 text-sm font-medium transition-colors cursor-pointer select-none whitespace-nowrap inline-flex items-center gap-1 ${
-                        isAboutActive
-                          ? 'text-[#222222] font-semibold'
-                          : 'text-[#6a6a6a] hover:text-[#222222]'
-                      }`}
-                    >
-                      <span>{link.label}</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          aboutDropdownOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                      {isAboutActive && (
-                        <span className="absolute bottom-0 inset-x-0 h-[2px] bg-[#222222] rounded-full" />
-                      )}
-                    </button>
+          {/* Center: Airbnb Tab Navigation with descriptive mega menus */}
+          <div ref={navCenterRef} className="hidden lg:flex items-center gap-8">
+            {navMenus.map((menu) => {
+              const isActive = Boolean(menuActive[menu.id]);
+              const isOpen = openMenu === menu.id;
 
-                    {aboutDropdownOpen && (
-                      <div
-                        role="menu"
-                        className="absolute top-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-[300px] bg-white border border-[#ebebeb] rounded-[20px] shadow-[0_18px_48px_rgba(0,0,0,0.16)] p-2 z-[60]"
-                      >
-                        <p className="px-3 pt-1.5 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a6a6a]">
-                          Alberka Enterprises Ltd
-                        </p>
-                        {aboutSubLinks.map((sub) => {
-                          const SubIcon = sub.icon;
-                          const isSubActive =
-                            (sub.id === 'director' && currentView === 'director') ||
-                            (sub.id === 'team' && currentView === 'team') ||
-                            (sub.id === 'about' && currentView === 'about');
-                          return (
-                            <button
-                              key={sub.id}
-                              type="button"
-                              role="menuitem"
-                              onClick={() => handleLinkClick(sub.id)}
-                              className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-[14px] text-left transition-colors cursor-pointer ${
-                                isSubActive
-                                  ? 'bg-[#f7f7f7] text-[#222222]'
-                                  : 'hover:bg-[#f7f7f7] text-[#222222]'
-                              }`}
-                            >
-                              <span className="w-8 h-8 rounded-xl bg-[#f7f7f7] border border-[#ebebeb] flex items-center justify-center shrink-0 mt-0.5">
-                                <SubIcon className="w-4 h-4 text-[#DC2626]" />
-                              </span>
-                              <span className="min-w-0">
-                                <span className="text-xs font-semibold block leading-snug">
-                                  {sub.label}
-                                </span>
-                                <span className="text-[11px] text-[#6a6a6a] block leading-snug mt-0.5">
-                                  {sub.desc}
-                                </span>
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              const isActive = currentView === link.id;
               return (
-                <button
-                  key={link.id}
-                  onClick={() => handleLinkClick(link.id)}
-                  className={`relative py-6 text-sm font-medium transition-colors cursor-pointer select-none whitespace-nowrap ${
-                    isActive
-                      ? 'text-[#222222] font-semibold'
-                      : 'text-[#6a6a6a] hover:text-[#222222]'
-                  }`}
+                <div
+                  key={menu.id}
+                  className="relative"
+                  onMouseEnter={() => handleMenuEnter(menu.id)}
+                  onMouseLeave={() => handleMenuLeave(menu.id)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setOpenMenu((prev) => (prev === menu.id ? null : prev));
+                    }
+                  }}
                 >
-                  <span>{link.label}</span>
-                  {isActive && (
-                    <span className="absolute bottom-0 inset-x-0 h-[2px] bg-[#222222] rounded-full" />
+                  <button
+                    ref={(el) => {
+                      triggerRefs.current[menu.id] = el;
+                    }}
+                    type="button"
+                    onClick={(e) => {
+                      const willOpen = !isOpen;
+                      setOpenMenu(willOpen ? menu.id : null);
+                      if (willOpen) handleTriggerKeyOpen(menu.id, e.detail === 0);
+                    }}
+                    aria-expanded={isOpen}
+                    aria-controls={`mega-${menu.id}`}
+                    className={`relative py-6 text-sm font-medium transition-colors cursor-pointer select-none whitespace-nowrap inline-flex items-center gap-1 ${
+                      isActive
+                        ? 'text-[#222222] font-semibold'
+                        : 'text-[#6a6a6a] hover:text-[#222222]'
+                    }`}
+                  >
+                    <span>{menu.label}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {isActive && (
+                      <span className="absolute bottom-0 inset-x-0 h-[2px] bg-[#222222] rounded-full" />
+                    )}
+                  </button>
+
+                  {isOpen && (
+                    <MegaMenuPanel
+                      id={`mega-${menu.id}`}
+                      menu={menu}
+                      onDone={() => setOpenMenu(null)}
+                    />
                   )}
-                </button>
+                </div>
               );
             })}
           </div>
 
           {/* Right: Airbnb Utilities & Host/Order Action */}
-          <div className="hidden sm:flex items-center gap-2 text-[#222222]">
+          <div
+            className="hidden sm:flex items-center gap-2 text-[#222222]"
+            onMouseEnter={() => {
+              clearHoverTimer();
+              setOpenMenu(null);
+            }}
+          >
             
             {/* 'Direct Japan Order' text link */}
             <button
@@ -306,10 +610,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             
             <div className="space-y-1">
               {navLinks.map((link) => {
-                const isActive =
-                  link.id === 'about'
-                    ? ['about', 'team', 'director', 'locations'].includes(currentView)
-                    : currentView === link.id;
+                const isActive = Boolean(menuActive[link.id]);
+                const menu = navMenus.find((m) => m.id === link.id);
+                const subItems = menu ? menu.groups.flatMap((group) => group.items) : [];
+
                 return (
                   <div key={link.id} className="space-y-1">
                     <button
@@ -335,13 +639,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isActive ? 'text-white' : 'text-[#6a6a6a]'}`} />
                     </button>
 
-                    {link.id === 'about' && (
+                    {subItems.length > 0 && (
                       <div className="pl-6 pr-2 grid grid-cols-2 gap-1.5 pb-1">
-                        {aboutSubLinks.map((sub) => (
+                        {subItems.map((sub) => (
                           <button
-                            key={sub.id}
+                            key={`${link.id}-${sub.label}`}
                             type="button"
-                            onClick={() => handleLinkClick(sub.id)}
+                            onClick={sub.onSelect}
                             className="px-3 py-2 rounded-xl bg-[#f7f7f7] hover:bg-[#ebebeb] text-left text-xs font-semibold text-[#222222] transition-colors cursor-pointer"
                           >
                             {sub.label}

@@ -329,6 +329,10 @@ export function App() {
           setWhispersVehicleId(selectedVehicle?.id);
           setWhispersDrawerOpen(true);
         }}
+        vehicles={vehicles}
+        posts={blogs}
+        onOpenVehicle={handleSelectVehicle}
+        onOpenPost={handleSelectBlogPost}
       />
 
       {/* Main View Router */}
