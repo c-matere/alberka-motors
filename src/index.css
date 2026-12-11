@@ -1324,3 +1324,9 @@ div[id="customer-reviews"] {
   animation: mega-panel-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
   transform-origin: top center;
 }
+
+/* 10. Vehicle detail — visible keyboard focus on the dense listing surface */
+.vehicle-detail :where(button, a[href], [tabindex]):focus-visible {
+  outline: 2px solid #222222;
+  outline-offset: 3px;
+}

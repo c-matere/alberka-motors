@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, Clock, Calendar, CheckCircle2, MessageCircle, ArrowRight, Navigation, Compass } from 'lucide-react';
 import { Vehicle } from '../data/vehicles';
+import { suppliedValue } from '../lib/utils';
 import { CmsPage, CmsSiteSettings } from '../services/cmsContent';
 
 interface LocationsSectionProps {
@@ -242,7 +243,7 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({
                   >
                     {vehicles.map((v) => (
                       <option key={v.id} value={v.name}>
-                        {v.name} ({v.stockNo}) — Grade {v.auctionGrade}
+                        {v.name} ({v.stockNo}){suppliedValue(v.auctionGrade) ? ` — Grade ${v.auctionGrade}` : ''}
                       </option>
                     ))}
                   </select>

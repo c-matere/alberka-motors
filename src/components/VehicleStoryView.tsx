@@ -74,6 +74,41 @@ const AUCTION_PANEL_POINTS = [
   },
 ] as const;
 
+/** The CMS uses placeholder strings for fields it has not received yet. */
+const isSupplied = (value?: string | null): value is string => {
+  const clean = (value ?? '').trim();
+  if (!clean) return false;
+  return !/^(not supplied|n\/?a|unknown|pending|documentation pending verification|—|-)$/i.test(clean);
+};
+
+/** Compute the showroom state in Kenya time, never a hardcoded "Open now". */
+const getNairobiClock = () => {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Nairobi',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
+  const weekday = get('weekday');
+  const minutes = Number(get('hour')) * 60 + Number(get('minute'));
+  return { weekday, minutes };
+};
+
+const useShowroomStatus = () => {
+  const read = () => {
+    const { weekday, minutes } = getNairobiClock();
+    return { open: weekday !== 'Sun' && minutes >= 480 && minutes < 1080, weekday };
+  };
+  const [status, setStatus] = useState(read);
+  useEffect(() => {
+    const timer = window.setInterval(() => setStatus(read()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return status;
+};
+
 interface VehicleStoryViewProps {
   vehicle: Vehicle;
   allVehicles: Vehicle[];
@@ -379,6 +414,15 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
   const currentModelHub = getModelHub(hubId);
   const pricing = getVehiclePricing(vehicle);
   const [copiedLink, setCopiedLink] = useState(false);
+  const showroomStatus = useShowroomStatus();
+
+  const auctionGrade = isSupplied(vehicle.auctionGrade) ? vehicle.auctionGrade : null;
+  const auctionHall = isSupplied(vehicle.auctionHall)
+    ? vehicle.auctionHall.split('/')[0].trim()
+    : null;
+  const drivetrain = isSupplied(vehicle.drivetrain) ? vehicle.drivetrain : null;
+  const enginePower = isSupplied(vehicle.power) ? vehicle.power : null;
+  const inspectionStatus = isSupplied(vehicle.inspectionStatus) ? vehicle.inspectionStatus : null;
 
   const make = vehicle.name.split(' ')[0] || 'TOYOTA';
   const bodyTypeUpper = (vehicle.bodyType || 'SUV').toUpperCase();
@@ -715,13 +759,13 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
   const activeColor = vehicle.colors[selectedColorIndex] || vehicle.colors[0];
 
   return (
-    <div className="w-full max-w-full overflow-x-clip bg-transparent text-zinc-900 pb-16">
+    <div className="vehicle-detail w-full max-w-full overflow-x-clip bg-white text-zinc-900 pb-16">
       
       {/* AIRBNB SIGNATURE ITEM PAGE SHOWCASE */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 overflow-x-clip">
+      <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-14 overflow-x-clip">
         
         {/* 1. Header Bar: Title, Back & Actions */}
-        <div className="w-full pb-4 space-y-2.5 text-left">
+        <div className="w-full pb-5 space-y-3 text-left">
           {/* Top Navigation & Utility Actions */}
           <div className="flex flex-wrap items-center justify-between gap-y-2.5 gap-x-4">
             <div className="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
@@ -743,8 +787,9 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   className="bg-white hover:bg-[#f7f7f7] border border-[#ebebeb] flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium text-[#222222] transition-colors cursor-pointer max-w-full"
                   title="Switch car"
                 >
-                  <span className="text-[#DC2626] font-mono text-[11px] font-semibold shrink-0">{vehicle.stockNo}</span>
-                  <span className="truncate max-w-[95px] sm:max-w-[180px]">{vehicle.name}</span>
+                  <span className="hidden sm:inline text-[#DC2626] font-mono text-[11px] font-semibold shrink-0">{vehicle.stockNo}</span>
+                  <span className="sm:hidden">Switch car</span>
+                  <span className="hidden truncate sm:inline sm:max-w-[180px]">{vehicle.name}</span>
                   <ChevronDown className={`w-3.5 h-3.5 text-[#6a6a6a] transition-transform shrink-0 ${modelDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
 
@@ -797,7 +842,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             <div className="flex items-center gap-2 shrink-0 ml-auto sm:ml-0">
               <button
                 onClick={handleShareVehicle}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-[#222222] hover:bg-white rounded-full transition-colors cursor-pointer underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#222222] transition-colors hover:border-[#dddddd] hover:bg-[#f7f7f7] cursor-pointer"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
                 <span>{copiedLink ? 'Link copied' : 'Share'}</span>
@@ -805,7 +850,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
 
               <button
                 onClick={() => onToggleFavorite(vehicle.id)}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-[#222222] hover:bg-white rounded-full transition-colors cursor-pointer underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#222222] transition-colors hover:border-[#dddddd] hover:bg-[#f7f7f7] cursor-pointer"
               >
                 <Bookmark className={`w-3.5 h-3.5 ${isFavorite ? 'fill-[#DC2626] text-[#DC2626]' : 'text-[#222222]'}`} />
                 <span>{isFavorite ? 'Saved' : 'Save'}</span>
@@ -814,43 +859,48 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
           </div>
 
           {/* Listing Title */}
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#222222] tracking-tight pt-1">
+          <h1 className="text-[26px] sm:text-[32px] lg:text-[34px] font-semibold text-[#222222] tracking-[-0.02em] leading-[1.15] pt-1">
             {vehicleDisplayName(vehicle.year, vehicleDisplayTitle)}
           </h1>
 
           {/* Subtitle / Metadata strip */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6a6a6a]">
-            <span className="font-semibold text-[#222222] inline-flex items-center gap-1">
-              ★ Grade {vehicle.auctionGrade || '4.5'}
-            </span>
-            <span>·</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6a6a6a]">
+            {auctionGrade ? (
+              <>
+                <span className="font-semibold text-[#222222] inline-flex items-center gap-1">
+                  ★ Grade {auctionGrade}
+                </span>
+                <span aria-hidden="true">·</span>
+              </>
+            ) : null}
             <span>{vehicle.mileageKm.toLocaleString()} KM</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <button
               onClick={() => setShowAuctionModal(true)}
-              className="underline text-[#222222] hover:text-[#DC2626] font-medium transition-colors cursor-pointer"
+              className="font-medium text-[#222222] underline decoration-[#dddddd] underline-offset-4 transition-colors hover:text-[#DC2626] hover:decoration-[#DC2626] cursor-pointer"
             >
-              Auction Verified
+              {auctionGrade ? 'Auction sheet' : 'Auction sheet on request'}
             </button>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>Stock #{vehicle.sbtStockId || vehicle.stockNo}</span>
-            <span>·</span>
-            <span className="text-[#222222] font-medium">Mombasa Yard Handover</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-medium text-[#222222]">Mombasa Yard Handover</span>
           </div>
         </div>
 
         {/* 2. Airbnb Signature 5-Photo Bento Grid */}
-        <div className="relative mb-8 rounded-[16px] overflow-hidden select-none">
+        <div className="relative mb-10 select-none">
           {/* Desktop Mosaic Bento Grid (5 Photos) */}
-          <div className="hidden md:grid grid-cols-4 grid-rows-2 gap-2 h-[420px] lg:h-[460px]">
+          <div className="hidden md:grid grid-cols-4 grid-rows-2 gap-2 h-[460px] lg:h-[520px]">
             {/* 1. Big Hero Left Photo (Spans 2 cols, 2 rows) */}
             <div 
               onClick={() => openLightboxWithIndex(0)}
-              className="col-span-2 row-span-2 relative cursor-pointer overflow-hidden group bg-[#f7f7f7]"
+              className="col-span-2 row-span-2 relative cursor-pointer overflow-hidden rounded-[12px] bg-[#f7f7f7] group"
             >
               <img
                 src={allPhotos[0]?.url || vehicle.heroImage}
                 alt={`${vehicle.name} Main View`}
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-102 group-hover:brightness-95 transition-all duration-300"
               />
             </div>
@@ -858,11 +908,13 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             {/* 2. Top-Mid Photo */}
             <div 
               onClick={() => openLightboxWithIndex(1)}
-              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden group bg-[#f7f7f7]"
+              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden rounded-[12px] bg-[#f7f7f7] group"
             >
               <img
                 src={allPhotos[1]?.url || allPhotos[0]?.url}
                 alt={`${vehicle.name} Cockpit View`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-102 group-hover:brightness-95 transition-all duration-300"
               />
             </div>
@@ -870,11 +922,13 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             {/* 3. Top-Right Photo */}
             <div 
               onClick={() => openLightboxWithIndex(2)}
-              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden group bg-[#f7f7f7]"
+              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden rounded-[12px] bg-[#f7f7f7] group"
             >
               <img
                 src={allPhotos[2]?.url || allPhotos[0]?.url}
                 alt={`${vehicle.name} Rear Profile`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-102 group-hover:brightness-95 transition-all duration-300"
               />
             </div>
@@ -882,11 +936,13 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             {/* 4. Bottom-Mid Photo */}
             <div 
               onClick={() => openLightboxWithIndex(3)}
-              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden group bg-[#f7f7f7]"
+              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden rounded-[12px] bg-[#f7f7f7] group"
             >
               <img
                 src={allPhotos[3]?.url || allPhotos[0]?.url}
                 alt={`${vehicle.name} Interior Cabin`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-102 group-hover:brightness-95 transition-all duration-300"
               />
             </div>
@@ -894,11 +950,13 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             {/* 5. Bottom-Right Photo with "Show all photos" floating pill button */}
             <div 
               onClick={() => openLightboxWithIndex(4)}
-              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden group bg-[#f7f7f7]"
+              className="col-span-1 row-span-1 relative cursor-pointer overflow-hidden rounded-[12px] bg-[#f7f7f7] group"
             >
               <img
                 src={allPhotos[4]?.url || allPhotos[0]?.url}
                 alt={`${vehicle.name} Engine Bay / Details`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-102 group-hover:brightness-95 transition-all duration-300"
               />
 
@@ -967,199 +1025,174 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
         {/* 3. Two-Column Asymmetrical Layout (60% Left Content / 40% Right Sticky Reserve Card) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          {/* LEFT COLUMN: Deep Automotive Story & Provenance (lg:col-span-7) */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            
+          {/* LEFT COLUMN: Import dossier & provenance (lg:col-span-7) */}
+          <div className="lg:col-span-7 space-y-8 text-left">
+
             {/* Importer Provenance Row */}
-            <div className="flex items-center justify-between pb-6 border-b border-[#ebebeb]">
-              <div className="space-y-1">
-                <h2 className="text-xl font-semibold text-[#222222]">
-                  Directly Imported & Verified by Alberka Enterprises
-                </h2>
-                <p className="text-xs text-[#6a6a6a]">
-                  Tokyo Wholesale Auction Partner · 7+ Years Provenance · Ganjoni Mombasa Showroom
-                </p>
-              </div>
-              <div className="w-12 h-12 rounded-full bg-[#f7f7f7] border border-[#ebebeb] flex items-center justify-center text-[#DC2626] font-bold text-sm shrink-0 shadow-xs">
-                AE
+            <div className="pb-6 border-b border-[#ebebeb]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6a6a6a]">
+                Provenance & inspection
+              </span>
+              <div className="mt-2 flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <h2 className="text-[21px] sm:text-[23px] font-semibold leading-snug tracking-[-0.02em] text-[#222222]">
+                    Directly imported &amp; verified by Alberka Enterprises
+                  </h2>
+                  <p className="text-xs leading-relaxed text-[#6a6a6a]">
+                    {auctionHall ? `${auctionHall} · ` : ''}Ganjoni Mombasa showroom · Physical handover
+                  </p>
+                </div>
+                <div className="hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#ebebeb] text-[#222222]">
+                  <ShieldCheck className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                </div>
               </div>
             </div>
 
-            {/* Key Highlights / Value Reassurance Strip */}
-            <div className="space-y-4 py-2 border-b border-[#ebebeb] pb-6">
-              <div className="flex items-start gap-4">
-                <Award className="w-5 h-5 text-[#222222] shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <h3 className="text-sm font-semibold text-[#222222]">
-                    Verified Japanese Auction Grade {vehicle.auctionGrade || '4.5'}
-                  </h3>
-                  <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                    Authenticated auction inspection sheet confirming pristine panels and zero undisclosed chassis repair.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <ShieldCheck className="w-5 h-5 text-[#222222] shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <h3 className="text-sm font-semibold text-[#222222]">
-                    100-Point Pre-Export JEVIC Audit
-                  </h3>
-                  <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                    Rigorous radiation check, structural weld assessment, and odometer certification prior to shipping.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <MapPin className="w-5 h-5 text-[#222222] shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <h3 className="text-sm font-semibold text-[#222222]">
-                    Physical Handover at Ganjoni Showroom, Mombasa
-                  </h3>
-                  <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                    Test drive and inspect on-site next to Ganjoni Primary School, Archbishop Makarios Rd.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Clock className="w-5 h-5 text-[#222222] shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <h3 className="text-sm font-semibold text-[#222222]">
-                    Zero Clearing Delays & KRA Duty Inclusive
-                  </h3>
-                  <p className="text-xs text-[#6a6a6a] leading-relaxed">
-                    Delivered price includes all import duties, port handling, KRA clearance, and registration guidance.
-                  </p>
-                </div>
-              </div>
+            {/* Proof points as a quiet hairline list */}
+            <div className="border-y border-[#ebebeb] divide-y divide-[#ebebeb]">
+              {[
+                {
+                  icon: Award,
+                  title: auctionGrade ? `Verified Japanese auction grade ${auctionGrade}` : 'Auction grade on request',
+                  desc: auctionGrade
+                    ? 'Authenticated auction inspection sheet confirming panels and disclosed repairs.'
+                    : 'The original auction sheet with the grade and inspector markings is shared on request.',
+                },
+                {
+                  icon: ShieldCheck,
+                  title: inspectionStatus || 'Pre-export inspection',
+                  desc: inspectionStatus
+                    ? 'Export inspection recorded before shipment to Mombasa.'
+                    : 'Ask the desk for the latest inspection record for this unit.',
+                },
+                {
+                  icon: MapPin,
+                  title: 'Physical handover at the Ganjoni showroom',
+                  desc: 'Inspect and test drive on-site next to Ganjoni Primary School, Archbishop Makarios Rd.',
+                },
+                {
+                  icon: Clock,
+                  title: 'Delivered price, duty inclusive',
+                  desc: 'Quoted price includes import duty, port handling and KRA clearance guidance.',
+                },
+              ].map((point) => {
+                const PointIcon = point.icon;
+                return (
+                  <div key={point.title} className="flex items-start gap-3 py-4">
+                    <PointIcon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#222222]" strokeWidth={1.75} aria-hidden="true" />
+                    <div className="min-w-0 space-y-0.5">
+                      <h3 className="text-[13px] font-semibold leading-snug text-[#222222]">{point.title}</h3>
+                      <p className="text-[12px] leading-relaxed text-[#6a6a6a]">{point.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             {/* About this Vehicle */}
-            <div className="space-y-3 py-2 border-b border-[#ebebeb] pb-6">
-              <h2 className="text-lg font-semibold text-[#222222]">
+            <div className="space-y-2.5">
+              <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222]">
                 About this vehicle
               </h2>
-              <p className="text-sm text-[#222222] leading-relaxed font-normal">
-                {vehicle.tagline || vehicle.moniker}. This {vehicleDisplayName(vehicle.year, vehicle.name)} has been hand-selected from Japanese wholesale auctions for optimal mechanical durability and high resale retention on Kenyan roads.
+              <p className="max-w-[62ch] text-[14px] font-normal leading-relaxed text-[#222222]">
+                {vehicle.tagline || vehicle.moniker}. This {vehicleDisplayName(vehicle.year, vehicle.name)} has been hand-selected from Japanese wholesale auctions for mechanical durability and resale retention on Kenyan roads.
               </p>
             </div>
 
-            {/* 6 Key Mechanical & Inspection Metrics */}
-            <div className="space-y-3 py-2 border-b border-[#ebebeb] pb-6">
-              <h2 className="text-lg font-semibold text-[#222222]">
-                Key specifications & condition
+            {/* Key specs as one quiet matrix */}
+            <div className="space-y-3">
+              <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222]">
+                Key specifications &amp; condition
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
-                  <span className="text-[10px] text-[#6a6a6a] uppercase block font-medium">Auction Grade</span>
-                  <p className="text-sm font-semibold text-[#222222]">Grade {vehicle.auctionGrade || '4.5'}</p>
-                  <p className="text-[11px] text-[#6a6a6a] truncate">Direct Japanese Import</p>
-                </div>
-
-                <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
-                  <span className="text-[10px] text-[#6a6a6a] uppercase block font-medium">Mileage</span>
-                  <p className="text-sm font-semibold text-[#222222]">{vehicle.mileageKm.toLocaleString()} KM</p>
-                  <p className="text-[11px] text-[#6a6a6a] truncate">JEVIC Certified</p>
-                </div>
-
-                <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
-                  <span className="text-[10px] text-[#6a6a6a] uppercase block font-medium">Drivetrain</span>
-                  <p className="text-sm font-semibold text-[#222222] truncate">{vehicle.drivetrain || '4WD'}</p>
-                  <p className="text-[11px] text-[#6a6a6a] truncate">{vehicle.transmission || 'Automatic'}</p>
-                </div>
-
-                <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
-                  <span className="text-[10px] text-[#6a6a6a] uppercase block font-medium">Engine</span>
-                  <p className="text-sm font-semibold text-[#222222] truncate">{vehicle.engine}</p>
-                  <p className="text-[11px] text-[#6a6a6a] truncate">{vehicle.power || 'Direct Injection'}</p>
-                </div>
-
-                <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
-                  <span className="text-[10px] text-[#6a6a6a] uppercase block font-medium">Fuel & Capacity</span>
-                  <p className="text-sm font-semibold text-[#222222] truncate">{vehicle.fuelType.toUpperCase()}</p>
-                  <p className="text-[11px] text-[#6a6a6a] truncate">{vehicle.seats || 5} Seats · {vehicle.doors || 5} Doors</p>
-                </div>
-
-                <div className="p-3 bg-white border border-[#ebebeb] rounded-[12px] space-y-0.5">
-                  <span className="text-[10px] text-[#6a6a6a] uppercase block font-medium">Location</span>
-                  <p className="text-sm font-semibold text-[#222222] truncate">Mombasa Yard</p>
-                  <p className="text-[11px] text-[#6a6a6a] truncate">Ganjoni Showroom</p>
-                </div>
+              <div className="grid grid-cols-2 overflow-hidden rounded-[14px] border-l border-t border-[#ebebeb] bg-white sm:grid-cols-3">
+                {[
+                  { label: 'Auction grade', value: auctionGrade ? `Grade ${auctionGrade}` : 'Not listed', note: auctionGrade ? 'Japanese auction sheet' : 'Request the auction sheet' },
+                  { label: 'Mileage', value: `${vehicle.mileageKm.toLocaleString()} KM`, note: inspectionStatus || 'Recorded at inspection' },
+                  { label: 'Drivetrain', value: drivetrain || 'Not listed', note: drivetrain ? (vehicle.transmission || 'Automatic') : (vehicle.transmission || 'Transmission listed') },
+                  { label: 'Engine', value: vehicle.engine || 'Not listed', note: enginePower || 'Factory specification' },
+                  { label: 'Fuel & capacity', value: (vehicle.fuelType || 'Petrol').toUpperCase(), note: `${vehicle.seats || 5} Seats · ${vehicle.doors || 5} Doors` },
+                  { label: 'Location', value: 'Mombasa Yard', note: 'Ganjoni Showroom' },
+                ].map((item) => (
+                  <div key={item.label} className="border-b border-r border-[#ebebeb] p-4">
+                    <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#6a6a6a]">{item.label}</span>
+                    <p className="mt-1 truncate text-[14px] font-semibold text-[#222222]">{item.value}</p>
+                    <p className="mt-0.5 truncate text-[11px] text-[#6a6a6a]">{item.note}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* View Japanese Auction Sheet Trigger */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#f7f7f7] border border-[#ebebeb] rounded-[14px]">
-              <div className="flex items-center gap-3 min-w-0">
-                <FileText className="w-5 h-5 text-[#DC2626] shrink-0" />
+            {/* Auction sheet trigger */}
+            <div className="flex flex-col justify-between gap-3 rounded-[14px] bg-[#f7f7f7] p-4 sm:flex-row sm:items-center">
+              <div className="flex min-w-0 items-center gap-3">
+                <FileText className="h-5 w-5 shrink-0 text-[#DC2626]" aria-hidden="true" />
                 <div className="min-w-0">
-                  <h4 className="text-xs font-semibold text-[#222222]">Original Japanese Auction Sheet</h4>
-                  <p className="text-[11px] text-[#6a6a6a]">Inspect the unedited USS Tokyo inspection sheet with inspector markings</p>
+                  <h4 className="text-xs font-semibold text-[#222222]">Japanese auction sheet</h4>
+                  <p className="text-[11px] text-[#6a6a6a]">
+                    {auctionGrade ? 'Inspect the unedited inspection sheet with inspector markings' : 'Request the original inspection sheet for this unit'}
+                  </p>
                 </div>
               </div>
               <button
                 onClick={() => setShowAuctionModal(true)}
-                className="bg-white hover:bg-[#f7f7f7] border border-[#222222] text-[#222222] px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors shrink-0 self-start sm:self-auto"
+                className="shrink-0 self-start rounded-full border border-[#222222] bg-white px-3.5 py-1.5 text-xs font-medium text-[#222222] transition-colors hover:bg-[#f7f7f7] sm:self-auto"
               >
-                View Sheet
+                View sheet
               </button>
             </div>
 
             {/* Opening Times & Sales Desks */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
               {/* Card 1: Opening Times */}
-              <div className="bg-white rounded-[14px] border border-[#ebebeb] p-4 sm:p-5">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-sm font-semibold text-[#222222]">Opening Times</h3>
-                  <span className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">Open now</span>
+              <div className="rounded-[14px] border border-[#ebebeb] bg-white p-4 sm:p-5">
+                <div className="mb-3 flex items-center justify-between">
+                  <h3 className="text-sm font-semibold text-[#222222]">Opening times</h3>
+                  <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${showroomStatus.open ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-[#ebebeb] bg-[#f7f7f7] text-[#6a6a6a]'}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${showroomStatus.open ? 'bg-emerald-600' : 'bg-[#c1c1c1]'}`} />
+                    {showroomStatus.open ? 'Open now' : 'Closed now'}
+                  </span>
                 </div>
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex justify-between py-1 border-b border-[#ebebeb]/60">
-                    <span className="text-[#6a6a6a]">Mon - Fri:</span>
-                    <span className="font-medium text-[#222222]">8:00 AM - 5:30 PM</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-[#ebebeb]/60">
-                    <span className="text-[#6a6a6a]">Saturday:</span>
-                    <span className="font-medium text-[#222222]">9:00 AM - 2:00 PM</span>
+                  <div className="flex justify-between border-b border-[#ebebeb]/70 py-1">
+                    <span className="text-[#6a6a6a]">Mon – Sat</span>
+                    <span className="font-medium text-[#222222]">8:00 AM – 6:00 PM</span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#6a6a6a]">Sunday:</span>
-                    <span className="font-medium text-[#222222]">Closed (By Appt)</span>
+                    <span className="text-[#6a6a6a]">Sunday</span>
+                    <span className="font-medium text-[#222222]">By appointment</span>
                   </div>
                 </div>
               </div>
 
               {/* Card 2: Concierge Desk */}
-              <div className="bg-white rounded-[14px] border border-[#ebebeb] p-4 sm:p-5">
-                <h3 className="text-sm font-semibold text-[#222222] mb-3">Direct Concierge</h3>
+              <div className="rounded-[14px] border border-[#ebebeb] bg-white p-4 sm:p-5">
+                <h3 className="mb-3 text-sm font-semibold text-[#222222]">Direct concierge</h3>
                 <div className="space-y-2.5 text-xs">
-                  <div className="flex items-center justify-between py-1 border-b border-[#ebebeb]/60">
+                  <div className="flex items-center justify-between border-b border-[#ebebeb]/70 py-1">
                     <div>
-                      <p className="font-medium text-[#222222]">Showroom Desk</p>
-                      <span className="text-[11px] text-[#6a6a6a]">0786 000 040</span>
+                      <p className="font-medium text-[#222222]">Showroom desk</p>
+                      <span className="text-[11px] text-[#6a6a6a]">0786 000040</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <a href="tel:+254786000040" className="w-7 h-7 rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] border border-[#ebebeb] text-[#222222] flex items-center justify-center">
-                        <Phone className="w-3 h-3" />
+                      <a href="tel:+254786000040" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#ebebeb] bg-[#f7f7f7] text-[#222222] hover:bg-[#ebebeb]" aria-label="Call the showroom desk">
+                        <Phone className="h-3 w-3" />
                       </a>
-                      <a href={`https://wa.me/254786000040?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
-                        <MessageCircle className="w-3.5 h-3.5 fill-white text-white" />
+                      <a href={`https://wa.me/254786000040?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white" aria-label="Message the showroom desk on WhatsApp">
+                        <MessageCircle className="h-3.5 w-3.5 fill-white text-white" />
                       </a>
                     </div>
                   </div>
                   <div className="flex items-center justify-between py-1">
                     <div>
-                      <p className="font-medium text-[#222222]">Japan Orders Desk</p>
-                      <span className="text-[11px] text-[#6a6a6a]">0786 000040</span>
+                      <p className="font-medium text-[#222222]">Japan orders desk</p>
+                      <span className="text-[11px] text-[#6a6a6a]">0790 890856</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <a href="tel:+254790890856" className="w-7 h-7 rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] border border-[#ebebeb] text-[#222222] flex items-center justify-center">
-                        <Phone className="w-3 h-3" />
+                      <a href="tel:+254790890856" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#ebebeb] bg-[#f7f7f7] text-[#222222] hover:bg-[#ebebeb]" aria-label="Call the Japan orders desk">
+                        <Phone className="h-3 w-3" />
                       </a>
-                      <a href={`https://wa.me/254790890856?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
-                        <MessageCircle className="w-3.5 h-3.5 fill-white text-white" />
+                      <a href={`https://wa.me/254790890856?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white" aria-label="Message the Japan orders desk on WhatsApp">
+                        <MessageCircle className="h-3.5 w-3.5 fill-white text-white" />
                       </a>
                     </div>
                   </div>
@@ -1169,100 +1202,107 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
 
           </div>
 
-          {/* RIGHT COLUMN: Authentic Airbnb Sticky Floating Reserve Card (lg:col-span-5) */}
+          {/* RIGHT COLUMN: Sticky reserve card (lg:col-span-5) */}
           <div className="lg:col-span-5 sticky top-24 space-y-4">
-            <div className="bg-white border border-[#ebebeb] rounded-[16px] p-6 shadow-[0_6px_16px_rgba(0,0,0,0.1)] space-y-4 text-left">
-              
-              {/* Price & Rating Header */}
-              <div className="flex items-baseline justify-between gap-2">
-                <div>
+            <div className="rounded-[18px] border border-[#ebebeb] bg-white p-6 shadow-[0_6px_20px_rgba(0,0,0,0.12)] space-y-4 text-left">
+
+              {/* Price & provenance header */}
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl sm:text-3xl font-semibold text-[#222222] tracking-tight">
+                    <span className="text-[26px] sm:text-[32px] font-semibold leading-none tracking-[-0.02em] text-[#222222]">
                       KES {vehicle.priceKes.toLocaleString()}
                     </span>
                     <span className="text-xs text-[#6a6a6a]">delivered</span>
                   </div>
                   {pricing.hasDiscount && (
-                    <span className="text-xs text-[#6a6a6a] line-through block mt-0.5">
+                    <span className="mt-1 block text-xs text-[#6a6a6a] line-through">
                       KES {pricing.originalPrice.toLocaleString()}
                     </span>
                   )}
+                  <p className="mt-1.5 text-[11px] text-[#6a6a6a]">
+                    {vehicle.year} · {vehicle.mileageKm.toLocaleString()} km · {vehicle.fuelType} · {vehicle.transmission}
+                  </p>
                 </div>
 
-                <div className="text-right">
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#222222]">
-                    ★ Grade {vehicle.auctionGrade || '4.5'}
-                  </span>
-                  <span className="text-[11px] text-[#6a6a6a] block underline cursor-pointer" onClick={() => setShowAuctionModal(true)}>
-                    USS Tokyo
-                  </span>
+                <div className="shrink-0 text-left sm:text-right">
+                  {auctionGrade ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#ebebeb] px-2.5 py-1 text-[11px] font-semibold text-[#222222]">
+                      ★ Grade {auctionGrade}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full border border-[#ebebeb] px-2.5 py-1 text-[11px] font-medium text-[#6a6a6a]">
+                      Sheet on request
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowAuctionModal(true)}
+                    className="mt-1 block w-auto text-left text-[11px] text-[#6a6a6a] underline decoration-[#dddddd] underline-offset-2 hover:text-[#222222] sm:w-full sm:text-right cursor-pointer"
+                  >
+                    {auctionHall || 'Japanese auction'}
+                  </button>
                 </div>
               </div>
 
-              {/* Segmented Reservation Box */}
-              <div className="border border-[#222222] rounded-[10px] overflow-hidden text-xs">
-                <div className="grid grid-cols-2 border-b border-[#222222]">
-                  <div className="p-2.5 border-r border-[#222222]">
-                    <span className="text-[9px] uppercase tracking-wider text-[#222222] font-bold block">
-                      HANDOVER YARD
-                    </span>
-                    <span className="text-[#222222] font-medium block truncate">Mombasa Showroom</span>
+              {/* Softened reservation summary */}
+              <div className="overflow-hidden rounded-[12px] border border-[#dddddd] text-xs">
+                <div className="grid grid-cols-2 border-b border-[#dddddd]">
+                  <div className="border-r border-[#dddddd] p-2.5">
+                    <span className="block text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6a6a6a]">Handover yard</span>
+                    <span className="mt-0.5 block truncate font-medium text-[#222222]">Mombasa Showroom</span>
                   </div>
                   <div className="p-2.5">
-                    <span className="text-[9px] uppercase tracking-wider text-[#222222] font-bold block">
-                      DELIVERY STATUS
-                    </span>
-                    <span className="text-[#222222] font-medium block truncate">Ready / Available</span>
+                    <span className="block text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6a6a6a]">Delivery status</span>
+                    <span className="mt-0.5 block truncate font-medium text-[#222222]">{vehicle.status}</span>
                   </div>
                 </div>
                 <div className="p-2.5">
-                  <span className="text-[9px] uppercase tracking-wider text-[#222222] font-bold block">
-                    PAYMENT OPTIONS
-                  </span>
-                  <span className="text-[#222222] font-medium block">Direct Cash / SACCO / Bank Finance</span>
+                  <span className="block text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6a6a6a]">Payment options</span>
+                  <span className="mt-0.5 block font-medium text-[#222222]">Direct cash / SACCO / Bank finance</span>
                 </div>
               </div>
 
-              {/* Rausch CTA Action */}
+              {/* Primary conversion actions */}
               <div className="space-y-2 pt-1">
                 <button
                   onClick={() => {
                     if (onOpenWhispers) onOpenWhispers(vehicle.id);
                   }}
-                  className="w-full bg-[#DC2626] hover:bg-[#B91C1C] text-white font-medium py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer active:scale-98"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-4 py-3.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#B91C1C] active:scale-98 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 fill-white text-white" />
+                  <MessageCircle className="h-4 w-4 fill-white text-white" />
                   <span>Reserve Vehicle on WhatsApp</span>
                 </button>
 
                 <button
                   onClick={() => onScheduleTestDrive(vehicle)}
-                  className="w-full bg-white hover:bg-[#f7f7f7] text-[#222222] border border-[#ebebeb] hover:border-[#dddddd] font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#ebebeb] bg-white px-4 py-2.5 text-xs font-medium text-[#222222] transition-colors hover:border-[#dddddd] hover:bg-[#f7f7f7] cursor-pointer"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-[#DC2626]" />
+                  <Calendar className="h-3.5 w-3.5 text-[#DC2626]" />
                   <span>Book Showroom Test Drive</span>
                 </button>
               </div>
 
-              {/* Reassurance Microcopy */}
-              <p className="text-center text-xs text-[#6a6a6a]">
-                You won't be charged yet · Free Japanese provenance dossier
+              {/* Reassurance microcopy */}
+              <p className="text-center text-[11px] leading-relaxed text-[#6a6a6a]">
+                No online payment · Inspect the unit and its dossier at the showroom
               </p>
 
-              {/* Share & Print Buttons */}
-              <div className="pt-2 border-t border-[#ebebeb] flex items-center justify-between text-xs">
+              {/* Share & Print */}
+              <div className="flex items-center justify-between border-t border-[#ebebeb] pt-2 text-xs">
                 <button
                   onClick={handleShareVehicle}
-                  className="text-[#6a6a6a] hover:text-[#222222] inline-flex items-center gap-1.5 cursor-pointer font-medium"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#6a6a6a] hover:text-[#222222] cursor-pointer"
                 >
-                  <Share2 className="w-3.5 h-3.5" />
+                  <Share2 className="h-3.5 w-3.5" />
                   <span>Share</span>
                 </button>
                 <button
                   onClick={handleDownloadPhotoList}
-                  className="text-[#6a6a6a] hover:text-[#222222] inline-flex items-center gap-1.5 cursor-pointer font-medium"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#6a6a6a] hover:text-[#222222] cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="h-3.5 w-3.5" />
                   <span>Print Dossier</span>
                 </button>
               </div>
@@ -1275,43 +1315,53 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
       </section>
 
       {/* Showroom Physical Location & Google Maps Embed ("Where you'll be") */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 border-t border-[#ebebeb] bg-[#f7f7f7] text-[#222222] overflow-x-clip">
-        <div className="max-w-[1280px] mx-auto space-y-6 text-left">
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-medium block">
-              PHYSICAL SHOWROOM & INSPECTION BAY
+      <section className="py-14 px-4 sm:px-6 lg:px-8 border-t border-[#ebebeb] bg-[#f7f7f7] text-[#222222] overflow-x-clip">
+        <div className="max-w-[1440px] mx-auto space-y-7 text-left">
+          <div className="space-y-1.5">
+            <span className="text-[10px] uppercase tracking-[0.16em] text-[#6a6a6a] font-semibold block">
+              Physical showroom & inspection bay
             </span>
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#222222] tracking-tight">
+            <h2 className="text-[24px] sm:text-[28px] font-semibold text-[#222222] tracking-[-0.02em]">
               Where you'll view & test drive
             </h2>
-            <p className="text-xs sm:text-sm text-[#6a6a6a] max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#6a6a6a] max-w-2xl leading-relaxed">
               This {vehicleDisplayName(vehicle.year, vehicle.name)} is stationed at our flagship showroom next to Ganjoni Primary School, Mombasa. Put it on our workshop hoist, inspect its Japanese export dossier, or take it on an extended test drive.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Showroom Details Column */}
-            <div className="lg:col-span-5 bg-white border border-[#ebebeb] rounded-[16px] p-5 sm:p-6 flex flex-col justify-between space-y-5 shadow-xs">
-              <div className="space-y-3.5">
+            <div className="lg:col-span-5 bg-white border border-[#ebebeb] rounded-[16px] p-5 sm:p-6 flex flex-col justify-between space-y-5">
+              <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#f7f7f7] border border-[#ebebeb] text-[#DC2626] flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin className="w-4 h-4 text-[#DC2626]" />
+                  <div className="w-10 h-10 rounded-full bg-[#f7f7f7] border border-[#ebebeb] text-[#222222] flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin className="w-4 h-4" />
                   </div>
-                  <div>
-                    <span className="text-[10.5px] uppercase tracking-wider text-[#6a6a6a] font-medium block">SHOWROOM LOCATION</span>
+                  <div className="min-w-0">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#6a6a6a] font-semibold block">Showroom location</span>
                     <h3 className="text-base font-semibold text-[#222222] leading-snug">
                       Next to Ganjoni Primary School
                     </h3>
-                    <p className="text-xs text-[#6a6a6a] mt-0.5">
+                    <p className="text-xs text-[#6a6a6a] mt-0.5 leading-relaxed">
                       Archbishop Makarios Rd, Mombasa, Kenya · Dedicated customer parking & handover bay on site
                     </p>
                   </div>
                 </div>
 
                 <div className="border-t border-[#ebebeb] pt-3 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 font-medium text-[#222222]">
+                      <Clock className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
+                      <span>Mon – Sat: 8:00 AM – 6:00 PM</span>
+                    </div>
+                    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium ${showroomStatus.open ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-[#ebebeb] bg-white text-[#6a6a6a]'}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${showroomStatus.open ? 'bg-emerald-600' : 'bg-[#c1c1c1]'}`} />
+                      {showroomStatus.open ? 'Open now' : 'Closed now'}
+                    </span>
+                  </div>
                   <div className="flex items-center gap-2 text-[#222222] font-medium">
-                    <Clock className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
-                    <span>Mon – Sat: 8:00 AM – 6:00 PM (Sundays by appointment)</span>
+                    <Clock className="w-3.5 h-3.5 text-transparent shrink-0" aria-hidden="true" />
+                    <span>Sunday: By appointment</span>
                   </div>
                   <div className="flex items-center gap-2 text-[#222222] font-medium">
                     <Phone className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0" />
@@ -1329,7 +1379,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   href="https://maps.app.goo.gl/ALv491SA67CFww1f7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-[#222222] hover:bg-[#000000] text-white font-medium py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                  className="w-full bg-[#222222] hover:bg-[#000000] text-white font-medium py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Google Maps Directions</span>
@@ -1347,32 +1397,36 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             </div>
 
             {/* Interactive Google Maps Frame */}
-            <div className="lg:col-span-7 bg-white border border-[#ebebeb] rounded-[16px] overflow-hidden shadow-xs min-h-[260px] sm:min-h-[290px] relative">
+            <div className="lg:col-span-7 bg-white border border-[#ebebeb] rounded-[16px] overflow-hidden min-h-[280px] sm:min-h-[320px] relative">
               <iframe
                 src="https://maps.google.com/maps?q=-4.064257,39.663731+(Alberka+Enterprises+Limited)&t=k&z=19&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
-                style={{ border: 0, minHeight: '260px' }}
+                style={{ border: 0, minHeight: '320px' }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
                 title="Alberka Enterprises Limited Showroom Location"
                 className="w-full h-full"
               />
+              <div className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white/95 px-3 py-2 text-[11px] font-semibold text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur-md">
+                <MapPin className="h-3.5 w-3.5 text-[#DC2626]" />
+                Ganjoni, Mombasa
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Similar Vehicles in Stock — 4-Card Responsive Grid */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 border-t border-[#ebebeb] bg-white text-[#222222] overflow-x-clip">
-        <div className="max-w-[1280px] mx-auto space-y-6 text-left">
+      <section className="py-14 px-4 sm:px-6 lg:px-8 border-t border-[#ebebeb] bg-white text-[#222222] overflow-x-clip">
+        <div className="max-w-[1440px] mx-auto space-y-7 text-left">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-medium block mb-1">
-                YOU MAY ALSO CONSIDER
+              <span className="text-[10px] uppercase tracking-[0.16em] text-[#6a6a6a] font-semibold block mb-1">
+                You may also consider
               </span>
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#222222] tracking-tight">
+              <h2 className="text-[24px] sm:text-[28px] font-semibold text-[#222222] tracking-[-0.02em]">
                 Similar vehicles in stock
               </h2>
               <p className="text-xs sm:text-sm text-[#6a6a6a] mt-1">
@@ -1380,7 +1434,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
               </p>
             </div>
             
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {onSelectHub && currentModelHub && (
                 <button
                   onClick={() => onSelectHub(currentModelHub.id)}
@@ -1471,7 +1525,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   {vehicle.name} · Stock {vehicle.stockNo}
                 </p>
                 <p className="text-xs text-[#575047] leading-relaxed max-w-lg">
-                  Direct from a verified Japanese auction. Third-party verification recorded before shipment to Mombasa.
+                  Sourced from a Japanese auction. The original inspection sheet is shared on request; the reference codes below explain how to read it.
                 </p>
               </div>
 
@@ -1497,9 +1551,9 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             {/* Grade strip */}
             <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl bg-white/85 border border-[#E5E0D6] divide-y sm:divide-y-0 sm:divide-x divide-[#E5E0D6] overflow-hidden">
               {[
-                { label: 'OVERALL GRADE', value: vehicle.auctionGrade || '4.0', note: 'Japanese auction scale · 1 to 6', large: true },
-                { label: 'INTERIOR GRADE', value: vehicle.interiorGrade || 'B', note: 'No smoke or pet wear recorded', large: true },
-                { label: 'VERIFIED ODOMETER', value: `${vehicle.mileageKm.toLocaleString()} KM`, note: 'JEVIC certified reading', large: false },
+                { label: 'OVERALL GRADE', value: auctionGrade || 'Not listed', note: auctionGrade ? 'Japanese auction scale · 1 to 6' : 'Request the original auction sheet', large: true },
+                { label: 'INTERIOR GRADE', value: isSupplied(vehicle.interiorGrade) ? vehicle.interiorGrade : 'Not listed', note: isSupplied(vehicle.interiorGrade) ? 'As recorded on the auction sheet' : 'Request the original auction sheet', large: true },
+                { label: 'VERIFIED ODOMETER', value: `${vehicle.mileageKm.toLocaleString()} KM`, note: inspectionStatus?.toLowerCase().includes('jevic') ? 'JEVIC certified reading' : 'Recorded at inspection', large: false },
               ].map((grade) => (
                 <div key={grade.label} className="p-4 sm:p-5">
                   <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] font-bold text-[#6B6459] block mb-1.5">{grade.label}</span>
@@ -1515,15 +1569,11 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0F7F2] border border-[#CFE6D6] text-[9.5px] font-mono font-bold text-[#15803D] uppercase tracking-wider">
                 <CheckCircle2 className="w-3 h-3" />
-                Japanese Auction Verified
+                Japanese auction sheet
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0F7F2] border border-[#CFE6D6] text-[9.5px] font-mono font-bold text-[#15803D] uppercase tracking-wider">
                 <CheckCircle2 className="w-3 h-3" />
-                QISJ Pre-Shipment
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0F7F2] border border-[#CFE6D6] text-[9.5px] font-mono font-bold text-[#15803D] uppercase tracking-wider">
-                <CheckCircle2 className="w-3 h-3" />
-                JEVIC Odometer
+                {inspectionStatus || 'Inspection record on request'}
               </span>
             </div>
 
@@ -1531,11 +1581,10 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
             <div className="p-4 sm:p-5 bg-white/85 border border-[#E5E0D6] rounded-2xl space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D6] pb-3">
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] font-bold text-[#171717]">
-                  Panel & Chassis Code Decoder
+                  How to read the panel codes
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0F7F2] border border-[#CFE6D6] text-[9.5px] font-mono font-bold text-[#15803D] uppercase tracking-wider">
-                  <CheckCircle2 className="w-3 h-3" />
-                  Frame distortion 0%
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F1EDE4] border border-[#E5E0D6] text-[9.5px] font-mono font-bold text-[#6B6459] uppercase tracking-wider">
+                  Reference notation
                 </span>
               </div>
 
@@ -1576,10 +1625,10 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
 
               <div className="p-3.5 bg-[#F1EDE4] border border-[#E5E0D6] rounded-xl text-left">
                 <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] font-bold text-[#6B6459] block mb-1.5">
-                  Inspector's note · translated from Japanese
+                  Inspector's note · translation on request
                 </span>
                 <p className="text-xs sm:text-[13px] text-[#575047] leading-relaxed">
-                  Maintenance records verified in Tokyo. No structural damage or corrosion listed. Brakes and steering checked before shipment.
+                  Handwritten inspector notes on the original sheet are translated line by line when the sheet is shared.
                 </p>
               </div>
             </div>

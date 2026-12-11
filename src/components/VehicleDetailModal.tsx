@@ -17,6 +17,7 @@ import {
   Sliders,
 } from 'lucide-react';
 import { Vehicle } from '../data/vehicles';
+import { suppliedValue } from '../lib/utils';
 
 interface VehicleDetailModalProps {
   vehicle: Vehicle;
@@ -278,7 +279,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </div>
               <div>
                 <span className="text-xs text-zinc-600 block mb-1">Auction Condition</span>
-                <span className="font-semibold text-sm text-zinc-950">Grade {vehicle.auctionGrade}</span>
+                <span className="font-semibold text-sm text-zinc-950">{suppliedValue(vehicle.auctionGrade) ? `Grade ${vehicle.auctionGrade}` : 'Not listed'}</span>
                 {/* Auction hall hidden - not applicable to most listings */}
               </div>
               {/* M3 freight volume hidden - not applicable to most listings */}
@@ -301,11 +302,11 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </div>
               <div className="border-r border-zinc-100 last:border-none">
                 <span className="text-[10px] text-zinc-500 uppercase tracking-wider block">Trans.</span>
-                <span className="font-bold text-zinc-950 text-xs sm:text-sm">{vehicle.transmission}</span>
+                <span className="font-bold text-zinc-950 text-xs sm:text-sm">{suppliedValue(vehicle.transmission) || '—'}</span>
               </div>
               <div className="border-r border-zinc-100 last:border-none">
                 <span className="text-[10px] text-zinc-500 uppercase tracking-wider block">Drive</span>
-                <span className="font-bold text-zinc-950 text-xs sm:text-sm">{vehicle.drivetrain}</span>
+                <span className="font-bold text-zinc-950 text-xs sm:text-sm">{suppliedValue(vehicle.drivetrain) || '—'}</span>
               </div>
               <div className="border-r border-zinc-100 last:border-none">
                 <span className="text-[10px] text-zinc-500 uppercase tracking-wider block">Steering</span>
@@ -396,7 +397,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 {/* Model code hidden - not applicable to most listings */}
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Grade / Edition</span>
-                  <span className="font-semibold text-zinc-950">{vehicle.sbtGrade || vehicle.auctionGrade}</span>
+                  <span className="font-semibold text-zinc-950">{suppliedValue(vehicle.sbtGrade) || suppliedValue(vehicle.auctionGrade) || '—'}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Engine Size & Code</span>
@@ -418,11 +419,11 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Transmission</span>
-                  <span className="font-semibold text-zinc-950">{vehicle.transmission}</span>
+                  <span className="font-semibold text-zinc-950">{suppliedValue(vehicle.transmission) || '—'}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Drive Train</span>
-                  <span className="font-semibold text-zinc-950">{vehicle.drivetrain}</span>
+                  <span className="font-semibold text-zinc-950">{suppliedValue(vehicle.drivetrain) || '—'}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-zinc-200">
                   <span className="text-zinc-600">Fuel Type</span>
@@ -734,7 +735,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               Auction Sheet & SBT Inspection
             </h3>
             <p className="text-xs text-zinc-600 mb-5 font-mono">
-              Grade: {vehicle.auctionGrade} • Interior: {vehicle.interiorGrade}
+              Grade: {suppliedValue(vehicle.auctionGrade) || 'on request'} • Interior: {suppliedValue(vehicle.interiorGrade) || 'on request'}
             </p>
 
             <div className="bg-zinc-50 p-4 rounded-lg text-xs font-mono space-y-2 border border-zinc-200">
@@ -745,11 +746,11 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </div>
               <div className="flex justify-between border-b border-zinc-200 pb-1.5">
                 <span className="text-zinc-600">Auction Score:</span>
-                <span className="text-zinc-950 font-bold">{vehicle.auctionGrade}</span>
+                <span className="text-zinc-950 font-bold">{suppliedValue(vehicle.auctionGrade) || '—'}</span>
               </div>
               <div className="flex justify-between border-b border-zinc-200 pb-1.5">
                 <span className="text-zinc-600">Interior / Exterior Score:</span>
-                <span className="text-zinc-950 font-bold">{vehicle.interiorGrade}</span>
+                <span className="text-zinc-950 font-bold">{suppliedValue(vehicle.interiorGrade) || '—'}</span>
               </div>
               <div className="flex justify-between border-b border-zinc-200 pb-1.5">
                 <span className="text-zinc-600">Accident History:</span>

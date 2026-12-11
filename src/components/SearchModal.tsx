@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, X, ArrowRight, CornerDownLeft } from 'lucide-react';
 import { Vehicle } from '../data/vehicles';
+import { suppliedValue } from '../lib/utils';
 import { SkeletonImage } from './SkeletonImage';
 
 interface SearchModalProps {
@@ -177,9 +178,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         <span className="font-mono text-[10.5px] text-[#6a6a6a] font-bold">
                           {vehicle.stockNo}
                         </span>
-                        <span className="text-[10px] font-mono bg-white border border-[#ebebeb] px-1.5 py-0.2 rounded-full text-[#222222] font-semibold">
-                          Grade {vehicle.auctionGrade}
-                        </span>
+                        {suppliedValue(vehicle.auctionGrade) ? (
+                          <span className="text-[10px] font-mono bg-white border border-[#ebebeb] px-1.5 py-0.2 rounded-full text-[#222222] font-semibold">
+                            Grade {vehicle.auctionGrade}
+                          </span>
+                        ) : null}
                       </div>
                       <h4 className="text-[14.5px] font-semibold text-[#222222] transition-colors truncate mt-0.5">
                         {vehicle.name}

@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { Vehicle } from '../data/vehicles';
+import { suppliedValue } from '../lib/utils';
 
 interface ShowroomSliderProps {
   vehicles: Vehicle[];
@@ -256,9 +257,11 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
           <div className="absolute top-4 sm:top-6 inset-x-4 sm:inset-x-8 flex items-center justify-between z-20 gap-3">
             <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
               {/* Clean Monochrome Grade Badge with single tiny red dot */}
-              <div className="bg-zinc-100/85 backdrop-blur-md border border-zinc-700 text-zinc-950 text-[11px] font-mono px-3 py-1 rounded-md flex items-center gap-1.5 shadow-md">
-                <span className="font-bold">{activeVehicle.auctionGrade}</span>
-              </div>
+              {suppliedValue(activeVehicle.auctionGrade) ? (
+                <div className="bg-zinc-100/85 backdrop-blur-md border border-zinc-700 text-zinc-950 text-[11px] font-mono px-3 py-1 rounded-md flex items-center gap-1.5 shadow-md">
+                  <span className="font-bold">{activeVehicle.auctionGrade}</span>
+                </div>
+              ) : null}
               <span className="bg-zinc-100/75 backdrop-blur-md border border-zinc-800 text-zinc-700 text-[11px] font-mono px-3 py-1 rounded-md">
                 {activeVehicle.stockNo}
               </span>
@@ -376,7 +379,7 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
                 <div className="bg-[#f7f7f7] border border-[#ebebeb] p-2.5 rounded-[10px]">
                   <span className="text-[10px] text-[#6a6a6a] font-semibold block mb-0.5">Drivetrain</span>
                   <span className="font-semibold text-[#222222] truncate block">
-                    {activeVehicle.drivetrain.split('(')[0]}
+                    {suppliedValue(activeVehicle.drivetrain)?.split('(')[0] || '—'}
                   </span>
                 </div>
                 <div className="bg-[#f7f7f7] border border-[#ebebeb] p-2.5 rounded-[10px]">
@@ -502,9 +505,11 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
                 {activeVehicle.stockNo} · {activeVehicle.name}
               </span>
               <span className="text-zinc-600 hidden sm:inline">|</span>
-              <span className="text-xs text-zinc-300 font-mono hidden md:inline truncate">
-                Grade {activeVehicle.auctionGrade}
-              </span>
+              {suppliedValue(activeVehicle.auctionGrade) ? (
+                <span className="text-xs text-zinc-300 font-mono hidden md:inline truncate">
+                  Grade {activeVehicle.auctionGrade}
+                </span>
+              ) : null}
             </div>
 
             <div className="flex items-center gap-2 shrink-0">

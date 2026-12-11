@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle, Heart } from 'lucide-react';
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { useScrollReveal } from '../hooks/useAnimations';
 import { getVehiclePricing } from '../data/modelHubs';
+import { suppliedValue } from '../lib/utils';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -33,7 +34,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
 
   // Extract Engine Displacement
   const getDisplacement = (engineStr: string) => {
-    if (!engineStr) return '2.0L';
+    if (!suppliedValue(engineStr)) return null;
     const clean = engineStr.replace(/,/g, '');
     const match = clean.match(/(\d+\.?\d*)\s*(L|cc)/i);
     if (match) {
@@ -45,11 +46,11 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
     }
     const firstWord = engineStr.split(' ')[0];
     if (firstWord && /\d/.test(firstWord)) return firstWord;
-    return '2.0L';
+    return null;
   };
 
   const getTransmission = (trans: string) => {
-    if (!trans) return 'Automatic';
+    if (!suppliedValue(trans)) return null;
     const t = trans.toLowerCase();
     if (t.includes('auto') || t.includes('at') || t.includes('cvt')) return 'Automatic';
     if (t.includes('manual')) return 'Manual';
@@ -57,13 +58,21 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   };
 
   const getDrivetrain = (drive: string) => {
-    if (!drive) return '4WD';
+    if (!suppliedValue(drive)) return null;
     const d = drive.toUpperCase();
     if (d.includes('4WD')) return '4WD';
     if (d.includes('AWD')) return 'AWD';
     if (d.includes('2WD') || d.includes('FWD')) return '2WD';
     return drive;
   };
+
+  const grade = suppliedValue(vehicle.auctionGrade);
+  const metaLine = [
+    getDisplacement(vehicle.engine),
+    getTransmission(vehicle.transmission),
+    getDrivetrain(vehicle.drivetrain),
+    `${vehicle.mileageKm.toLocaleString()} KM`,
+  ].filter(Boolean).join(' · ');
 
   const handleInquire = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -92,12 +101,14 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           />
 
           {/* Top-Left: Guest Favorite / Inspection Grade Pill */}
-          <div className="absolute top-2 left-2 z-10">
-            <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-md text-[#222222] border border-black/5 text-[10.5px] font-semibold px-2 py-0.5 rounded-full shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
-              <span>Grade {vehicle.auctionGrade || '4.5'}</span>
-            </span>
-          </div>
+          {grade ? (
+            <div className="absolute top-2 left-2 z-10">
+              <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-md text-[#222222] border border-black/5 text-[10.5px] font-semibold px-2 py-0.5 rounded-full shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
+                <span>Grade {grade}</span>
+              </span>
+            </div>
+          ) : null}
 
           {/* Top-Right: Airbnb Wishlist Heart Button */}
           <button
@@ -132,7 +143,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
             {vehicleDisplayName(vehicle.year, vehicle.name)}
           </h3>
           <p className="text-xs text-[#6a6a6a] font-normal truncate">
-            {getDisplacement(vehicle.engine)} · {getTransmission(vehicle.transmission)} · {getDrivetrain(vehicle.drivetrain)} · {vehicle.mileageKm.toLocaleString()} KM
+            {metaLine}
           </p>
         </div>
       </div>

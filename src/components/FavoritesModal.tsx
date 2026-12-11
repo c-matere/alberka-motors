@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, Bookmark, ArrowRight, Trash2, MessageCircle, Columns2, List, Sparkles } from 'lucide-react';
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { SkeletonImage } from './SkeletonImage';
+import { suppliedValue } from '../lib/utils';
 
 interface FavoritesModalProps {
   isOpen: boolean;
@@ -117,9 +118,11 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                         <div className="space-y-3">
                           <div className="w-full aspect-[4/3] overflow-hidden rounded-[10px] bg-[#0a0a0c] border border-[#ebebeb] relative">
                             <SkeletonImage src={vehicle.heroImage} alt={vehicle.name} className="object-cover" containerClassName="w-full h-full bg-[#0a0a0c]" />
-                            <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#ebebeb] text-[#222222] shadow-2xs">
-                              Grade {vehicle.auctionGrade}
-                            </div>
+                            {suppliedValue(vehicle.auctionGrade) ? (
+                              <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#ebebeb] text-[#222222] shadow-2xs">
+                                Grade {vehicle.auctionGrade}
+                              </div>
+                            ) : null}
                           </div>
 
                           <div>
@@ -145,7 +148,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                             </div>
                             <div className="flex justify-between py-1 border-b border-[#ebebeb]">
                               <span className="text-[#6a6a6a]">Drivetrain</span>
-                              <span className="text-[#222222] font-semibold">{vehicle.drivetrain}</span>
+                              <span className="text-[#222222] font-semibold">{suppliedValue(vehicle.drivetrain) || '—'}</span>
                             </div>
                             <div className="flex justify-between py-1 border-b border-[#ebebeb]">
                               <span className="text-[#6a6a6a]">Body Type</span>
@@ -199,7 +202,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                       <div className="min-w-0 text-left">
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-[10.5px] text-[#6a6a6a] font-bold block">
-                            {vehicle.stockNo} · Grade {vehicle.auctionGrade}
+                            {vehicle.stockNo}{suppliedValue(vehicle.auctionGrade) ? ` · Grade ${vehicle.auctionGrade}` : ''}
                           </span>
                         </div>
                         <h4 className="text-[14.5px] font-semibold text-[#222222] truncate mt-0.5">

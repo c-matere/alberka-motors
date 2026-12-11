@@ -1,4 +1,5 @@
 import { Vehicle } from '../data/vehicles';
+import { suppliedValue } from '../lib/utils';
 
 const PAYLOAD_API_URL = import.meta.env.VITE_PAYLOAD_API_URL || '/api';
 
@@ -60,11 +61,11 @@ function mapPayloadVehicle(doc: any): Vehicle {
     grossWeight: doc.grossWeight || '1,950 kg',
     maxLoadingCapacity: doc.maxLoadingCapacity || '',
     fuelTankCapacity: doc.fuelTankCapacity || '55 L',
-    auctionGrade: doc.auctionGrade || '4.5',
-    interiorGrade: doc.interiorGrade || 'A',
-    exteriorGrade: doc.exteriorGrade || 'A',
+    auctionGrade: suppliedValue(doc.auctionGrade) ?? '',
+    interiorGrade: suppliedValue(doc.interiorGrade) ?? '',
+    exteriorGrade: suppliedValue(doc.exteriorGrade) ?? '',
     auctionHall: doc.auctionHall || '',
-    inspectionStatus: doc.inspectionStatus || '',
+    inspectionStatus: suppliedValue(doc.inspectionStatus) ?? '',
     options: {
       pushStart: Boolean(doc.optPushStart),
       smartKey: Boolean(doc.optSmartKey),

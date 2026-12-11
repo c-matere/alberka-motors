@@ -1,6 +1,7 @@
 import React from 'react';
 import { Compass, Car, Shield } from 'lucide-react';
 import { Vehicle } from '../data/vehicles';
+import { suppliedValue } from '../lib/utils';
 
 interface SitemapSectionProps {
   vehicles: Vehicle[];
@@ -122,7 +123,7 @@ export const SitemapSection: React.FC<SitemapSectionProps> = ({
                     {v.name}
                   </button>
                   <p className="text-xs text-zinc-600 font-mono">
-                    {v.stockNo} · Grade {v.auctionGrade} · KES {v.priceKes.toLocaleString()}
+                    {v.stockNo}{suppliedValue(v.auctionGrade) ? ` · Grade ${v.auctionGrade}` : ''} · KES {v.priceKes.toLocaleString()}
                   </p>
                 </li>
               ))}

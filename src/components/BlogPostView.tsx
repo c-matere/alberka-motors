@@ -15,6 +15,7 @@ import {
 import { BlogPost } from '../data/blogs';
 import { Vehicle } from '../data/vehicles';
 import { SkeletonImage } from './SkeletonImage';
+import { suppliedValue } from '../lib/utils';
 import { dynaura } from 'dynaura';
 
 interface BlogPostViewProps {
@@ -250,9 +251,11 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="text-[10px] font-bold text-[#222222] bg-[#f7f7f7] px-2 py-0.5 rounded-full border border-[#ebebeb]">
-                        Grade {vehicle.auctionGrade || '4.5'}
-                      </span>
+                      {suppliedValue(vehicle.auctionGrade) ? (
+                        <span className="text-[10px] font-bold text-[#222222] bg-[#f7f7f7] px-2 py-0.5 rounded-full border border-[#ebebeb]">
+                          Grade {vehicle.auctionGrade}
+                        </span>
+                      ) : null}
                       <span className="text-[11px] text-[#6a6a6a]">
                         {vehicle.year} · {vehicle.transmission || 'Automatic'}
                       </span>

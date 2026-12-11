@@ -12,6 +12,7 @@ import {
 import { Vehicle } from '../data/vehicles';
 import { useAnimatedNumber } from '../hooks/useAnimations';
 import { SkeletonImage } from './SkeletonImage';
+import { suppliedValue } from '../lib/utils';
 import { CmsPage } from '../services/cmsContent';
 
 interface TradeInSectionProps {
@@ -403,11 +404,13 @@ export const TradeInSection: React.FC<TradeInSectionProps> = ({ vehicles, onSele
                   className="w-full h-full object-cover"
                   containerClassName="w-full h-full"
                 />
-                <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                  <span className="bg-black/80 backdrop-blur-md border border-zinc-200 text-zinc-950 px-2 py-0.5 text-[10px] font-bold rounded">
-                    Grade {targetVehicle.auctionGrade}
-                  </span>
-                </div>
+                {suppliedValue(targetVehicle.auctionGrade) ? (
+                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <span className="bg-black/80 backdrop-blur-md border border-zinc-200 text-zinc-950 px-2 py-0.5 text-[10px] font-bold rounded">
+                      Grade {targetVehicle.auctionGrade}
+                    </span>
+                  </div>
+                ) : null}
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-black/85 backdrop-blur-md px-3 py-2 border border-zinc-200 flex items-center justify-between rounded-lg">
                   <span className="text-xs font-bold text-zinc-950 truncate mr-2">{targetVehicle.name}</span>
                   <span className="font-mono text-xs font-bold text-zinc-950 shrink-0">KES {targetVehicle.priceKes.toLocaleString()}</span>

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { getVehiclePricing } from '../data/modelHubs';
+import { suppliedValue } from '../lib/utils';
 
 interface VehicleSbtListCardProps {
   vehicle: Vehicle;
@@ -101,18 +102,21 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
 
   // Format engine summary displacement to prevent grid squeezing
   const formatEngineSummary = (eng: string) => {
-    if (!eng) return 'Petrol';
-    const m = eng.match(/^(\d[\d,]*\s*(?:cc|L))/i);
+    const supplied = suppliedValue(eng);
+    if (!supplied) return '—';
+    const m = supplied.match(/^(\d[\d,]*\s*(?:cc|L))/i);
     if (m) return m[1];
-    return eng.split(' ')[0] || eng;
+    return supplied.split(' ')[0] || supplied;
   };
+
+  const grade = suppliedValue(vehicle.auctionGrade);
 
   const specs = [
     { icon: Gauge, label: 'Mileage', value: `${vehicle.mileageKm.toLocaleString()} KM` },
     { icon: Calendar, label: 'Year', value: `${vehicle.year} / ${vehicle.registrationMonth || '08'}` },
     { icon: Cpu, label: 'Engine', value: formatEngineSummary(vehicle.engine), title: vehicle.engine },
     { icon: Sliders, label: 'Gearbox', value: vehicle.transmission || 'Automatic' },
-    { icon: Compass, label: 'Drive', value: vehicle.drivetrain || '2WD' },
+    { icon: Compass, label: 'Drive', value: suppliedValue(vehicle.drivetrain) || '—' },
     { icon: Fuel, label: 'Fuel', value: vehicle.fuelType || 'Petrol' },
   ];
 
@@ -134,13 +138,15 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
           {/* Soft film for legibility of overlay pills */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/5" />
 
-          {/* Top-Left: Auction Grade Pill */}
-          <div className="absolute left-2.5 top-2.5 z-10">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#222222] shadow-[0_1px_3px_rgba(0,0,0,0.14)] backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
-              <span>Grade {vehicle.auctionGrade || '4.5'}</span>
-            </span>
-          </div>
+          {/* Top-Left: Auction Grade Pill (only when the CMS supplied one) */}
+          {grade ? (
+            <div className="absolute left-2.5 top-2.5 z-10">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#222222] shadow-[0_1px_3px_rgba(0,0,0,0.14)] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
+                <span>Grade {grade}</span>
+              </span>
+            </div>
+          ) : null}
 
           {/* Top-Right: Wishlist Heart Button */}
           <button
