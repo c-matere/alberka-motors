@@ -1,5 +1,5 @@
 ﻿import React, { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Star, BadgeCheck } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star, BadgeCheck, ArrowRight } from "lucide-react";
 
 export interface Testimonial {
   id: number;
@@ -25,7 +25,7 @@ export interface TestimonialSectionProps {
   leaveReviewUrl?: string;
 }
 
-const GoogleMark = ({ className = "h-[18px] w-auto" }: { className?: string }) => (
+const GoogleMark = ({ className = "h-[16px] w-auto" }: { className?: string }) => (
   <svg viewBox="0 0 272 92" className={className} aria-label="Google" role="img">
     <path fill="#4285F4" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
     <path fill="#EA4335" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
@@ -36,7 +36,7 @@ const GoogleMark = ({ className = "h-[18px] w-auto" }: { className?: string }) =
   </svg>
 );
 
-const Stars = ({ rating, size = 16 }: { rating: number; size?: number }) => (
+const Stars = ({ rating, size = 15 }: { rating: number; size?: number }) => (
   <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
     {Array.from({ length: 5 }).map((_, i) => {
       const filled = i < Math.round(rating);
@@ -54,21 +54,21 @@ const Stars = ({ rating, size = 16 }: { rating: number; size?: number }) => (
 const ReviewCard = ({ t }: { t: Testimonial }) => {
   const [expanded, setExpanded] = useState(false);
   const long = t.quote.length > 170;
-  const text = !expanded && long ? t.quote.slice(0, 170).trimEnd() + "..." : t.quote;
+  const text = !expanded && long ? t.quote.slice(0, 170).trimEnd() + "…" : t.quote;
 
   return (
-    <article className="flex h-full w-[300px] sm:w-[340px] shrink-0 flex-col rounded-[14px] border border-[#e8e8e8] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+    <article className="flex h-full w-[300px] sm:w-[340px] shrink-0 flex-col rounded-[16px] border border-[#ebebeb] bg-white p-5 text-left transition-colors hover:bg-[#fcfcfc]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <img
             src={t.imageSrc}
             alt={t.name}
             loading="lazy"
-            className="h-10 w-10 shrink-0 rounded-full object-cover bg-[#f2f2f2]"
+            className="h-10 w-10 shrink-0 rounded-full object-cover bg-[#f7f7f7]"
           />
           <div className="min-w-0">
-            <p className="truncate text-[14px] font-semibold text-[#1f1f1f]">{t.name}</p>
-            <p className="text-[12px] text-[#6f6f6f]">{t.date}</p>
+            <p className="truncate text-[14px] font-semibold text-[#222222]">{t.name}</p>
+            <p className="text-[12px] text-[#717171]">{t.date}</p>
           </div>
         </div>
         <div className="shrink-0 text-[#9aa0a6]" aria-hidden="true" title="Google review">
@@ -84,19 +84,19 @@ const ReviewCard = ({ t }: { t: Testimonial }) => {
       <div className="mt-3 flex items-center gap-2">
         <Stars rating={t.rating} size={15} />
         {t.verified && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#3c7d3c]">
-            <BadgeCheck size={14} className="text-[#4a9b5a] fill-[#eaf6ee]" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#717171]">
+            <BadgeCheck size={14} className="text-[#4a9b5a]" aria-hidden="true" />
             Verified
           </span>
         )}
       </div>
 
-      <p className="mt-3 text-[14px] leading-[1.7] text-[#3f3f3f]">{text}</p>
+      <p className="mt-3 text-[14px] leading-[1.75] text-[#484848]">{text}</p>
       {long && (
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-1 self-start text-[13px] font-medium text-[#5f6368] underline underline-offset-2 hover:text-[#1f1f1f]"
+          className="mt-1 self-start text-[13px] font-semibold text-[#222222] underline underline-offset-2 decoration-[#cfcfcf] hover:decoration-[#222222]"
         >
           {expanded ? "Show less" : "Show more"}
         </button>
@@ -105,14 +105,14 @@ const ReviewCard = ({ t }: { t: Testimonial }) => {
       {t.reviewImages && t.reviewImages.length > 0 && (
         <div className={`mt-4 grid gap-2 ${t.reviewImages.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
           {t.reviewImages.slice(0, 4).map((src, i) => (
-            <div key={i} className="overflow-hidden rounded-[10px] bg-[#f2f2f2] aspect-[4/3]">
-              <img src={src} alt={`Review photo ${i + 1} from ${t.name}`} loading="lazy" className="h-full w-full object-cover" />
+            <div key={i} className="overflow-hidden rounded-[12px] bg-[#f7f7f7] aspect-[4/3]">
+              <img src={src} alt={`Review photo ${i + 1} from ${t.name}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]" />
             </div>
           ))}
         </div>
       )}
 
-      <p className="mt-auto pt-4 text-[12px] text-[#7a7a7a]">{t.role}</p>
+      <p className="mt-auto pt-4 text-[12px] text-[#717171]">{t.role}</p>
     </article>
   );
 };
@@ -125,8 +125,8 @@ export const TestimonialSection = ({
   businessImage = "/favicon.png",
   businessRating = 4.8,
   reviewCount = 124,
-  reviewsUrl = "https://www.google.com/search?q=Alberka+Motors+Mombasa+reviews",
-  leaveReviewUrl = "https://www.google.com/search?q=Alberka+Motors+Mombasa+reviews",
+  reviewsUrl = "https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa",
+  leaveReviewUrl = "https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa+reviews",
 }: TestimonialSectionProps) => {
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -139,76 +139,83 @@ export const TestimonialSection = ({
   };
 
   return (
-    <section className="w-full bg-[#f7f7f7] py-14 sm:py-20 border-t border-[#ebebeb]">
-      <div className="mx-auto max-w-6xl px-4">
-        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
-          <span>Client experiences · Alberka Enterprises Limited</span>
-        </p>
-        <h2 className="mt-4 max-w-[22ch] text-[30px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#222222] sm:text-[40px] md:text-[46px]">
-          {title}
-        </h2>
-        <p className="mt-4 max-w-2xl text-[14.5px] sm:text-[15px] leading-[1.75] text-[#6a6a6a]">
-          {subtitle}
-        </p>
+    <section className="w-full bg-transparent px-4 py-16 text-[#222222] sm:px-8 sm:py-20">
+      <div className="mx-auto w-full max-w-[1280px]">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+              <span>Client experiences · Alberka Enterprises Limited</span>
+            </p>
+            <h2 className="mt-4 max-w-[22ch] text-[30px] font-semibold leading-[1.04] tracking-[-0.04em] text-[#222222] sm:text-[40px]">
+              {title}
+            </h2>
+            <p className="mt-3 max-w-xl text-[14.5px] leading-[1.75] text-[#6a6a6a]">
+              {subtitle}
+            </p>
+          </div>
 
-        <div className="mt-10 rounded-[18px] border border-[#e6e6e6] bg-white p-4 sm:p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href={leaveReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-[#222222] transition-colors hover:bg-[#ebebeb] sm:self-auto"
+          >
+            <span>Leave a review</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+
+        <div className="mt-8 rounded-[20px] bg-white p-5 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4 min-w-0">
               <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="shrink-0">
                 <img
                   src={businessImage}
                   alt={`${businessName} logo`}
-                  className="h-14 w-14 rounded-full object-cover border border-[#ececec] bg-white"
+                  className="h-12 w-12 rounded-full object-cover border border-[#ebebeb] bg-white"
                   loading="lazy"
                 />
               </a>
               <div className="min-w-0">
-                <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="block truncate text-[20px] sm:text-[22px] font-semibold text-[#1f1f1f] hover:underline decoration-[#cfcfcf] underline-offset-2">
+                <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="block truncate text-[18px] font-semibold text-[#222222] hover:underline decoration-[#cfcfcf] underline-offset-2">
                   {businessName}
                 </a>
                 <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-[20px] font-semibold leading-none text-[#1f1f1f]">{businessRating.toFixed(1)}</span>
-                  <Stars rating={businessRating} size={17} />
+                  <span className="text-[15px] font-semibold leading-none text-[#222222]">{businessRating.toFixed(1)}</span>
+                  <Stars rating={businessRating} size={15} />
+                  <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[13px] text-[#717171] hover:text-[#222222]">
+                    <span>{reviewCount.toLocaleString()} reviews on</span>
+                    <GoogleMark className="h-[15px] w-auto translate-y-[1px]" />
+                  </a>
                 </div>
-                <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-[13px] text-[#5f6368] hover:text-[#1f1f1f]">
-                  <span>{reviewCount.toLocaleString()} reviews on</span>
-                  <GoogleMark className="h-[16px] w-auto translate-y-[1px]" />
-                </a>
               </div>
             </div>
 
-            <a
-              href={leaveReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center self-start rounded-full bg-[#1a73e8] px-6 py-3 text-[14px] font-semibold text-white shadow-sm transition hover:bg-[#1765cc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8] focus-visible:ring-offset-2"
-            >
-              Leave a Review
-            </a>
+            <div className="hidden items-center gap-2 sm:flex">
+              <button
+                type="button"
+                aria-label="Previous reviews"
+                onClick={() => scrollBy(-1)}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dddddd] bg-white text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next reviews"
+                onClick={() => scrollBy(1)}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dddddd] bg-white text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
 
-          <div className="relative mt-6">
-            <button
-              type="button"
-              aria-label="Previous reviews"
-              onClick={() => scrollBy(-1)}
-              className="absolute -left-2 sm:-left-4 top-1/2 z-10 hidden md:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#444] shadow-sm hover:bg-[#f8f8f8]"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              aria-label="Next reviews"
-              onClick={() => scrollBy(1)}
-              className="absolute -right-2 sm:-right-4 top-1/2 z-10 hidden md:flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#444] shadow-sm hover:bg-[#f8f8f8]"
-            >
-              <ChevronRight size={20} />
-            </button>
-
+          <div className="mt-5">
             <div
               ref={trackRef}
-              className="flex gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory"
+              className="flex gap-5 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory"
             >
               {testimonials.map((t) => (
                 <div key={t.id} className="snap-start">
@@ -218,12 +225,12 @@ export const TestimonialSection = ({
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-center gap-3 md:hidden">
-            <button type="button" aria-label="Previous reviews" onClick={() => scrollBy(-1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#444] shadow-sm">
-              <ChevronLeft size={20} />
+          <div className="mt-4 flex items-center justify-center gap-2 sm:hidden">
+            <button type="button" aria-label="Previous reviews" onClick={() => scrollBy(-1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dddddd] bg-white text-[#222222]">
+              <ChevronLeft size={18} />
             </button>
-            <button type="button" aria-label="Next reviews" onClick={() => scrollBy(1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e0e0e0] bg-white text-[#444] shadow-sm">
-              <ChevronRight size={20} />
+            <button type="button" aria-label="Next reviews" onClick={() => scrollBy(1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dddddd] bg-white text-[#222222]">
+              <ChevronRight size={18} />
             </button>
           </div>
         </div>
