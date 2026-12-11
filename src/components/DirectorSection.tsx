@@ -227,7 +227,7 @@ function FutureVisual({ poster, video }: { poster: string; video: string }) {
         alt="A hand-drawn lighthouse on the Kenyan coast, its red beam sweeping across the sea at dawn"
         className="chapter-art future-car absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute bottom-[7%] right-[7%]"><span className="future-arrival grid h-10 w-10 place-items-center rounded-full border border-[#7f1d1d]/60 text-[#7f1d1d]"><ArrowRight size={17} /></span></div>
+
     </div>
   );
 }
@@ -340,7 +340,7 @@ export const DirectorSection: React.FC<DirectorSectionProps> = ({ onExploreFleet
                 <div className={`chapter-copy ${index % 2 === 1 ? 'lg:order-1' : ''} max-w-[580px]`}>
                   <div className="mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.17em] sm:text-[10px]"><span className="text-[#7f1d1d]">{chapter.number}</span><span className="h-px w-6 bg-[#d6caba]" /><span className="text-[#6a6a6a]">{chapter.eyebrow}</span></div>
                   <h3 className="director-chapter-title max-w-[550px] text-[32px] font-medium leading-[1.04] tracking-[-0.035em] text-[#222222] sm:text-[42px] lg:text-[52px]">{chapter.title.split(/\s+/).map((word, wordIndex, allWords) => <React.Fragment key={`${wordIndex}-${word}`}><span className="director-title-word">{word}</span>{wordIndex < allWords.length - 1 ? ' ' : ''}</React.Fragment>)}</h3>
-                  <blockquote className="ceo-message-quote relative mt-6 space-y-4 border-l border-[#7f1d1d] pl-7 pr-7 text-[34px] leading-[1.25] text-[#3f3f46] sm:text-[42px] sm:leading-[1.25]" style={{ fontFamily: "'Tangerine', cursive" }}>
+                  <blockquote className="ceo-message-quote relative mt-6 space-y-4 pr-7 text-[34px] leading-[1.25] text-[#3f3f46] sm:text-[42px] sm:leading-[1.25]" style={{ fontFamily: "'Tangerine', cursive" }}>
                     <span aria-hidden="true" className="ceo-quote-mark ceo-quote-open" style={{ fontFamily: 'Georgia, serif' }}>{'“'}</span>
                     {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     <span aria-hidden="true" className="ceo-quote-mark ceo-quote-close" style={{ fontFamily: 'Georgia, serif' }}>{'”'}</span>
