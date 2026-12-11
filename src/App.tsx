@@ -45,7 +45,6 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
   Building2,
   MapPin,
   Car
@@ -374,49 +373,6 @@ export function App() {
                   }}
                   pageData={pages['overview']}
                 />
-
-                {/* Visual Category Discovery Bar (Sticky Airbnb Pill Bar) */}
-                <div className="w-full bg-white/95 border-y border-[#ebebeb] sticky top-20 z-20 backdrop-blur-md">
-                  <div className="max-w-[1520px] mx-auto px-4 sm:px-8 py-3 overflow-x-auto no-scrollbar flex items-center justify-start sm:justify-center gap-2 sm:gap-3 text-xs">
-                    {[
-                      { label: 'All Stock', tag: 'all', count: vehicles.length },
-                      { label: 'Symmetrical AWD', tag: 'awd', count: vehicles.filter(v => v.drivetrain?.toLowerCase().includes('awd') || v.drivetrain?.toLowerCase().includes('4wd')).length },
-                      { label: '7–8 Seater MPVs', tag: 'mpv', count: vehicles.filter(v => (v.seating && v.seating >= 7) || v.bodyType?.toLowerCase().includes('van')).length },
-                      { label: 'Compact SUVs', tag: 'suv', count: vehicles.filter(v => v.bodyType?.toLowerCase().includes('suv') || v.bodyType?.toLowerCase().includes('crossover')).length },
-                      { label: 'Hybrid & Fuel Savers', tag: 'hybrid', count: vehicles.filter(v => v.fuelType?.toLowerCase().includes('hybrid') || v.engine?.toLowerCase().includes('hybrid')).length },
-                      { label: 'Under KES 2.5M', tag: 'budget', count: vehicles.filter(v => v.price < 2500000).length },
-                      { label: 'Custom Tokyo Import', tag: 'tokyo-order', isSpecial: true },
-                    ].map((cat, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => {
-                          if (cat.isSpecial) {
-                            const el = document.getElementById('custom-tokyo-import');
-                            if (el) el.scrollIntoView({ behavior: 'smooth' });
-                            else handleNavigate('about');
-                          } else {
-                            handleNavigate('inventory');
-                          }
-                        }}
-                        className={`px-3.5 py-1.5 rounded-full font-medium transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 ${
-                          idx === 0
-                            ? 'bg-[#222222] text-white'
-                            : 'bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222]'
-                        }`}
-                      >
-                        <span>{cat.label}</span>
-                        {cat.count !== undefined && cat.count > 0 && (
-                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-medium tabular-nums ${idx === 0 ? 'bg-white/20 text-white' : 'bg-black/5 text-[#6a6a6a]'}`}>
-                            {cat.count}
-                          </span>
-                        )}
-                        {cat.isSpecial && (
-                          <Sparkles className="w-3 h-3 text-[#DC2626]" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </div>
 
                 {/* Curated In-Stock Fleet Runway (Airbnb 4-Card Grid) */}
                 <section className="w-full bg-transparent py-12 sm:py-16 px-4 sm:px-8 relative">
