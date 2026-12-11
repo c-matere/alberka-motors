@@ -140,7 +140,7 @@ export const TestimonialSection = ({
 
   return (
     <section className="w-full bg-transparent px-4 py-16 text-[#222222] sm:px-8 sm:py-20">
-      <div className="mx-auto w-full max-w-[1280px]">
+      <div className="mx-auto w-full max-w-[1440px]">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a]">
