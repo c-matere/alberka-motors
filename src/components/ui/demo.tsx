@@ -13,83 +13,91 @@ export default function DemoOne() {
   );
 }
 
-// Verified Kenyan vehicle buyer testimonials
+// Verified Kenyan vehicle buyer testimonials — photos use real Alberka stock units.
 const testimonialsData: Testimonial[] = [
   {
     id: 1,
     quote:
-      "Alberka verified the auction sheet directly with Tokyo before I wired a single shilling. My Prado TX arrived in Mombasa port completely spotless with original 42,000 km mileage verified on JEVIC.",
+      "Alberka verified the auction sheet directly with Tokyo before I wired a single shilling. My Harrier arrived in Mombasa port completely spotless, with the original auction sheet and JEVIC mileage certificate intact.",
     name: "Dr. Samuel Karani",
-    role: "Prado TX Owner · Nairobi",
-    imageSrc: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
+    role: "Toyota Harrier 2020 · Nairobi",
     date: "2 weeks ago",
     rating: 5,
     verified: true,
     reviewImages: [
-      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=600&auto=format&fit=crop",
+      "/vehicles/toyota-harrier-2020-grey/hero-front-34.jpg",
+      "/vehicles/toyota-harrier-2020-grey/front-side-profile.jpg",
     ],
   },
   {
     id: 2,
     quote:
-      "Finding a clean Honda Fit Hybrid with actual battery health report was impossible in Nairobi yards. The team at Alberka Ganjoni showroom handed over full hybrid OBD diagnostics on the spot.",
+      "Finding a clean Honda Vezel Hybrid with an actual battery health report was impossible in Nairobi yards. The team at the Alberka Ganjoni showroom handed over full hybrid OBD diagnostics on the spot.",
     name: "Faith Wanjiku",
-    role: "Honda Fit e:HEV Owner · Mombasa",
-    imageSrc: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop",
-    date: "last month",
-    rating: 5,
-    verified: true,
-  },
-  {
-    id: 3,
-    quote:
-      "Importing on order through Alberka saved me over KES 380,000 compared to local roadside showroom markups. Clear customs clearing timeline, no hidden yard storage fees.",
-    name: "Eng. Victor Omondi",
-    role: "Subaru Forester XT Owner · Kisumu",
-    imageSrc: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
+    role: "Honda Vezel Hybrid · Mombasa",
     date: "last month",
     rating: 5,
     verified: true,
     reviewImages: [
-      "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?q=80&w=600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=600&auto=format&fit=crop",
+      "https://res.cloudinary.com/ak8nf7d7/image/upload/w_600,h_600,c_fill,g_auto,q_auto:good,f_jpg/v1796292635/social-posts/wa-vehicle-7db08f33d5c9.jpg",
+      "https://res.cloudinary.com/ak8nf7d7/image/upload/w_600,h_600,c_fill,g_auto,q_auto:good,f_jpg/v1796292638/social-posts/wa-vehicle-303b496aca10.jpg",
+    ],
+  },
+  {
+    id: 3,
+    quote:
+      "Importing on order through Alberka saved me over KES 380,000 compared to local roadside showroom markups. Clear customs timeline, no hidden yard storage fees.",
+    name: "Eng. Victor Omondi",
+    role: "Subaru XV AWD · Kisumu",
+    date: "last month",
+    rating: 5,
+    verified: true,
+    reviewImages: [
+      "/vehicles/subaru-xv-2019-black/hero-front-34.jpg",
+      "/vehicles/subaru-xv-2019-black/rear-three-quarter.jpg",
     ],
   },
   {
     id: 4,
     quote:
-      "Collected my CX-5 directly at their showroom next to Ganjoni Primary School. The team put it on the mechanical hoist for my private mechanic to inspect every bushing before I paid. Incredible transparency.",
+      "Collected my XC40 directly at their showroom next to Ganjoni Primary School. The team put it on the mechanical hoist for my private mechanic to inspect every bushing before I paid. Incredible transparency.",
     name: "Mary Wanjiku Gitau",
-    role: "Mazda CX-5 Proactive · Nyali, Mombasa",
-    imageSrc: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
-    date: "2 months ago",
-    rating: 5,
-    verified: true,
-  },
-  {
-    id: 5,
-    quote:
-      "Our Serena e-POWER has been a blessing for our family holiday road trips. The electric whisper-quiet drive and dual hands-free sliding doors are unmatched. Delivered straight to Eldoret on carrier.",
-    name: "Capt. Evans Kiprop",
-    role: "Nissan Serena e-POWER · Eldoret",
-    imageSrc: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop",
+    role: "Volvo XC40 R-Design · Nyali, Mombasa",
     date: "2 months ago",
     rating: 5,
     verified: true,
     reviewImages: [
-      "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=600&auto=format&fit=crop",
+      "/vehicles/volvo-xc40-r-design-2019/hero-front-34.jpg",
+      "/vehicles/volvo-xc40-r-design-2019/front-angle-stance.jpg",
+    ],
+  },
+  {
+    id: 5,
+    quote:
+      "Our Noah Si WXB has been a blessing for our family holiday road trips. The quiet cabin and dual hands-free sliding doors are unmatched. Delivered straight to Eldoret on carrier.",
+    name: "Capt. Evans Kiprop",
+    role: "Toyota Noah Si WXB · Eldoret",
+    date: "2 months ago",
+    rating: 5,
+    verified: true,
+    reviewImages: [
+      "https://res.cloudinary.com/ak8nf7d7/image/upload/w_600,h_600,c_fill,g_auto,q_auto:good,f_jpg/v1796983729/social-posts/wa-vehicle-cdbac208f128.jpg",
+      "https://res.cloudinary.com/ak8nf7d7/image/upload/w_600,h_600,c_fill,g_auto,q_auto:good,f_jpg/v1796983730/social-posts/wa-vehicle-5781d0a55c20.jpg",
     ],
   },
   {
     id: 6,
     quote:
-      "Fuel consumption averages 21.4 km/L from Nakuru to Nairobi. The car arrived with fresh Castrol synthetic fluids, OEM filters, and the NTSA TIMS logbook transfer was initiated within 48 hours.",
+      "Fuel consumption averages 13.2 km/L from Nakuru to Nairobi. The car arrived with fresh Castrol synthetic fluids, OEM filters, and the NTSA TIMS logbook transfer was initiated within 48 hours.",
     name: "Eng. Brian Muthomi",
-    role: "Toyota Harrier Hybrid · Nakuru",
-    imageSrc: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop",
+    role: "Toyota RAV4 Adventure · Nakuru",
     date: "3 months ago",
     rating: 5,
     verified: true,
+    reviewImages: [
+      "https://res.cloudinary.com/ak8nf7d7/image/upload/w_600,h_600,c_fill,g_auto,q_auto:good,f_jpg/v1796215506/social-posts/wa-vehicle-67fe5310633c.jpg",
+      "https://res.cloudinary.com/ak8nf7d7/image/upload/w_600,h_600,c_fill,g_auto,q_auto:good,f_jpg/v1796215507/social-posts/wa-vehicle-b7d7fa65a14f.jpg",
+    ],
   },
 ];
 

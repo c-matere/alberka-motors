@@ -6,7 +6,7 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  imageSrc: string;
+  imageSrc?: string;
   date: string;
   rating: number;
   verified?: boolean;
@@ -51,6 +51,14 @@ const Stars = ({ rating, size = 15 }: { rating: number; size?: number }) => (
   </div>
 );
 
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter((word) => !/^(dr|eng|mr|mrs|ms|capt|prof)\.?$/i.test(word))
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+
 const ReviewCard = ({ t }: { t: Testimonial }) => {
   const [expanded, setExpanded] = useState(false);
   const long = t.quote.length > 170;
@@ -60,12 +68,21 @@ const ReviewCard = ({ t }: { t: Testimonial }) => {
     <article className="flex h-full w-[300px] sm:w-[340px] shrink-0 flex-col rounded-[16px] border border-[#ebebeb] bg-white p-5 text-left transition-colors hover:bg-[#fcfcfc]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <img
-            src={t.imageSrc}
-            alt={t.name}
-            loading="lazy"
-            className="h-10 w-10 shrink-0 rounded-full object-cover bg-[#f7f7f7]"
-          />
+          {t.imageSrc ? (
+            <img
+              src={t.imageSrc}
+              alt={t.name}
+              loading="lazy"
+              className="h-10 w-10 shrink-0 rounded-full object-cover bg-[#f7f7f7]"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f0f0f0] text-[12px] font-semibold text-[#484848]"
+            >
+              {initialsOf(t.name)}
+            </span>
+          )}
           <div className="min-w-0">
             <p className="truncate text-[14px] font-semibold text-[#222222]">{t.name}</p>
             <p className="text-[12px] text-[#717171]">{t.date}</p>
@@ -105,7 +122,7 @@ const ReviewCard = ({ t }: { t: Testimonial }) => {
       {t.reviewImages && t.reviewImages.length > 0 && (
         <div className={`mt-4 grid gap-2 ${t.reviewImages.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
           {t.reviewImages.slice(0, 4).map((src, i) => (
-            <div key={i} className="overflow-hidden rounded-[12px] bg-[#f7f7f7] aspect-[4/3]">
+            <div key={i} className="overflow-hidden rounded-[12px] bg-[#f7f7f7] aspect-square">
               <img src={src} alt={`Review photo ${i + 1} from ${t.name}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]" />
             </div>
           ))}
