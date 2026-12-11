@@ -146,7 +146,7 @@ function ChapterMedia({
 
 function FoundationVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#F7F5F0] [perspective:1400px]">
+    <div className="relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden [perspective:1400px]">
       <ChapterMedia
         poster={poster}
         video={video}
@@ -176,7 +176,7 @@ function FoundationVisual({ poster, video }: { poster: string; video: string }) 
 
 function DecisionVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="decision-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#F7F5F0]">
+    <div className="decision-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
       <ChapterMedia
         poster={poster}
         video={video}
@@ -203,7 +203,7 @@ function SourcingVisual() {
 
 function FinanceVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="finance-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#F7F5F0]">
+    <div className="finance-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
       <ChapterMedia
         poster={poster}
         video={video}
@@ -220,7 +220,7 @@ function FinanceVisual({ poster, video }: { poster: string; video: string }) {
 
 function FutureVisual({ poster, video }: { poster: string; video: string }) {
   return (
-    <div className="future-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden bg-[#F7F5F0]">
+    <div className="future-scene relative mx-auto aspect-video w-full max-w-[560px] overflow-hidden">
       <ChapterMedia
         poster={poster}
         video={video}
