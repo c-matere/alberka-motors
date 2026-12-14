@@ -117,7 +117,11 @@ export interface Vehicle {
   exteriorGrade?: string;
   inspectionStatus: string;
   options: SBTOptions;
-  status: 'In Stock' | 'Cleared Port' | 'In Transit';
+  status: 'In Stock' | 'Cleared Port' | 'In Transit' | 'Sold';
+  /** Set automatically by the CMS when a vehicle is marked Sold. */
+  unavailableAt?: string | null;
+  /** ISO timestamp from the CMS document, used to surface new arrivals. */
+  createdAt?: string;
   heroVideo: string;
   heroImage: string;
   colors: VehicleColor[];

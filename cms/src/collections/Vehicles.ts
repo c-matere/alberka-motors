@@ -20,7 +20,8 @@ export const Vehicles: CollectionConfig = {
       ({ data, originalDoc }: any) => {
         if (!data) return data;
         const previous = originalDoc || {};
-        if (data.status === 'Sold' && previous.status !== 'Sold') {
+        // Catch both fresh transitions and older Sold docs that never got a stamp.
+        if (data.status === 'Sold' && !previous.unavailableAt && !data.unavailableAt) {
           return { ...data, unavailableAt: new Date().toISOString() };
         }
         if (data.status !== 'Sold' && previous.status === 'Sold') {

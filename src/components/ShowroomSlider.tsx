@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { Vehicle } from '../data/vehicles';
+import { displayStatus } from '../lib/vehicleAvailability';
 import { suppliedValue } from '../lib/utils';
 
 interface ShowroomSliderProps {
@@ -333,7 +334,7 @@ export const ShowroomSlider: React.FC<ShowroomSliderProps> = ({
                   </span>
                   <span className="text-[#6a6a6a]">•</span>
                   <span className="text-[#6a6a6a] font-medium">
-                    {activeVehicle.status}
+                    {displayStatus(activeVehicle)}
                   </span>
                 </div>
 

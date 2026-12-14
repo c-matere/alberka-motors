@@ -61,6 +61,8 @@ async function scrape() {
       locale: 'en-KE',
       timezoneId: 'Africa/Nairobi',
       extraHTTPHeaders: { 'Accept-Language': 'en-KE,en;q=0.9' },
+      userAgent:
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36',
     });
     // Skip Google's consent interstitial when possible.
     await context.addCookies([
@@ -69,23 +71,38 @@ async function scrape() {
     const page = await context.newPage();
     await page.goto(MAPS_URL, { waitUntil: 'domcontentloaded', timeout: 60_000 });
 
-    for (const label of ['Accept all', 'I agree', 'Not now', 'Maybe later']) {
-      const button = page.getByRole('button', { name: label, exact: false }).first();
-      if (await button.count().catch(() => 0)) await button.click().catch(() => {});
+    await page.waitForTimeout(3500);
+    const accept = page.getByRole('button', { name: 'Accept all', exact: true }).first();
+    if (await accept.count().catch(() => 0)) {
+      await accept.click().catch(() => {});
+      await page.waitForTimeout(3500);
     }
 
     log(`landed at ${page.url()} | ${await page.title()}`);
 
-    // The search URL usually lands on a results list; open the actual place.
+    // Google serves a "limited view" until this is clicked; it also opens the place.
+    const seeMore = page.getByRole('button', { name: 'See more', exact: true }).first();
+    if (await seeMore.count().catch(() => 0)) {
+      await seeMore.click().catch(() => {});
+      await page.waitForTimeout(4500);
+    }
+
+    // The search URL may still be a results list; open the actual place.
     const placeLink = page.locator('a[href*="/maps/place/"]').first();
     if (await placeLink.count().catch(() => 0)) {
       await placeLink.click().catch(() => {});
       await page.waitForTimeout(3500);
-      log(`opened place ${page.url()}`);
     }
 
-    const reviewsTab = page.getByRole('button', { name: /reviews/i }).first();
-    if (await reviewsTab.count().catch(() => 0)) await reviewsTab.click().catch(() => {});
+    const dismiss = page.getByRole('button', { name: 'Dismiss', exact: true }).first();
+    if (await dismiss.count().catch(() => 0)) await dismiss.click().catch(() => {});
+
+    const reviewsTab = page.getByRole('button', { name: 'Reviews', exact: true }).first();
+    if (await reviewsTab.count().catch(() => 0)) {
+      await reviewsTab.click().catch(() => {});
+      await page.waitForTimeout(1500);
+    }
+    log(`reviews view ${page.url()}`);
 
     try {
       await page.waitForSelector('div[data-review-id]', { timeout: 60_000 });
@@ -137,7 +154,14 @@ async function scrape() {
       });
     }, MAX_REVIEWS);
 
-    return raw.filter((review) => review.googleReviewId && review.text);
+    // Google nests a duplicate node with the same data-review-id; keep one each.
+    const unique = new Map();
+    for (const review of raw) {
+      if (review.googleReviewId && review.text && !unique.has(review.googleReviewId)) {
+        unique.set(review.googleReviewId, review);
+      }
+    }
+    return [...unique.values()];
   } finally {
     await browser.close();
   }

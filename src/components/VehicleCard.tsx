@@ -4,6 +4,7 @@ import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { useScrollReveal } from '../hooks/useAnimations';
 import { getVehiclePricing } from '../data/modelHubs';
 import { suppliedValue } from '../lib/utils';
+import { isMarkedUnavailable } from '../lib/vehicleAvailability';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -97,8 +98,18 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
             src={vehicle.heroImage}
             alt={vehicle.name}
             loading="lazy"
-            className="w-full h-full object-cover object-center group-hover/img:scale-103 transition-transform duration-500 ease-out"
+            className={`w-full h-full object-cover object-center group-hover/img:scale-103 transition-transform duration-500 ease-out ${
+              isMarkedUnavailable(vehicle) ? 'grayscale-[60%] opacity-90' : ''
+            }`}
           />
+
+          {isMarkedUnavailable(vehicle) && (
+            <div className="absolute bottom-2 right-2 z-10">
+              <span className="inline-flex items-center rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
+                Unavailable
+              </span>
+            </div>
+          )}
 
           {/* Top-Left: Guest Favorite / Inspection Grade Pill */}
           {grade ? (

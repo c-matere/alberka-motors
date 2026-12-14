@@ -182,23 +182,33 @@ export const ShowroomMapHub: React.FC<ShowroomMapHubProps> = ({
               <span className="text-[11px] font-semibold text-[#6a6a6a] uppercase tracking-wider block">
                 INSIDE THE YARD
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {locationImages.map((image) => (
-                  <figure
-                    key={image.src}
-                    className="group relative overflow-hidden rounded-[12px] bg-[#f0f0f0]"
-                  >
-                    <img
-                      src={image.src}
-                      alt={image.alt || image.caption}
-                      loading="lazy"
-                      className="w-full h-40 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 py-2 text-[11px] font-medium text-white">
-                      {image.caption}
-                    </figcaption>
-                  </figure>
-                ))}
+              <div className="showroom-gallery overflow-hidden">
+                <div className="showroom-gallery-track flex w-max">
+                  {[0, 1].map((copy) => (
+                    <div
+                      key={copy}
+                      className="flex shrink-0 gap-3 pr-3"
+                      aria-hidden={copy === 1 ? true : undefined}
+                    >
+                      {locationImages.map((image) => (
+                        <figure
+                          key={`${copy}-${image.src}`}
+                          className="group relative w-56 shrink-0 overflow-hidden rounded-[12px] bg-[#f0f0f0] sm:w-72"
+                        >
+                          <img
+                            src={image.src}
+                            alt={image.alt || image.caption}
+                            loading="lazy"
+                            className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-48"
+                          />
+                          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 py-2 text-[11px] font-medium text-white">
+                            {image.caption}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}

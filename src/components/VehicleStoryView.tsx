@@ -62,6 +62,7 @@ import { SkeletonImage } from './SkeletonImage';
 import { SectionGradientFade } from './SectionGradientFade';
 import { VehicleCard } from './VehicleCard';
 import { getVehiclePricing, getVehicleHubId, getModelHub } from '../data/modelHubs';
+import { displayStatus, isMarkedUnavailable } from '../lib/vehicleAvailability';
 
 const AUCTION_PANEL_POINTS = [
   {
@@ -485,6 +486,7 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
   const pricing = getVehiclePricing(vehicle);
   const [copiedLink, setCopiedLink] = useState(false);
   const showroomStatus = useShowroomStatus();
+  const unavailable = isMarkedUnavailable(vehicle);
 
   const auctionGrade = isSupplied(vehicle.auctionGrade) ? vehicle.auctionGrade : null;
   const auctionHall = isSupplied(vehicle.auctionHall)
@@ -1273,28 +1275,32 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                       <p className="font-medium text-[#222222]">Showroom desk</p>
                       <span className="text-[11px] text-[#6a6a6a]">0786 000040</span>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <a href="tel:+254786000040" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#ebebeb] bg-[#f7f7f7] text-[#222222] hover:bg-[#ebebeb]" aria-label="Call the showroom desk">
-                        <Phone className="h-3 w-3" />
-                      </a>
-                      <a href={`https://wa.me/254786000040?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white" aria-label="Message the showroom desk on WhatsApp">
-                        <MessageCircle className="h-3.5 w-3.5 fill-white text-white" />
-                      </a>
-                    </div>
+                    {!unavailable && (
+                      <div className="flex items-center gap-1.5">
+                        <a href="tel:+254786000040" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#ebebeb] bg-[#f7f7f7] text-[#222222] hover:bg-[#ebebeb]" aria-label="Call the showroom desk">
+                          <Phone className="h-3 w-3" />
+                        </a>
+                        <a href={`https://wa.me/254786000040?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white" aria-label="Message the showroom desk on WhatsApp">
+                          <MessageCircle className="h-3.5 w-3.5 fill-white text-white" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                   <div className="flex items-center justify-between py-1">
                     <div>
                       <p className="font-medium text-[#222222]">Japan orders desk</p>
                       <span className="text-[11px] text-[#6a6a6a]">0790 890856</span>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <a href="tel:+254790890856" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#ebebeb] bg-[#f7f7f7] text-[#222222] hover:bg-[#ebebeb]" aria-label="Call the Japan orders desk">
-                        <Phone className="h-3 w-3" />
-                      </a>
-                      <a href={`https://wa.me/254790890856?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white" aria-label="Message the Japan orders desk on WhatsApp">
-                        <MessageCircle className="h-3.5 w-3.5 fill-white text-white" />
-                      </a>
-                    </div>
+                    {!unavailable && (
+                      <div className="flex items-center gap-1.5">
+                        <a href="tel:+254790890856" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#ebebeb] bg-[#f7f7f7] text-[#222222] hover:bg-[#ebebeb]" aria-label="Call the Japan orders desk">
+                          <Phone className="h-3 w-3" />
+                        </a>
+                        <a href={`https://wa.me/254790890856?text=${encodeURIComponent(`Hi, I'm interested in ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock: ${vehicle.sbtStockId || vehicle.stockNo}).`)}`} target="_blank" rel="noopener noreferrer" className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white" aria-label="Message the Japan orders desk on WhatsApp">
+                          <MessageCircle className="h-3.5 w-3.5 fill-white text-white" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1354,7 +1360,9 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   </div>
                   <div className="p-2.5">
                     <span className="block text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6a6a6a]">Delivery status</span>
-                    <span className="mt-0.5 block truncate font-medium text-[#222222]">{vehicle.status}</span>
+                    <span className="mt-0.5 block truncate font-medium text-[#222222]">
+                      {displayStatus(vehicle)}
+                    </span>
                   </div>
                 </div>
                 <div className="p-2.5">
@@ -1365,47 +1373,67 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
 
               {/* Primary conversion actions */}
               <div className="space-y-2 pt-1">
-                <button
-                  onClick={() => {
-                    if (onOpenWhispers) onOpenWhispers(vehicle.id);
-                  }}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-4 py-3.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#B91C1C] active:scale-98 cursor-pointer"
-                >
-                  <MessageCircle className="h-4 w-4 fill-white text-white" />
-                  <span>Reserve Vehicle on WhatsApp</span>
-                </button>
+                {unavailable ? (
+                  <a
+                    href={`https://wa.me/254790890856?text=${encodeURIComponent(
+                      `Hello Alberka Enterprises, the ${vehicleDisplayName(vehicle.year, vehicle.name)} (Stock ID: ${vehicle.sbtStockId || vehicle.stockNo}) is no longer available. Please recommend a similar unit currently in stock at your Mombasa showroom.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-4 py-3.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#B91C1C] active:scale-98 cursor-pointer"
+                  >
+                    <MessageCircle className="h-4 w-4 fill-white text-white" />
+                    <span>Request Similar Unit on WhatsApp</span>
+                  </a>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => {
+                        if (onOpenWhispers) onOpenWhispers(vehicle.id);
+                      }}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-4 py-3.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#B91C1C] active:scale-98 cursor-pointer"
+                    >
+                      <MessageCircle className="h-4 w-4 fill-white text-white" />
+                      <span>Reserve Vehicle on WhatsApp</span>
+                    </button>
 
-                <button
-                  onClick={() => onScheduleTestDrive(vehicle)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#ebebeb] bg-white px-4 py-2.5 text-xs font-medium text-[#222222] transition-colors hover:border-[#dddddd] hover:bg-[#f7f7f7] cursor-pointer"
-                >
-                  <Calendar className="h-3.5 w-3.5 text-[#DC2626]" />
-                  <span>Book Showroom Test Drive</span>
-                </button>
+                    <button
+                      onClick={() => onScheduleTestDrive(vehicle)}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#ebebeb] bg-white px-4 py-2.5 text-xs font-medium text-[#222222] transition-colors hover:border-[#dddddd] hover:bg-[#f7f7f7] cursor-pointer"
+                    >
+                      <Calendar className="h-3.5 w-3.5 text-[#DC2626]" />
+                      <span>Book Showroom Test Drive</span>
+                    </button>
+                  </>
+                )}
               </div>
 
               {/* Reassurance microcopy */}
               <p className="text-center text-[11px] leading-relaxed text-[#6a6a6a]">
-                No online payment · Inspect the unit and its dossier at the showroom
+                {unavailable
+                  ? 'This unit is no longer available. Ask our team for a similar verified import.'
+                  : 'No online payment · Inspect the unit and its dossier at the showroom'}
               </p>
 
               {/* Share & Print */}
-              <div className="flex items-center justify-between border-t border-[#ebebeb] pt-2 text-xs">
-                <button
-                  onClick={handleShareVehicle}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#6a6a6a] hover:text-[#222222] cursor-pointer"
-                >
-                  <Share2 className="h-3.5 w-3.5" />
-                  <span>Share</span>
-                </button>
-                <button
-                  onClick={handleDownloadPhotoList}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#6a6a6a] hover:text-[#222222] cursor-pointer"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Print Dossier</span>
-                </button>
-              </div>
+              {!unavailable && (
+                <div className="flex items-center justify-between border-t border-[#ebebeb] pt-2 text-xs">
+                  <button
+                    onClick={handleShareVehicle}
+                    className="inline-flex items-center gap-1.5 font-medium text-[#6a6a6a] hover:text-[#222222] cursor-pointer"
+                  >
+                    <Share2 className="h-3.5 w-3.5" />
+                    <span>Share</span>
+                  </button>
+                  <button
+                    onClick={handleDownloadPhotoList}
+                    className="inline-flex items-center gap-1.5 font-medium text-[#6a6a6a] hover:text-[#222222] cursor-pointer"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Print Dossier</span>
+                  </button>
+                </div>
+              )}
 
             </div>
           </div>
@@ -1484,15 +1512,17 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Google Maps Directions</span>
                 </a>
-                <a
-                  href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20at%20your%20showroom%20next%20to%20Ganjoni%20Primary%20School,%20Mombasa.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full bg-white hover:bg-[#f7f7f7] border border-[#ebebeb] text-[#222222] font-medium py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 fill-[#222222] text-[#222222]" />
-                  <span>Book Viewing on WhatsApp</span>
-                </a>
+                {!unavailable && (
+                  <a
+                    href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20at%20your%20showroom%20next%20to%20Ganjoni%20Primary%20School,%20Mombasa.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-white hover:bg-[#f7f7f7] border border-[#ebebeb] text-[#222222] font-medium py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 fill-[#222222] text-[#222222]" />
+                    <span>Book Viewing on WhatsApp</span>
+                  </a>
+                )}
               </div>
             </div>
 
@@ -1739,18 +1769,20 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                 Original PDF available on request.
               </span>
 
-              <a
-                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20please%20send%20me%20the%20original%20Japanese%20auction%20sheet%20PDF%20for%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20from%20${encodeURIComponent('a verified Japanese auction')}.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#DC2626] hover:bg-[#B91C1C] text-white w-full sm:w-auto text-center font-semibold px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01] active:scale-98 transition-all text-sm"
-              >
-                <span className="inline-flex items-center justify-center">
-                  <MessageCircle className="w-4 h-4 text-white fill-white" />
-                </span>
-                <span>Request Original PDF on WhatsApp</span>
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </a>
+              {!unavailable && (
+                <a
+                  href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20please%20send%20me%20the%20original%20Japanese%20auction%20sheet%20PDF%20for%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20from%20${encodeURIComponent('a verified Japanese auction')}.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#DC2626] hover:bg-[#B91C1C] text-white w-full sm:w-auto text-center font-semibold px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01] active:scale-98 transition-all text-sm"
+                >
+                  <span className="inline-flex items-center justify-center">
+                    <MessageCircle className="w-4 h-4 text-white fill-white" />
+                  </span>
+                  <span>Request Original PDF on WhatsApp</span>
+                  <ArrowRight className="w-4 h-4 ml-1" />
+                </a>
+              )}
             </div>
 
             </div>
@@ -1855,17 +1887,19 @@ export const VehicleStoryView: React.FC<VehicleStoryViewProps> = ({
                 </span>
               </div>
 
-              <a
-                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#222222] hover:bg-black text-white !py-2.5 !px-5 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 transition-all"
-              >
-                <span className="inline-flex items-center justify-center">
-                  <MessageCircle className="w-3.5 h-3.5 text-white fill-white" />
-                </span>
-                <span>Inquire on WhatsApp</span>
-              </a>
+              {!unavailable && (
+                <a
+                  href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20am%20interested%20in%20the%20${encodeURIComponent(vehicleDisplayName(vehicle.year, vehicle.name))}%20(Stock%20ID:%20${encodeURIComponent(vehicle.sbtStockId || vehicle.stockNo)})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#222222] hover:bg-black text-white !py-2.5 !px-5 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 transition-all"
+                >
+                  <span className="inline-flex items-center justify-center">
+                    <MessageCircle className="w-3.5 h-3.5 text-white fill-white" />
+                  </span>
+                  <span>Inquire on WhatsApp</span>
+                </a>
+              )}
             </div>
           </div>
         </div>,

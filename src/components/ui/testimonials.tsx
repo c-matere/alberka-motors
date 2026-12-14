@@ -11,6 +11,8 @@ export interface Testimonial {
   rating: number;
   verified?: boolean;
   reviewImages?: string[];
+  /** Live Google reviews are shown verbatim — never truncated or filtered. */
+  verbatim?: boolean;
 }
 
 export interface TestimonialSectionProps {
@@ -61,7 +63,7 @@ const initialsOf = (name: string) =>
 
 const ReviewCard = ({ t }: { t: Testimonial }) => {
   const [expanded, setExpanded] = useState(false);
-  const long = t.quote.length > 170;
+  const long = !t.verbatim && t.quote.length > 170;
   const text = !expanded && long ? t.quote.slice(0, 170).trimEnd() + "…" : t.quote;
 
   return (
@@ -138,7 +140,7 @@ export const TestimonialSection = ({
   title,
   subtitle,
   testimonials,
-  businessName = "Alberka Motors",
+  businessName = "Alberka Enterprises Limited",
   businessImage = "/favicon.png",
   businessRating = 4.8,
   reviewCount = 124,
@@ -202,7 +204,9 @@ export const TestimonialSection = ({
                   <span className="text-[15px] font-semibold leading-none text-[#222222]">{businessRating.toFixed(1)}</span>
                   <Stars rating={businessRating} size={15} />
                   <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[13px] text-[#717171] hover:text-[#222222]">
-                    <span>{reviewCount.toLocaleString()} reviews on</span>
+                    <span>
+                      {reviewCount.toLocaleString()} {reviewCount === 1 ? 'review' : 'reviews'} on
+                    </span>
                     <GoogleMark className="h-[15px] w-auto translate-y-[1px]" />
                   </a>
                 </div>

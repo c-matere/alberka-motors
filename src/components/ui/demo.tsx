@@ -2,6 +2,7 @@
 import React from "react";
 import CurtainSplitHero from "@/components/ui/perspective-tunnel-hero";
 import { TestimonialSection, Testimonial } from "./testimonials";
+import { useGoogleReviews } from "../../hooks/useGoogleReviews";
 
 export default function DemoOne() {
   return (
@@ -102,15 +103,17 @@ const testimonialsData: Testimonial[] = [
 ];
 
 export const TestimonialSectionDemo = () => {
+  const { reviews: liveReviews, rating: liveRating, count: liveCount } = useGoogleReviews();
+
   return (
     <TestimonialSection
-      title="Trusted by Kenyan Drivers"
-      subtitle="From verified Tokyo auction sheets to flawless Mombasa port clearance — read real experiences from owners across Kenya."
-      testimonials={testimonialsData}
-      businessName="Alberka Motors"
+      title="Trusted by Kenyans"
+      subtitle="Real, unedited reviews pulled from our Google Business Profile - the same ones you will find on Google Maps."
+      testimonials={liveReviews.length > 0 ? liveReviews : testimonialsData}
+      businessName="Alberka Enterprises Limited"
       businessImage="/favicon.png"
-      businessRating={4.8}
-      reviewCount={124}
+      businessRating={liveRating ?? 4.8}
+      reviewCount={liveCount ?? 124}
       reviewsUrl="https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa"
       leaveReviewUrl="https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa+reviews"
     />

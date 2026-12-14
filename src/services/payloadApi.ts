@@ -1,5 +1,6 @@
 import { Vehicle } from '../data/vehicles';
 import { suppliedValue } from '../lib/utils';
+import { hasUnavailableGraceExpired, isUnavailableGraceActive } from '../lib/vehicleAvailability';
 
 const PAYLOAD_API_URL = import.meta.env.VITE_PAYLOAD_API_URL || '/api';
 
@@ -92,6 +93,8 @@ function mapPayloadVehicle(doc: any): Vehicle {
       powerBackDoor: Boolean(doc.optPowerBackDoor),
     },
     status: doc.status || 'Cleared Port',
+    unavailableAt: doc.unavailableAt || null,
+    createdAt: doc.createdAt,
     heroVideo: doc.heroVideo || '',
     heroImage: doc.heroImage || '/car_hero.png',
     colors: doc.colors || [],
@@ -125,11 +128,23 @@ export async function fetchVehiclesFromPayload(): Promise<Vehicle[] | null> {
     const data = await res.json();
     if (!data || !Array.isArray(data.docs)) return null;
 
+    const now = Date.now();
     const vehicles: Vehicle[] = data.docs
-      .filter(
-        (doc: any) =>
-          doc?.publishToSite === true && doc?.name && doc?.year && doc?.priceKes,
-      )
+      .filter((doc: any) => {
+        if (!doc?.name || !doc?.year || !doc?.priceKes) return false;
+
+        const availability = {
+          status: doc.status,
+          unavailableAt: doc.unavailableAt ?? null,
+        } as Vehicle;
+
+        // Sold listings remain visible, flagged Unavailable, for 7 days even
+        // when the CMS publish flag has already been turned off.
+        if (isUnavailableGraceActive(availability, now)) return true;
+        if (hasUnavailableGraceExpired(availability, now)) return false;
+
+        return doc.publishToSite === true;
+      })
       .map(mapPayloadVehicle);
 
     console.info(`Payload CMS is the source of truth: ${vehicles.length} published vehicle(s).`);

@@ -10,7 +10,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import type { HeroSearchFilters } from './components/Hero';
 import { Toaster, dynaura } from 'dynaura';
-import { VehicleCard, VehicleCardSkeleton } from './components/VehicleCard';
+import { HomeNewArrivals } from './components/HomeNewArrivals';
 import { VehicleSbtListCard, VehicleSbtListCardSkeleton } from './components/VehicleSbtListCard';
 import { VehicleStoryView } from './components/VehicleStoryView';
 import { BlogPostView } from './components/BlogPostView';
@@ -378,64 +378,16 @@ export function App() {
                   pageData={pages['overview']}
                 />
 
-                {/* Curated In-Stock Fleet Runway (Airbnb 4-Card Grid) */}
-                <section className="w-full bg-transparent py-12 sm:py-16 px-4 sm:px-8 relative">
-                  <div className="max-w-[1520px] mx-auto space-y-8 relative z-10">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#ebebeb]">
-                      <div>
-                        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a6a6a] mb-2">
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
-                          <span>Mombasa showroom · Verified stock</span>
-                        </p>
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#222222] tracking-[-0.035em]">
-                          Recently Landed in Mombasa
-                        </h2>
-                        <p className="text-[13.5px] sm:text-[14px] text-[#6a6a6a] mt-1.5 leading-relaxed">
-                          Duty-paid, original Japanese auction sheets, genuine QISJ/JEVIC odometers, and ready for handover.
-                        </p>
-                      </div>
-
-                      <button
-                        onClick={() => handleNavigate('inventory')}
-                        className="text-[13px] py-2.5 px-5 self-start sm:self-auto inline-flex items-center gap-1.5 shrink-0 cursor-pointer rounded-full bg-[#f7f7f7] hover:bg-[#ebebeb] text-[#222222] font-semibold transition-colors"
-                      >
-                        <span>View Full Collection ({vehicles.length})</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#6a6a6a]" />
-                      </button>
-                    </div>
-
-                    {/* 4-Card Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                      {loading ? (
-                        [...Array(4)].map((_, i) => (
-                          <VehicleCardSkeleton key={i} />
-                        ))
-                      ) : (
-                        vehicles.slice(0, 4).map((vehicle, idx) => (
-                          <VehicleCard
-                            key={vehicle.id}
-                            vehicle={vehicle}
-                            isFavorite={favorites.includes(vehicle.id)}
-                            onToggleFavorite={handleToggleFavorite}
-                            onSelect={handleSelectVehicle}
-                            onInquire={handleInquireVehicle}
-                            staggerIndex={idx}
-                          />
-                        ))
-                      )}
-                    </div>
-
-                    <div className="text-center pt-2">
-                      <button
-                        onClick={() => handleNavigate('inventory')}
-                        className="py-3 px-8 text-[13px] sm:text-sm rounded-full font-semibold bg-[#222222] hover:bg-black text-white transition-colors inline-flex items-center gap-2 cursor-pointer"
-                      >
-                        <span>Explore All {vehicles.length} Vehicles in Stock</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </section>
+                {/* New Arrivals — newest CMS vehicles first */}
+                <HomeNewArrivals
+                  vehicles={vehicles}
+                  favorites={favorites}
+                  loading={loading}
+                  onToggleFavorite={handleToggleFavorite}
+                  onSelectVehicle={handleSelectVehicle}
+                  onInquire={handleInquireVehicle}
+                  onViewAll={() => handleNavigate('inventory')}
+                />
 
                 {/* Company credibility — Est. 2008 · 18+ years · vision */}
                 <HomeCredibility

@@ -15,6 +15,7 @@ import {
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { getVehiclePricing } from '../data/modelHubs';
 import { suppliedValue } from '../lib/utils';
+import { isMarkedUnavailable } from '../lib/vehicleAvailability';
 
 interface VehicleSbtListCardProps {
   vehicle: Vehicle;
@@ -132,8 +133,18 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
             src={activeImageUrl}
             alt={vehicle.name}
             loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+            className={`h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover/img:scale-[1.03] ${
+              isMarkedUnavailable(vehicle) ? 'grayscale-[60%] opacity-90' : ''
+            }`}
           />
+
+          {isMarkedUnavailable(vehicle) && (
+            <div className="absolute left-2.5 top-[3.6rem] z-10">
+              <span className="inline-flex items-center rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
+                Unavailable
+              </span>
+            </div>
+          )}
 
           {/* Soft film for legibility of overlay pills */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/5" />

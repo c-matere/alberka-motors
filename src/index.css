@@ -9,6 +9,26 @@
   animation: director-star-turn 18s linear infinite;
 }
 
+/* Homepage showroom gallery: continuous auto-scroll, paused on hover/focus. */
+@keyframes showroom-gallery-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.showroom-gallery-track {
+  animation: showroom-gallery-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.showroom-gallery:hover .showroom-gallery-track,
+.showroom-gallery:focus-within .showroom-gallery-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showroom-gallery-track { animation: none; }
+}
+
 .ceo-message-quote {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;

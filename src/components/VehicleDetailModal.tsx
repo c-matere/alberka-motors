@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Vehicle } from '../data/vehicles';
 import { suppliedValue } from '../lib/utils';
+import { displayStatus, isMarkedUnavailable } from '../lib/vehicleAvailability';
 
 interface VehicleDetailModalProps {
   vehicle: Vehicle;
@@ -37,6 +38,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showAuctionModal, setShowAuctionModal] = useState(false);
   const [specTab, setSpecTab] = useState<'sbt' | 'cif' | 'dimensions' | 'options'>('sbt');
+  const unavailable = isMarkedUnavailable(vehicle);
 
   // Financing Calculator State
   const [depositPercent, setDepositPercent] = useState(25);
@@ -153,12 +155,13 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={() => onToggleFavorite(vehicle.id)}
-              className={`p-2 border rounded-lg transition-colors cursor-pointer ${
+              disabled={unavailable}
+              className={`p-2 border rounded-lg transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-zinc-100 ${
                 isFavorite
                   ? 'bg-red-600 text-white border-red-600'
                   : 'bg-zinc-100 text-zinc-700 border-zinc-300 hover:text-zinc-950 hover:bg-zinc-200'
               }`}
-              title="Save vehicle"
+              title={unavailable ? 'Unavailable — saving disabled' : 'Save vehicle'}
             >
               <Bookmark className={`w-4 h-4 ${isFavorite ? 'fill-white' : ''}`} />
             </button>
@@ -180,8 +183,13 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 mb-2">
               <span className="text-xs uppercase tracking-wider text-zinc-800 font-bold bg-zinc-100 px-2.5 py-0.5 rounded border border-zinc-200">
-                Direct Japanese Import • {vehicle.status}
+                Direct Japanese Import • {displayStatus(vehicle)}
               </span>
+              {unavailable && (
+                <span className="inline-flex items-center rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+                  Unavailable
+                </span>
+              )}
               <span className="text-xs font-mono text-zinc-500 font-semibold">
                 Stock ID: {vehicle.sbtStockId || vehicle.stockNo}
               </span>
@@ -692,23 +700,37 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={() => onScheduleTestDrive(vehicle)}
-                className="btn-ghost !py-2.5 !px-4 !text-xs cursor-pointer w-full sm:w-auto inline-flex items-center justify-center border border-zinc-300 rounded-lg hover:bg-zinc-100 text-zinc-900 font-semibold"
+                disabled={unavailable}
+                className="btn-ghost !py-2.5 !px-4 !text-xs cursor-pointer w-full sm:w-auto inline-flex items-center justify-center border border-zinc-300 rounded-lg hover:bg-zinc-100 text-zinc-900 font-semibold disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
               >
                 <Calendar className="w-3.5 h-3.5 mr-2" />
-                <span>Book Test Drive</span>
+                <span>{unavailable ? 'Unavailable' : 'Book Test Drive'}</span>
               </button>
 
-              <a
-                href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full w-full sm:w-auto inline-flex items-center justify-center shadow-sm transition-all hover:scale-105 active:scale-95"
-              >
-                <span className="inline-flex items-center justify-center mr-2">
-                  <MessageCircle className="w-3.5 h-3.5 text-white fill-white" />
-                </span>
-                <span>WhatsApp Us</span>
-              </a>
+              {unavailable ? (
+                <button
+                  type="button"
+                  disabled
+                  className="bg-[#222222] text-white/60 font-medium !py-2.5 !px-5 !text-xs rounded-full w-full sm:w-auto inline-flex items-center justify-center shadow-sm cursor-not-allowed"
+                >
+                  <span className="inline-flex items-center justify-center mr-2">
+                    <MessageCircle className="w-3.5 h-3.5" />
+                  </span>
+                  <span>WhatsApp Unavailable</span>
+                </button>
+              ) : (
+                <a
+                  href={`https://wa.me/254790890856?text=Hello%20Alberka%20Enterprises,%20I%20would%20like%20to%20view%20the%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo})%20priced%20at%20KES%20${vehicle.priceKes.toLocaleString()}.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full w-full sm:w-auto inline-flex items-center justify-center shadow-sm transition-all hover:scale-105 active:scale-95"
+                >
+                  <span className="inline-flex items-center justify-center mr-2">
+                    <MessageCircle className="w-3.5 h-3.5 text-white fill-white" />
+                  </span>
+                  <span>WhatsApp Us</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -767,7 +789,14 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 href={`https://wa.me/254790890856?text=Hello%20Alberka%20Motors,%20please%20send%20the%20original%20scanned%20Japanese%20auction%20sheet%20PDF%20for%20${encodeURIComponent(vehicle.name)}%20(Stock%20${vehicle.stockNo}).`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full transition-all inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 cursor-pointer"
+                aria-disabled={unavailable}
+                tabIndex={unavailable ? -1 : undefined}
+                onClick={(event) => {
+                  if (unavailable) event.preventDefault();
+                }}
+                className={`bg-[#222222] hover:bg-black text-white font-medium !py-2.5 !px-5 !text-xs rounded-full transition-all inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-98 cursor-pointer ${
+                  unavailable ? 'opacity-40 pointer-events-none' : ''
+                }`}
               >
                 <span className="inline-flex items-center justify-center mr-1">
                   <MessageCircle className="w-3.5 h-3.5 text-white fill-white" />
