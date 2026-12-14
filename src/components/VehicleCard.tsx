@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, MessageCircle, Heart } from 'lucide-react';
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { useScrollReveal } from '../hooks/useAnimations';
@@ -14,8 +14,8 @@ interface VehicleCardProps {
   onInquire?: (vehicle: Vehicle) => void;
   disableScrollReveal?: boolean;
   staggerIndex?: number;
-  /** Optional auto-sliding photo strip (used by the New Arrivals slideshow). */
-  animatedPhoto?: { photos: string[]; index: number };
+  /** Array of photo URLs to auto-rotate through (used by New Arrivals slideshow). */
+  animatedPhotos?: string[];
 }
 
 export const VehicleCard: React.FC<VehicleCardProps> = ({
@@ -26,7 +26,6 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   onInquire,
   disableScrollReveal = false,
   staggerIndex = 0,
-  /** Array of photo URLs to auto-rotate through (used by New Arrivals slideshow). */
   animatedPhotos,
 }) => {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.05 });
