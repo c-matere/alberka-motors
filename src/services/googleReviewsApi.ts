@@ -31,6 +31,8 @@ export interface GoogleReviewsResult {
  * Reads the verbatim reviews mirrored into Payload CMS by the nightly
  * scraper. Returns null when the CMS is offline or empty so the caller can
  * keep its fallback content.
+ *
+ * Only 5-star reviews are surfaced on the site.
  */
 export async function fetchGoogleReviews(): Promise<GoogleReviewsResult | null> {
   try {
@@ -38,7 +40,7 @@ export async function fetchGoogleReviews(): Promise<GoogleReviewsResult | null> 
     const timeoutId = setTimeout(() => controller.abort(), 2500);
 
     const res = await fetch(
-      `${CMS_BASE_URL}/google-reviews?limit=8&sort=-reviewedAt&depth=0&where[isPublished][equals]=true`,
+      `${CMS_BASE_URL}/google-reviews?limit=8&sort=-reviewedAt&depth=0&where[isPublished][equals]=true&where[rating][equals]=5`,
       { signal: controller.signal, headers: { Accept: 'application/json' } },
     );
     clearTimeout(timeoutId);
@@ -49,21 +51,22 @@ export async function fetchGoogleReviews(): Promise<GoogleReviewsResult | null> 
     const data = (await res.json()) as { docs?: any[]; totalDocs?: number };
     if (!Array.isArray(data.docs) || data.docs.length === 0) return null;
 
-    const rating =
-      data.docs.reduce((sum, doc) => sum + (Number(doc.rating) || 0), 0) / data.docs.length;
-    const count = Number(data.totalDocs ?? data.docs.length) || data.docs.length;
+    const fiveStarDocs = data.docs.filter((doc) => Number(doc.rating) === 5);
+    if (fiveStarDocs.length === 0) return null;
 
     return {
-      rating: Math.round(rating * 10) / 10,
-      count,
-      testimonials: data.docs.map((doc, index) => ({
+      // Keep the profile-level rating/count as fallback values in the UI by not
+      // deriving them from this 5-star-only subset.
+      rating: 0,
+      count: 0,
+      testimonials: fiveStarDocs.map((doc, index) => ({
         id: Number(doc.id) || index + 1,
         quote: String(doc.text || ''),
         name: String(doc.author || 'Google reviewer'),
         role: 'Google Business Profile review',
         imageSrc: String(doc.authorPhoto || '/favicon.png'),
         date: relativeDate(String(doc.reviewedAt || '')),
-        rating: Math.min(5, Math.max(1, Number(doc.rating) || 5)),
+        rating: 5,
         verified: false,
         verbatim: true,
       })),

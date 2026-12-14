@@ -102,18 +102,22 @@ const testimonialsData: Testimonial[] = [
   },
 ];
 
+const FIVE_STAR_FALLBACK = testimonialsData.filter((t) => t.rating === 5);
+
 export const TestimonialSectionDemo = () => {
   const { reviews: liveReviews, rating: liveRating, count: liveCount } = useGoogleReviews();
+  const fiveStarLiveReviews = liveReviews.filter((t) => t.rating === 5);
+  const testimonials = fiveStarLiveReviews.length > 0 ? fiveStarLiveReviews : FIVE_STAR_FALLBACK;
 
   return (
     <TestimonialSection
       title="Trusted by Kenyans"
-      subtitle="Real, unedited reviews pulled from our Google Business Profile - the same ones you will find on Google Maps."
-      testimonials={liveReviews.length > 0 ? liveReviews : testimonialsData}
+      subtitle="Real, unedited 5-star reviews pulled from our Google Business Profile - the same ones you will find on Google Maps."
+      testimonials={testimonials}
       businessName="Alberka Enterprises Limited"
       businessImage="/favicon.png"
-      businessRating={liveRating ?? 4.8}
-      reviewCount={liveCount ?? 124}
+      businessRating={liveRating && liveRating > 0 ? liveRating : 4.8}
+      reviewCount={liveCount && liveCount > 0 ? liveCount : 124}
       reviewsUrl="https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa"
       leaveReviewUrl="https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa+reviews"
     />
