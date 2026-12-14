@@ -31,6 +31,7 @@ __pycache__/
 
 # Runtime / server artifacts (never commit secrets, builds or backups)
 cms/.env
+cms/.env.sync
 cms/.next*/
 cms/payload.db*
 *.bak*
