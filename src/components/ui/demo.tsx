@@ -3,6 +3,7 @@ import React from "react";
 import CurtainSplitHero from "@/components/ui/perspective-tunnel-hero";
 import { TestimonialSection, Testimonial } from "./testimonials";
 import { useGoogleReviews } from "../../hooks/useGoogleReviews";
+import { isDisplayablePositiveReview } from "../../lib/reviewQuality";
 
 export default function DemoOne() {
   return (
@@ -102,12 +103,12 @@ const testimonialsData: Testimonial[] = [
   },
 ];
 
-const FIVE_STAR_FALLBACK = testimonialsData.filter((t) => t.rating === 5);
+const POSITIVE_FALLBACK = testimonialsData.filter((t) => isDisplayablePositiveReview(t));
 
 export const TestimonialSectionDemo = () => {
   const { reviews: liveReviews, rating: liveRating, count: liveCount } = useGoogleReviews();
-  const fiveStarLiveReviews = liveReviews.filter((t) => t.rating === 5);
-  const testimonials = fiveStarLiveReviews.length > 0 ? fiveStarLiveReviews : FIVE_STAR_FALLBACK;
+  const positiveLiveReviews = liveReviews.filter((t) => isDisplayablePositiveReview(t));
+  const testimonials = positiveLiveReviews.length > 0 ? positiveLiveReviews : POSITIVE_FALLBACK;
 
   return (
     <TestimonialSection

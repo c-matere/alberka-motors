@@ -1,4 +1,5 @@
 import type { Testimonial } from '../components/ui/testimonials';
+import { isDisplayablePositiveReview } from '../lib/reviewQuality';
 
 const CMS_BASE_URL = import.meta.env.VITE_PAYLOAD_API_URL || '/api';
 
@@ -51,15 +52,17 @@ export async function fetchGoogleReviews(): Promise<GoogleReviewsResult | null> 
     const data = (await res.json()) as { docs?: any[]; totalDocs?: number };
     if (!Array.isArray(data.docs) || data.docs.length === 0) return null;
 
-    const fiveStarDocs = data.docs.filter((doc) => Number(doc.rating) === 5);
-    if (fiveStarDocs.length === 0) return null;
+    const positiveDocs = data.docs.filter((doc) =>
+      isDisplayablePositiveReview({ rating: Number(doc.rating), text: String(doc.text || '') }),
+    );
+    if (positiveDocs.length === 0) return null;
 
     return {
       // Keep the profile-level rating/count as fallback values in the UI by not
-      // deriving them from this 5-star-only subset.
+      // deriving them from this filtered subset.
       rating: 0,
       count: 0,
-      testimonials: fiveStarDocs.map((doc, index) => ({
+      testimonials: positiveDocs.map((doc, index) => ({
         id: Number(doc.id) || index + 1,
         quote: String(doc.text || ''),
         name: String(doc.author || 'Google reviewer'),
