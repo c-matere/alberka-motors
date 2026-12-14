@@ -167,6 +167,88 @@ async function scrape() {
   }
 }
 
+const STRONG_NEGATIVE_PHRASES = [
+  'never again','stay away','do not buy',"don't buy",'dont buy','do not recommend',"don't recommend",
+  'dont recommend','would not recommend',"wouldn't recommend",'not recommend','not recommended',
+  'waste of money','waste of time','rip off','rip-off','ripoff','bad service','poor service',
+  'terrible service','horrible service','awful service','worst service','scam','scammer','fraud',
+  'very disappointed','extremely disappointed','not happy','unhappy with','had issues','had a problem',
+];
+const NEGATIVE_WORDS = [
+  'scam','scammer','scammers','fraud','fraudulent','fake','cheat','cheated','cheating','steal','stole','stolen',
+  'theft','terrible','horrible','awful','worst','disgusting','pathetic','rude','unprofessional','arrogant',
+  'disrespectful','abusive','avoid','disappointed','disappointing','disappointment','regret','regretted',
+  'overpriced','overcharged','useless','defective','damaged','broken','lie','lied','lying','dishonest',
+  'unreliable','incompetent','negligent',
+];
+const NEGATION_BEFORE = /\b(not|never|no|nothing|none|nobody|without|hardly|barely|isn'?t|wasn'?t|aren'?t|weren'?t|don'?t|didn'?t|doesn'?t|won'?t|can'?t|couldn'?t|shouldn'?t|wouldn'?t)\s+(?:\w+\s+){0,2}$/i;
+
+function hasNegativeTextHeuristic(text) {
+  const normalized = ` ${String(text || '').toLowerCase().trim()} `;
+  if (!normalized.trim()) return false;
+  for (const phrase of STRONG_NEGATIVE_PHRASES) {
+    if (normalized.includes(phrase)) return true;
+  }
+  for (const word of NEGATIVE_WORDS) {
+    const re = new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    const match = re.exec(normalized);
+    if (!match) continue;
+    const before = normalized.slice(Math.max(0, match.index - 40), match.index);
+    if (NEGATION_BEFORE.test(before)) continue;
+    return true;
+  }
+  return false;
+}
+
+async function classifyReviewPositive(text, rating) {
+  const clean = String(text || '').trim();
+  if (Number(rating || 0) !== 5 || !clean) return false;
+
+  const apiKey = (process.env.REVIEW_CLASSIFIER_API_KEY || process.env.OPENAI_API_KEY || '').trim();
+  const baseUrl = (process.env.REVIEW_CLASSIFIER_BASE_URL || process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
+  const model = (process.env.REVIEW_CLASSIFIER_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini').trim();
+
+  if (apiKey) {
+    const prompt = [
+      'Classify this Google Maps car-dealership review for public website display.',
+      'Return strict JSON only: {"positive": true|false, "reason": "short"}.',
+      'Mark positive=false when the text is negative, complaining, sarcastic, warns others, mentions scam/fraud/rude/bad service/disappointment, or is otherwise unsafe as a positive testimonial, even if the star rating is 5.',
+      'Mark positive=true only when the text is clearly positive.',
+      '',
+      `Rating: ${rating}/5`,
+      `Review text: ${clean}`,
+    ].join('\n');
+    try {
+      const response = await fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model,
+          temperature: 0,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: 'You classify reviews. Output JSON only.' },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(`classifier HTTP ${response.status}: ${JSON.stringify(data).slice(0, 200)}`);
+      const content = data?.choices?.[0]?.message?.content || '';
+      const parsed = JSON.parse(content);
+      const positive = Boolean(parsed.positive);
+      log(`classified rating=${rating} positive=${positive} reason=${String(parsed.reason || '')}`);
+      return positive;
+    } catch (error) {
+      log(`LLM classify failed, using heuristic: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  const positive = !hasNegativeTextHeuristic(clean);
+  log(`classified rating=${rating} positive=${positive} reason=heuristic`);
+  return positive;
+}
+
 async function upsertReviews(reviews) {
   if (!process.env.PAYLOAD_EMAIL || !process.env.PAYLOAD_PASSWORD) {
     throw new Error('PAYLOAD_EMAIL / PAYLOAD_PASSWORD are not set');
@@ -178,7 +260,7 @@ async function upsertReviews(reviews) {
   if (!login.token) throw new Error('CMS login returned no token');
   const token = login.token;
   const syncedAt = new Date().toISOString();
-  const counts = { created: 0, updated: 0 };
+  const counts = { created: 0, updated: 0, hidden: 0 };
 
   for (const review of reviews) {
     const query = new URLSearchParams({
@@ -187,6 +269,8 @@ async function upsertReviews(reviews) {
       depth: '0',
     }).toString();
     const existing = await cmsRequest(`/google-reviews?${query}`, { token });
+    const isPublished = await classifyReviewPositive(review.text, review.rating);
+    if (!isPublished) counts.hidden += 1;
     const body = {
       googleReviewId: review.googleReviewId,
       author: review.author,
@@ -196,7 +280,7 @@ async function upsertReviews(reviews) {
       text: review.text,
       reviewedAt: parseRelativeDate(review.dateText),
       syncedAt,
-      isPublished: true,
+      isPublished,
     };
     const docs = existing.docs || [];
     if (docs.length) {

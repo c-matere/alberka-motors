@@ -33,6 +33,102 @@ def log(message: str) -> None:
     print(f"[sync-google-reviews] {message}", flush=True)
 
 
+STRONG_NEGATIVE_PHRASES = [
+    "never again", "stay away", "do not buy", "don't buy", "dont buy",
+    "do not recommend", "don't recommend", "dont recommend", "would not recommend",
+    "wouldn't recommend", "not recommend", "not recommended", "waste of money",
+    "waste of time", "rip off", "rip-off", "ripoff", "bad service", "poor service",
+    "terrible service", "horrible service", "awful service", "worst service",
+    "scam", "scammer", "fraud", "very disappointed", "extremely disappointed",
+    "not happy", "unhappy with", "had issues", "had a problem",
+]
+NEGATIVE_WORDS = [
+    "scam", "scammer", "scammers", "fraud", "fraudulent", "fake", "cheat", "cheated",
+    "cheating", "steal", "stole", "stolen", "theft", "terrible", "horrible", "awful",
+    "worst", "disgusting", "pathetic", "rude", "unprofessional", "arrogant",
+    "disrespectful", "abusive", "avoid", "disappointed", "disappointing",
+    "disappointment", "regret", "regretted", "overpriced", "overcharged", "useless",
+    "defective", "damaged", "broken", "lie", "lied", "lying", "dishonest",
+    "unreliable", "incompetent", "negligent",
+]
+NEGATION_BEFORE = __import__("re").compile(
+    r"\b(not|never|no|nothing|none|nobody|without|hardly|barely|isn'?t|wasn'?t|aren'?t|weren'?t|don'?t|didn'?t|doesn'?t|won'?t|can'?t|couldn'?t|shouldn'?t|wouldn'?t)\s+(?:\w+\s+){0,2}$",
+    __import__("re").I,
+)
+
+
+def _has_negative_text_heuristic(text: str) -> bool:
+    import re
+    normalized = f" {str(text or '').lower().strip()} "
+    if not normalized.strip():
+        return False
+    for phrase in STRONG_NEGATIVE_PHRASES:
+        if phrase in normalized:
+            return True
+    for word in NEGATIVE_WORDS:
+        m = re.search(rf"\b{re.escape(word)}\b", normalized, re.I)
+        if not m:
+            continue
+        before = normalized[max(0, m.start() - 40):m.start()]
+        if NEGATION_BEFORE.search(before):
+            continue
+        return True
+    return False
+
+
+def classify_review_positive(text: str, rating: int) -> bool:
+    """Return True only for reviews safe to show publicly.
+    Uses an LLM classifier when configured; falls back to heuristic.
+    A 5-star review with negative text is excluded.
+    """
+    if int(rating or 0) != 5:
+        return False
+    clean = str(text or "").strip()
+    if not clean:
+        return False
+
+    api_key = (os.environ.get("REVIEW_CLASSIFIER_API_KEY") or os.environ.get("OPENAI_API_KEY") or "").strip()
+    base_url = (os.environ.get("REVIEW_CLASSIFIER_BASE_URL") or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+    model = (os.environ.get("REVIEW_CLASSIFIER_MODEL") or os.environ.get("OPENAI_MODEL") or "gpt-4o-mini").strip()
+
+    if api_key:
+        prompt = (
+            "Classify this Google Maps car-dealership review for public website display. "
+            "Return strict JSON only: {\"positive\": true|false, \"reason\": \"short\"}. "
+            "Mark positive=false when the text is negative, complaining, sarcastic, warns others, "
+            "mentions scam/fraud/rude/bad service/disappointment, or is otherwise unsafe as a positive testimonial, "
+            "even if the star rating is 5. Mark positive=true only when the text is clearly positive.\n\n"
+            f"Rating: {rating}/5\n"
+            f"Review text: {clean}"
+        )
+        try:
+            result = request_json(
+                f"{base_url}/chat/completions",
+                method="POST",
+                headers={"Authorization": f"Bearer {api_key}"},
+                payload={
+                    "model": model,
+                    "temperature": 0,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {"role": "system", "content": "You classify reviews. Output JSON only."},
+                        {"role": "user", "content": prompt},
+                    ],
+                },
+            )
+            content = (((result.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+            parsed = json.loads(content)
+            positive = bool(parsed.get("positive"))
+            log(f"classified rating={rating} positive={positive} reason={parsed.get('reason','')!r}")
+            return positive
+        except Exception as exc:  # noqa: BLE001
+            log(f"LLM classify failed, using heuristic: {exc}")
+
+    heuristic_positive = not _has_negative_text_heuristic(clean)
+    log(f"classified rating={rating} positive={heuristic_positive} reason='heuristic'")
+    return heuristic_positive
+
+
 def request_json(url: str, method: str = "GET", payload: dict | None = None,
                  headers: dict | None = None) -> dict:
     data = None
@@ -83,16 +179,17 @@ def review_to_doc(review: dict) -> dict:
     original = review.get("originalText") or {}
     # Prefer the untranslated original when Google supplies one.
     text = original.get("text") or text_wrapper.get("text") or ""
+    rating = int(review.get("rating") or 0)
     return {
         "googleReviewId": str(review.get("name") or ""),
         "author": str(attribution.get("displayName") or "Google reviewer"),
         "authorPhoto": str(attribution.get("photoUri") or ""),
         "authorProfileUrl": str(attribution.get("uri") or ""),
-        "rating": int(review.get("rating") or 0),
+        "rating": rating,
         "text": str(text),  # verbatim, unedited
         "reviewedAt": str(review.get("publishTime") or ""),
         "syncedAt": "",
-        "isPublished": True,
+        "isPublished": classify_review_positive(text, rating),
     }
 
 
