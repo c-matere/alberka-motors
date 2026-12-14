@@ -15,7 +15,7 @@ import {
 import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { getVehiclePricing } from '../data/modelHubs';
 import { suppliedValue } from '../lib/utils';
-import { isMarkedUnavailable } from '../lib/vehicleAvailability';
+import { isMarkedUnavailable, isNewArrival } from '../lib/vehicleAvailability';
 
 interface VehicleSbtListCardProps {
   vehicle: Vehicle;
@@ -142,6 +142,14 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
             <div className="absolute left-2.5 top-[3.6rem] z-10">
               <span className="inline-flex items-center rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
                 Unavailable
+              </span>
+            </div>
+          )}
+
+          {isNewArrival(vehicle) && (
+            <div className="absolute left-2.5 top-2.5 z-10">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
+                New Arrival
               </span>
             </div>
           )}

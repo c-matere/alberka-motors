@@ -4,7 +4,7 @@ import { Vehicle, vehicleDisplayName } from '../data/vehicles';
 import { useScrollReveal } from '../hooks/useAnimations';
 import { getVehiclePricing } from '../data/modelHubs';
 import { suppliedValue } from '../lib/utils';
-import { isMarkedUnavailable } from '../lib/vehicleAvailability';
+import { isMarkedUnavailable, isNewArrival } from '../lib/vehicleAvailability';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -14,6 +14,8 @@ interface VehicleCardProps {
   onInquire?: (vehicle: Vehicle) => void;
   disableScrollReveal?: boolean;
   staggerIndex?: number;
+  /** Optional auto-sliding photo strip (used by the New Arrivals slideshow). */
+  animatedPhoto?: { photos: string[]; index: number };
 }
 
 export const VehicleCard: React.FC<VehicleCardProps> = ({
@@ -24,6 +26,8 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   onInquire,
   disableScrollReveal = false,
   staggerIndex = 0,
+  /** Array of photo URLs to auto-rotate through (used by New Arrivals slideshow). */
+  animatedPhotos,
 }) => {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.05 });
   const shouldReveal = disableScrollReveal || isVisible;
@@ -32,6 +36,17 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   const delayClass = delays[staggerIndex % 4] || '';
 
   const pricing = getVehiclePricing(vehicle);
+
+  /** Internal photo rotation state for auto-sliding gallery. */
+  const [photoIndex, setPhotoIndex] = useState(0);
+  useEffect(() => {
+    const photos = animatedPhotos && animatedPhotos.length > 1 ? animatedPhotos : null;
+    if (!photos || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % photos.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [animatedPhotos]);
 
   // Extract Engine Displacement
   const getDisplacement = (engineStr: string) => {
@@ -94,19 +109,47 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
       <div>
         {/* 1. Full-Bleed Photograph Container (Standardized 4:3 Automotive Ratio) */}
         <div className="relative aspect-[4/3] rounded-[12px] overflow-hidden bg-[#f0f0f0] mb-2.5 group/img">
-          <img
-            src={vehicle.heroImage}
-            alt={vehicle.name}
-            loading="lazy"
-            className={`w-full h-full object-cover object-center group-hover/img:scale-103 transition-transform duration-500 ease-out ${
-              isMarkedUnavailable(vehicle) ? 'grayscale-[60%] opacity-90' : ''
-            }`}
-          />
+          {animatedPhotos && animatedPhotos.length > 1 ? (
+            <div className="absolute inset-0 overflow-hidden">
+              {animatedPhotos.map((src, i) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={vehicle.name}
+                  loading={i === 0 ? 'lazy' : 'eager'}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out ${
+                    i === photoIndex
+                      ? 'opacity-100 translate-x-0'
+                      : i < photoIndex
+                      ? '-translate-x-full opacity-0'
+                      : 'translate-x-full opacity-0'
+                  } ${isMarkedUnavailable(vehicle) ? 'grayscale-[60%] opacity-90' : ''}`}
+                />
+              ))}
+            </div>
+          ) : (
+            <img
+              src={vehicle.heroImage}
+              alt={vehicle.name}
+              loading="lazy"
+              className={`w-full h-full object-cover object-center group-hover/img:scale-103 transition-transform duration-500 ease-out ${
+                isMarkedUnavailable(vehicle) ? 'grayscale-[60%] opacity-90' : ''
+              }`}
+            />
+          )}
 
           {isMarkedUnavailable(vehicle) && (
             <div className="absolute bottom-2 right-2 z-10">
               <span className="inline-flex items-center rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
                 Unavailable
+              </span>
+            </div>
+          )}
+
+          {isNewArrival(vehicle) && (
+            <div className="absolute top-2 left-2 z-10">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
+                New Arrival
               </span>
             </div>
           )}

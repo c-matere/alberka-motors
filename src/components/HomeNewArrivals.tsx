@@ -42,32 +42,20 @@ const ArrivalSlide: React.FC<ArrivalSlideProps> = ({
 }) => {
   const photos = [vehicle.heroImage, ...(vehicle.gallery || []).slice(0, 3).map((g) => g.url)]
     .filter(Boolean);
-  const [photoIndex, setPhotoIndex] = useState(0);
-
-  useEffect(() => {
-    setPhotoIndex(0);
-    if (photos.length <= 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => {
-      setPhotoIndex((previous) => (previous + 1) % photos.length);
-    }, 3200);
-    return () => window.clearInterval(timer);
-  }, [vehicle.id, photos.length]);
-
-  const displayVehicle =
-    photos.length > 1 ? { ...vehicle, heroImage: photos[photoIndex] } : vehicle;
 
   return (
     <div className="relative w-[84%] sm:w-[48%] lg:w-[31%] xl:w-[23%] shrink-0 snap-start">
-      <span className="absolute left-1/2 top-2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+      <span className="absolute left-3 top-3 z-20 whitespace-nowrap rounded-full bg-[#DC2626] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
         New Arrival
       </span>
       <VehicleCard
-        vehicle={displayVehicle}
+        vehicle={vehicle}
         isFavorite={isFavorite}
         onToggleFavorite={onToggleFavorite}
         onSelect={() => onSelect(vehicle)}
         onInquire={onInquire}
         staggerIndex={staggerIndex}
+        animatedPhotos={photos.length > 1 ? photos : undefined}
       />
     </div>
   );
