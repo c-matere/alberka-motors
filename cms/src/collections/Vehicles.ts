@@ -13,6 +13,23 @@ export const Vehicles: CollectionConfig = {
   access: {
     read: () => true,
   },
+  hooks: {
+    beforeChange: [
+      // When a vehicle becomes Sold, stamp the moment. The public site keeps it
+      // visible (flagged Unavailable) for 7 days, then filters it out entirely.
+      ({ data, originalDoc }: any) => {
+        if (!data) return data;
+        const previous = originalDoc || {};
+        if (data.status === 'Sold' && previous.status !== 'Sold') {
+          return { ...data, unavailableAt: new Date().toISOString() };
+        }
+        if (data.status !== 'Sold' && previous.status === 'Sold') {
+          return { ...data, unavailableAt: null };
+        }
+        return data;
+      },
+    ],
+  },
   fields: [
     {
       type: 'tabs',
@@ -100,6 +117,16 @@ export const Vehicles: CollectionConfig = {
                   ],
                   admin: {
                     width: '25%',
+                  },
+                },
+                {
+                  name: 'unavailableAt',
+                  type: 'date',
+                  label: 'Unavailable since (auto)',
+                  admin: {
+                    width: '25%',
+                    readOnly: true,
+                    description: 'Set when status becomes Sold. The vehicle stays on the site for 7 days, then disappears.',
                   },
                 },
                 {

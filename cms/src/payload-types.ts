@@ -183,6 +183,10 @@ export interface Vehicle {
    */
   publishToSite?: boolean | null;
   listingSource?: ('manual' | 'whatsapp-bot') | null;
+  /**
+   * Set when status becomes Sold; the site keeps the vehicle visible for 7 days.
+   */
+  unavailableAt?: string | null;
   priceKes: number;
   moniker?: string | null;
   tagline?: string | null;
@@ -687,6 +691,7 @@ export interface VehiclesSelect<T extends boolean = true> {
   status?: T;
   publishToSite?: T;
   listingSource?: T;
+  unavailableAt?: T;
   priceKes?: T;
   moniker?: T;
   tagline?: T;

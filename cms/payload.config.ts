@@ -14,6 +14,7 @@ import { ChatSessions } from './src/collections/ChatSessions'
 import { ChatMessages } from './src/collections/ChatMessages'
 import { TeamMembers } from './src/collections/TeamMembers'
 import { LocationPhotos } from './src/collections/LocationPhotos'
+import { GoogleReviews } from './src/collections/GoogleReviews'
 import { SiteSettings } from './src/globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
@@ -37,6 +38,7 @@ export default buildConfig({
     ChatMessages,
     TeamMembers,
     LocationPhotos,
+    GoogleReviews,
   ],
   globals: [
     SiteSettings,
