@@ -117,8 +117,8 @@ export const TestimonialSectionDemo = () => {
       testimonials={testimonials}
       businessName="Alberka Enterprises Limited"
       businessImage="/favicon.png"
-      businessRating={liveRating && liveRating > 0 ? liveRating : 4.8}
-      reviewCount={liveCount && liveCount > 0 ? liveCount : 124}
+      businessRating={liveRating && liveRating > 0 ? liveRating : 5.0}
+      reviewCount={liveCount && liveCount > 0 ? liveCount : 1}
       reviewsUrl="https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa"
       leaveReviewUrl="https://www.google.com/maps/search/?api=1&query=Alberka+Motors+Mombasa+reviews"
     />

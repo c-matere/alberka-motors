@@ -1,6 +1,6 @@
 import { Vehicle } from '../data/vehicles';
 import { suppliedValue } from '../lib/utils';
-import { hasUnavailableGraceExpired, isUnavailableGraceActive } from '../lib/vehicleAvailability';
+import { getNewArrivals, hasUnavailableGraceExpired, isUnavailableGraceActive } from '../lib/vehicleAvailability';
 
 const PAYLOAD_API_URL = import.meta.env.VITE_PAYLOAD_API_URL || '/api';
 
@@ -146,6 +146,13 @@ export async function fetchVehiclesFromPayload(): Promise<Vehicle[] | null> {
         return doc.publishToSite === true;
       })
       .map(mapPayloadVehicle);
+
+    // Cap the New Arrival sticker at the 10 newest vehicles still inside their
+    // 2-week window, computed centrally so every card view agrees.
+    const newArrivalIds = new Set(getNewArrivals(vehicles, 10, now).map((v) => v.id));
+    vehicles.forEach((vehicle) => {
+      vehicle.isNewArrival = newArrivalIds.has(vehicle.id);
+    });
 
     console.info(`Payload CMS is the source of truth: ${vehicles.length} published vehicle(s).`);
     return vehicles;

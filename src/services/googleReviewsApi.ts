@@ -41,7 +41,7 @@ export async function fetchGoogleReviews(): Promise<GoogleReviewsResult | null> 
     const timeoutId = setTimeout(() => controller.abort(), 2500);
 
     const res = await fetch(
-      `${CMS_BASE_URL}/google-reviews?limit=8&sort=-reviewedAt&depth=0&where[isPublished][equals]=true&where[rating][equals]=5`,
+      `${CMS_BASE_URL}/google-reviews?limit=100&sort=-reviewedAt&depth=0&where[isPublished][equals]=true`,
       { signal: controller.signal, headers: { Accept: 'application/json' } },
     );
     clearTimeout(timeoutId);
@@ -52,16 +52,25 @@ export async function fetchGoogleReviews(): Promise<GoogleReviewsResult | null> 
     const data = (await res.json()) as { docs?: any[]; totalDocs?: number };
     if (!Array.isArray(data.docs) || data.docs.length === 0) return null;
 
-    const positiveDocs = data.docs.filter((doc) =>
-      isDisplayablePositiveReview({ rating: Number(doc.rating), text: String(doc.text || '') }),
-    );
+    // The CMS mirrors our Google Business Profile, so its published reviews are
+    // the source of truth for the profile-level rating and total review count.
+    // These are NOT derived from the 5-star-positive-only display subset.
+    const count = Number(data.totalDocs ?? data.docs.length) || data.docs.length;
+    const rating =
+      Math.round(
+        (data.docs.reduce((sum, doc) => sum + (Number(doc.rating) || 0), 0) / data.docs.length) * 10,
+      ) / 10;
+
+    const positiveDocs = data.docs
+      .filter((doc) =>
+        isDisplayablePositiveReview({ rating: Number(doc.rating), text: String(doc.text || '') }),
+      )
+      .slice(0, 8);
     if (positiveDocs.length === 0) return null;
 
     return {
-      // Keep the profile-level rating/count as fallback values in the UI by not
-      // deriving them from this filtered subset.
-      rating: 0,
-      count: 0,
+      rating,
+      count,
       testimonials: positiveDocs.map((doc, index) => ({
         id: Number(doc.id) || index + 1,
         quote: String(doc.text || ''),

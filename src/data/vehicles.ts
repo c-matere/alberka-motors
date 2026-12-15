@@ -122,6 +122,8 @@ export interface Vehicle {
   unavailableAt?: string | null;
   /** ISO timestamp from the CMS document, used to surface new arrivals. */
   createdAt?: string;
+  /** True for the 10 newest vehicles still inside their 2-week arrival window. */
+  isNewArrival?: boolean;
   heroVideo: string;
   heroImage: string;
   colors: VehicleColor[];

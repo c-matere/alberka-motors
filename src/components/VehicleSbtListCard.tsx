@@ -146,7 +146,7 @@ export const VehicleSbtListCard: React.FC<VehicleSbtListCardProps> = ({
             </div>
           )}
 
-          {isNewArrival(vehicle) && (
+          {vehicle.isNewArrival && isNewArrival(vehicle) && (
             <div className="absolute left-2.5 top-2.5 z-10">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
                 New Arrival
