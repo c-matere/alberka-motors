@@ -44,10 +44,7 @@ const ArrivalSlide: React.FC<ArrivalSlideProps> = ({
     .filter(Boolean);
 
   return (
-    <div className="relative w-[84%] sm:w-[48%] lg:w-[31%] xl:w-[23%] shrink-0 snap-start">
-      <span className="absolute left-3 top-3 z-20 whitespace-nowrap rounded-full bg-[#DC2626] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
-        New Arrival
-      </span>
+    <div className="w-[84%] sm:w-[48%] lg:w-[31%] xl:w-[23%] shrink-0 snap-start">
       <VehicleCard
         vehicle={vehicle}
         isFavorite={isFavorite}

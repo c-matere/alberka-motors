@@ -146,8 +146,8 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           )}
 
           {vehicle.isNewArrival && isNewArrival(vehicle) && (
-            <div className="absolute top-2 left-2 z-10">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
+            <div className="absolute left-3 top-3 z-20">
+              <span className="inline-flex items-center whitespace-nowrap rounded-full bg-[#DC2626] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-md">
                 New Arrival
               </span>
             </div>
