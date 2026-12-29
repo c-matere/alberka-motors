@@ -77,6 +77,7 @@ export interface Config {
     'chat-messages': ChatMessage;
     'team-members': TeamMember;
     'location-photos': LocationPhoto;
+    'google-reviews': GoogleReview;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -94,6 +95,7 @@ export interface Config {
     'chat-messages': ChatMessagesSelect<false> | ChatMessagesSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     'location-photos': LocationPhotosSelect<false> | LocationPhotosSelect<true>;
+    'google-reviews': GoogleReviewsSelect<false> | GoogleReviewsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -184,7 +186,7 @@ export interface Vehicle {
   publishToSite?: boolean | null;
   listingSource?: ('manual' | 'whatsapp-bot') | null;
   /**
-   * Set when status becomes Sold; the site keeps the vehicle visible for 7 days.
+   * Set when status becomes Sold. The vehicle stays on the site for 7 days, then disappears.
    */
   unavailableAt?: string | null;
   priceKes: number;
@@ -199,20 +201,20 @@ export interface Vehicle {
   totalCifUsd?: number | null;
   inventoryLocation?: string | null;
   sbtGrade?: string | null;
-  chassisNo: string;
-  modelCode: string;
+  chassisNo?: string | null;
+  modelCode?: string | null;
   engineCode?: string | null;
   year: number;
   registrationMonth?: string | null;
   manufactureYearMonth?: string | null;
   mileageKm: number;
   steering: 'RHD' | 'LHD';
-  transmission: string;
-  drivetrain: string;
-  fuelType: string;
-  engine: string;
+  transmission?: string | null;
+  drivetrain?: string | null;
+  fuelType?: string | null;
+  engine?: string | null;
   category: 'suv' | 'hybrid' | 'van' | 'compact' | 'executive';
-  bodyType: string;
+  bodyType?: string | null;
   locationYard?: string | null;
   exteriorColor?: string | null;
   colorCode?: string | null;
@@ -496,7 +498,7 @@ export interface ChatMessage {
   createdAt: string;
 }
 /**
- * People and desks shown on the About page. Portraits upload into Media.
+ * People and desks shown on the Team page. Portraits upload into Media.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "team-members".
@@ -545,6 +547,29 @@ export interface LocationPhoto {
   alt?: string | null;
   order?: number | null;
   active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Live Google Business Profile reviews, synced nightly. Text is kept verbatim.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-reviews".
+ */
+export interface GoogleReview {
+  id: number;
+  /**
+   * Stable Places API resource name, used to de-duplicate nightly runs.
+   */
+  googleReviewId: string;
+  author: string;
+  authorPhoto?: string | null;
+  authorProfileUrl?: string | null;
+  rating: number;
+  text: string;
+  reviewedAt: string;
+  syncedAt?: string | null;
+  isPublished?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -611,6 +636,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'location-photos';
         value: number | LocationPhoto;
+      } | null)
+    | ({
+        relationTo: 'google-reviews';
+        value: number | GoogleReview;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -962,6 +991,23 @@ export interface LocationPhotosSelect<T extends boolean = true> {
   alt?: T;
   order?: T;
   active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-reviews_select".
+ */
+export interface GoogleReviewsSelect<T extends boolean = true> {
+  googleReviewId?: T;
+  author?: T;
+  authorPhoto?: T;
+  authorProfileUrl?: T;
+  rating?: T;
+  text?: T;
+  reviewedAt?: T;
+  syncedAt?: T;
+  isPublished?: T;
   updatedAt?: T;
   createdAt?: T;
 }

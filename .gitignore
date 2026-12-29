@@ -37,3 +37,5 @@ cms/payload.db*
 *.bak*
 *.before-*
 dist.previous*/
+.vercel
+.env*

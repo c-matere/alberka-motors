@@ -1,4 +1,5 @@
 import { buildConfig } from 'payload'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
@@ -49,10 +50,18 @@ export default buildConfig({
     autoGenerate: true,
     outputFile: path.resolve(dirname, 'src/payload-types.ts'),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URI || 'file:./payload.db',
-    },
-    push: false,
-  }),
+  db: process.env.DATABASE_URI?.startsWith('file:')
+    ? sqliteAdapter({
+        client: {
+          url: process.env.DATABASE_URI,
+        },
+        push: false,
+      })
+    : postgresAdapter({
+        schemaName: 'alberka',
+        pool: {
+          connectionString: process.env.DATABASE_URI || '',
+        },
+        push: true,
+      }),
 })
